@@ -1,4 +1,4 @@
-/* Portfolio — pages: home (#), about (#about), case studies (#orderly, #powerpoints, #afterimage, #open). */
+/* Portfolio — pages: home (#), about (#about), case studies (#orderly, #commonground, #powerpoints, #afterimage, #open). */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const PHONE = matchMedia("(max-width: 760px)");
@@ -22,10 +22,12 @@
 
   /* ---------- Home cards (Figma px inside an 819×740 card; default → hover) ---------- */
   const CARDS = [
+    { id: "commonground", title: "Common Ground", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", video: true,
+      rest: [44, 149, 731, 442], hover: [11, 129, 797, 482] },   // Figma "Component/common ground/portfolio project card" (default → hover)
     { id: "orderly", title: "Orderly", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", video: true,
       rest: [183.7, 30.1, 451.6, 694], hover: [159.8, 19, 499.5, 765.3] },
-    { id: "powerpoints", title: "PowerPoints", src: "assets/pp-card.png", mul: true,
-      rest: [113.1, 89.5, 610, 574.8], hover: [78.4, 86.5, 670.1, 631.4] },   // phone sits exactly where the Orderly phone sits, at rest and on hover
+    { id: "powerpoints", title: "PowerPoints", src: "assets/pp-card.png", mul: true, wide: true, size: [1668, 740],   // Figma home: one wide card under the first row
+      rest: [544.5, 97.5, 579, 545], hover: [516.5, 71.1, 635, 597.7] },
     { id: "afterimage", title: "After the Image", src: "assets/ati-card.png", mul: true,
       rest: [-1, -19, 762, 718], hover: [-20, 4, 800, 753.8] },
     { id: "open", title: "Open 10AM - 8PM", src: "assets/open-cover.jpg", light: true, noStroke: true,
@@ -33,14 +35,15 @@
   ];
   const pc = (v, of) => (v / of * 100).toFixed(3) + "%";
   const CW = 819, CH = 740;   // card size (Figma)
-  const rect = (r) => `left:${pc(r[0], CW)};top:${pc(r[1], CH)};width:${pc(r[2], CW)};height:${pc(r[3], CH)}`;
+  const rect = (r, W = CW, H = CH) => `left:${pc(r[0], W)};top:${pc(r[1], H)};width:${pc(r[2], W)};height:${pc(r[3], H)}`;
   // hover = the Figma "Project Title" size, done with a smooth transform (scale + move)
   const hv = (r, h) => `translate(${((h[0] - r[0]) / r[2] * 100).toFixed(3)}%, ${((h[1] - r[1]) / r[3] * 100).toFixed(3)}%) scale(${(h[2] / r[2]).toFixed(4)})`;
   function cardHTML(c) {
+    const [W, H] = c.size || [CW, CH];
     const media = c.video
-      ? `<video class="m" src="${c.src}"${c.poster ? ` poster="${c.poster}"` : ""} muted loop playsinline preload="metadata" data-auto style="${rect(c.rest)};--hv:${hv(c.rest, c.hover)}"></video>`
-      : `<img class="m${c.mul ? " mul" : ""}" src="${c.src}" alt="" loading="lazy" style="${rect(c.rest)};--hv:${hv(c.rest, c.hover)}">`;
-    return `<a class="card${c.light ? " light" : ""}${c.noStroke ? " nostroke" : ""}" href="#${c.id}" data-card="${c.id}" aria-label="${c.title}"${c.titleTop ? ` style="--tt:${pc(c.titleTop, CH)}"` : ""}>
+      ? `<video class="m" src="${c.src}"${c.poster ? ` poster="${c.poster}"` : ""} muted loop playsinline preload="metadata" data-auto style="${rect(c.rest, W, H)};--hv:${hv(c.rest, c.hover)}"></video>`
+      : `<img class="m${c.mul ? " mul" : ""}" src="${c.src}" alt="" loading="lazy" style="${rect(c.rest, W, H)};--hv:${hv(c.rest, c.hover)}">`;
+    return `<a class="card${c.wide ? " wide" : ""}${c.light ? " light" : ""}${c.noStroke ? " nostroke" : ""}" href="#${c.id}" data-card="${c.id}" aria-label="${c.title}"${c.titleTop ? ` style="--tt:${pc(c.titleTop, H)}"` : ""}>
       ${media}<span class="t">${c.title}</span></a>`;
   }
 
@@ -77,7 +80,7 @@
       { t: "<p>Orderly also suggests when to meet up. Because it can see your and your friend’s calendars, it knows when you’re both free and where your events are. When you’re both free and nearby, the app suggests a time and place to meet, and writes the message for you.</p>" },
       { items: [["assets/or-suggest.mp4", 1174, 871, { v: 1, poster: "assets/or-suggest-poster.webp", fit: "fill" }]] },
       { t: "<p>Process</p><p>I started with time management: how might we help students organize their time and manage personal and school life in one place?</p>" },
-      { items: [["assets/or-motion.mp4", 872, 345.5, { v: 1, poster: "assets/or-motion-poster.webp" }]] },
+      { items: [["assets/or-motion.mp4", 1174, 465.2, { v: 1, poster: "assets/or-motion-poster.webp" }]] },
       { t: "<p>Research<br>I interviewed 4 international students studying in New York, ages 18-21, about daily life, family back home, and the tools they use to stay in touch with family and friends.</p>" },
       { items: [["assets/or-wire.webp", 873, 379, {}]] },
       { t: "<p>A few things kept coming up across all of the interviews:</p><p>Staying close takes a lot of effort. In New York you don’t see the same people every day, so friendships only last if you actively keep them going.<br>Time zones restrict when international students can call home. One student calls her family only in a small window because of a 13–14 hour difference, another said her mom’s most common text is “Are you asleep?”</p><p>The tools they use right now don’t help much. Notion feels too complex to set up, and Apple Calendar shows too little to connect with someone. As one student put it, there should be a “golden middle.”</p>" },
@@ -86,6 +89,38 @@
       { caps: ["Solo event creation", "Group event creation"], gap: 321, items: [
         ["assets/orderly-weekly.mp4", 486, 709, { v: 1, c: PH_C, r: TOP20 }], ["assets/orderly-group-event.mp4", 454, 709, { v: 1, c: [140.39, 131.2, -22.63, -15.6], r: TOP20 }]] },
       { t: "<p>This project was my first end-to-end app design. I learned how much real users shape the product. My first idea seemed more like time management, but talking to the target audience turned it into an app about staying connected.</p>" }
+    ]},
+    // Common Ground (Figma "common ground open"): same layout as Orderly — 762 text column, wide pictures
+    commonground: { title: "Common Ground", when: "November 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
+      { t: "<p>Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>" },
+      { items: [["assets/cg-hero.mp4", 1218, 666.9, { v: 1, poster: "assets/cg-hero-poster.webp", ml: -36 }]] },
+      { t: "<p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>" },
+      { items: [["assets/cg-notes.mp4", 1236, 437.2, { v: 1, poster: "assets/cg-notes-poster.webp" }]] },
+      { t: "<p>“I wish I could” is a prompt that is simple enough to have something to say but also relatable enough for very different people to find something for themselves there.</p>" },
+      { items: [["assets/cg-bag.mp4", 1256, 635.9, { v: 1, poster: "assets/cg-bag-poster.webp" }]] },
+      { t: "<p>The notes are grouped together and placed based on what is written. Notes are grouped by meaning. There is an AI connected that reads the handwriting and turns its meaning into a long list of numbers. Notes with similar numbers end up close together on the x, y and z axes, the same logic as the TensorFlow Projector.</p>" },
+      { items: [["assets/cg-map.mp4", 1276, 783.2, { v: 1, poster: "assets/cg-map-poster.webp" }]] },
+      { t: "<p>Groups appear based on what is written on the note. They only appear once 3 or more similar notes of the same topic exist. The map re-centers as new groups form, so older notes do not get priority.</p>" },
+      { items: [["assets/cg-sending.mp4", 1236, 695, { v: 1, poster: "assets/cg-sending-poster.webp" }]] },
+      { t: "<p>Notes are submitted through a QR code and appear in my Google Sheets document. There I can browse through them and monitor if any of the notes need to be deleted because they are inappropriate or reveal any personal information.</p>" },
+      { items: [["assets/cg-flying.mp4", 1236, 695, { v: 1, poster: "assets/cg-flying-poster.webp" }]] },
+      { t: "<p>When a QR code near a laptop is scanned, I made a feature where the laptop sees that you scanned the specific QR code and is awaiting your note. When you submit it, you can see it fly onto the map live.</p>" },
+      { mgap: 10, items: [["assets/cg-sheet.webp", 613, 434, {}], ["assets/cg-email.webp", 613, 434, {}]] },
+      { t: "<p>Every 10 notes, I get an email to check the document, so I can check if the notes are appropriate and if anything needs changing. This is done to make sure that to some degree notes can be posted without me, but there is still some order. Notes with people in them, self-harm, or other personal information are flagged and not posted on the website, and I get an email.</p>" },
+      { items: [["assets/cg-responses.mp4", 1276, 789.5, { v: 1, poster: "assets/cg-responses-poster.webp" }]] },
+      { t: "<p>You can also add a response to notes through a QR code. The responses appear on the edge of the note you responded to, and you can click between them or move around to clearly see each one.</p>" },
+      { items: [["assets/cg-scan.mp4", 1256, 632.7, { v: 1, poster: "assets/cg-scan-poster.webp" }]] },
+      { t: "<p>Process</p><p>I started this project curious about how people interact with digital media. After a lot of ideation, my question went from how people interact with the web to how they interact with each other through it. Could I build a platform that doesn't just study people, but also gives them a space to express themselves?</p>" },
+      { items: [["assets/cg-process.webp", 1256, 647, {}]] },
+      { t: "<p>I decided that writing notes on physical paper would bring back the human aspect to the digital. I bought 2,400 sticky notes and asked people around me to finish the sentence “I wish I could…”. After writing, they were asked to flip the note over and put it in a closed bag, so the answers were anonymous. These notes became the first ones on the map.</p>" },
+      { items: [["assets/cg-paper.webp", 1256, 647, {}]] },
+      { t: "<p>My hypothesis was that most people have thoughts and worries they don't feel comfortable sharing, even with loved ones. To test it, I ran a survey and got 37 responses.</p>" },
+      { items: [["assets/cg-survey.webp", 1173, 565, {}]] },
+      { t: "<p>After the survey, I concluded that people carry the same worries but don't share them, so each person ends up feeling alone.</p>" },
+      { items: [["assets/cg-stats.webp", 1221, 357, {}]] },
+      { t: "<p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>" },
+      { items: [["assets/cg-opening.mp4", 1253, 704.8, { v: 1, poster: "assets/cg-opening-poster.webp" }]] },
+      { t: "<p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear for someone seeing it for the first time.</p>" }
     ]},
     powerpoints: { title: "PowerPoints", when: "April 2025", v2: { head: 872, col: 872, gap: 53, cls: "pp" }, blocks: [
       { t: "<p>Long hours of studying and working can leave students physically exhausted and mentally drained. Between all-nighters, demanding deadlines, and hours spent at a desk, pain and fatigue often build up in different parts of the body. But what if we could move that discomfort somewhere else, or share it with someone else? PowerPoints explores this possibility through a speculative app that allows users to track, redistribute, and transfer physical energy and pain within their bodies and between other people.</p>" },
@@ -200,7 +235,7 @@
   const HOME = `<main data-page="home" class="home">${window.SKY_HTML}
     <header class="top"><a class="logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="nav"><a href="#about">About</a><a href="#playground">Playground</a></nav></header>
     <section class="hero" id="intro" data-units="hero" aria-label="Introduction">${window.INTRO_HTML}</section>
-    <div class="cards">${cardHTML(CARDS[0])}${cardHTML(CARDS[1])}</div>
+    <div class="cards">${cardHTML(CARDS[0])}${cardHTML(CARDS[1])}${cardHTML(CARDS[2])}</div>
     ${footHTML()}<div class="trail"></div></main>`;
 
   /* ---------- Videos start when you scroll to them (40% on screen), from the beginning ---------- */

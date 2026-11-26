@@ -17,6 +17,37 @@
   const group = (gap, parts) => `<div class="ph-stack" style="gap:${p(gap)}">${parts.join("")}</div>`;
 
   const CASES = {
+    commonground: { title: "Common Ground", when: "November 2026", body: [group(40, [
+      text("<p>Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>"),
+      item(["assets/cg-hero.mp4", 354, 193.8, { v: 1, poster: "assets/cg-hero-poster.webp" }]),
+      text("<p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>"),
+      item(["assets/cg-notes.mp4", 354, 125.2, { v: 1, poster: "assets/cg-notes-poster.webp" }]),
+      text("<p>“I wish I could” is a prompt that is simple enough to have something to say but also relatable enough for very different people to find something for themselves there.</p>"),
+      item(["assets/cg-bag.mp4", 354, 179.2, { v: 1, poster: "assets/cg-bag-poster.webp" }]),
+      text("<p>The notes are grouped together and placed based on what is written. Notes are grouped by meaning. There is an AI connected that reads the handwriting and turns its meaning into a long list of numbers. Notes with similar numbers end up close together on the x, y and z axes, the same logic as the TensorFlow Projector.</p>"),
+      item(["assets/cg-map.mp4", 354, 217.3, { v: 1, poster: "assets/cg-map-poster.webp" }]),
+      text("<p>Groups appear based on what is written on the note. They only appear once 3 or more similar notes of the same topic exist. The map re-centers as new groups form, so older notes do not get priority.</p>"),
+      item(["assets/cg-sending.mp4", 354, 199.1, { v: 1, poster: "assets/cg-sending-poster.webp" }]),
+      text("<p>Notes are submitted through a QR code and appear in my Google Sheets document. There I can browse through them and monitor if any of the notes need to be deleted because they are inappropriate or reveal any personal information.</p>"),
+      item(["assets/cg-flying.mp4", 354, 199.1, { v: 1, poster: "assets/cg-flying-poster.webp" }]),
+      text("<p>When a QR code near a laptop is scanned, I made a feature where the laptop sees that you scanned the specific QR code and is awaiting your note. When you submit it, you can see it fly onto the map live.</p>"),
+      `<div class="mrow" style="gap:${p(10)}">${item(["assets/cg-sheet.webp", 172, 121.8, {}])}${item(["assets/cg-email.webp", 172, 121.8, {}])}</div>`,
+      text("<p>Every 10 notes, I get an email to check the document, so I can check if the notes are appropriate and if anything needs changing. This is done to make sure that to some degree notes can be posted without me, but there is still some order. Notes with people in them, self-harm, or other personal information are flagged and not posted on the website, and I get an email.</p>"),
+      item(["assets/cg-responses.mp4", 354, 219.0, { v: 1, poster: "assets/cg-responses-poster.webp" }]),
+      text("<p>You can also add a response to notes through a QR code. The responses appear on the edge of the note you responded to, and you can click between them or move around to clearly see each one.</p>"),
+      item(["assets/cg-scan.mp4", 354, 178.3, { v: 1, poster: "assets/cg-scan-poster.webp" }]),
+      text("<p>Process</p><p>I started this project curious about how people interact with digital media. After a lot of ideation, my question went from how people interact with the web to how they interact with each other through it. Could I build a platform that doesn't just study people, but also gives them a space to express themselves?</p>"),
+      item(["assets/cg-process.webp", 354, 182.4, {}]),
+      text("<p>I decided that writing notes on physical paper would bring back the human aspect to the digital. I bought 2,400 sticky notes and asked people around me to finish the sentence “I wish I could…”. After writing, they were asked to flip the note over and put it in a closed bag, so the answers were anonymous. These notes became the first ones on the map.</p>"),
+      item(["assets/cg-paper.webp", 354, 182.4, {}]),
+      text("<p>My hypothesis was that most people have thoughts and worries they don't feel comfortable sharing, even with loved ones. To test it, I ran a survey and got 37 responses.</p>"),
+      item(["assets/cg-survey.webp", 354, 170.5, {}]),
+      text("<p>After the survey, I concluded that people carry the same worries but don't share them, so each person ends up feeling alone.</p>"),
+      item(["assets/cg-stats.webp", 354, 103.5, {}]),
+      text("<p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>"),
+      item(["assets/cg-opening.mp4", 354, 199.1, { v: 1, poster: "assets/cg-opening-poster.webp" }]),
+      text("<p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear for someone seeing it for the first time.</p>")
+    ])]},
     orderly: { title: "Orderly", when: "September - December 2025", body: [group(40, [
       text("<p>Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.</p>"),
       item(["assets/or-quotes.webp", 354, 173.1, {}]),
@@ -87,6 +118,7 @@
   /* home cards — all the same size (354 × 454); the Orderly and PowerPoints phones are the same size (360 tall) */
   const CS = [354, 454];
   const CARDS = [
+    { id: "commonground", title: "Common Ground", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", v: 1, size: CS, box: [12, 120, 330, 199.6], tt: 410 },
     { id: "orderly", title: "Orderly", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", v: 1, size: CS, box: [2.1, -44, 349.8, 507.8], tt: 410 },
     { id: "powerpoints", title: "PowerPoints", src: "assets/pp-card.png", size: CS, box: [-42.7, 0.8, 444.6, 419], tt: 410 }
   ];

@@ -275,6 +275,9 @@ a.pg-item:hover .pg-cap { color: #000; }
 /* home cards: one row of two 819×740 cards, rising 56 into the hero */
 .cards { position: relative; z-index: 2; gap: calc(30 * var(--u)); padding: 0 calc(30 * var(--u)); margin-top: calc(-56 * var(--u)); }
 .card { width: calc(819 * var(--u)); height: calc(740 * var(--u)); background: #fff; }
+.cards { flex-wrap: wrap; row-gap: calc(30 * var(--u)); }   /* Figma home: 2 cards, then 1 wide card */
+.card.wide { width: calc(1668 * var(--u)); }
+.card.wide .m { border-radius: calc(40 * var(--u)); }
 .card:hover .t, .card:focus-visible .t { top: var(--tt, 5%); }
 
 /* case pages v2 (Orderly, PowerPoints) */
