@@ -18,7 +18,7 @@
 
   const CASES = {
     commonground: { title: "Common Ground", when: "November 2026", body: [group(40, [
-      text("<p>Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>"),
+      text("<p><a href=\"https://aiyazhumagaliyeva.github.io/common-ground/\" target=\"_blank\" rel=\"noopener\">Common Ground</a> is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>"),
       item(["assets/cg-hero.mp4", 354, 193.8, { v: 1, poster: "assets/cg-hero-poster.webp" }]),
       text("<p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>"),
       item(["assets/cg-notes.mp4", 354, 125.2, { v: 1, poster: "assets/cg-notes-poster.webp" }]),

@@ -92,7 +92,7 @@
     ]},
     // Common Ground (Figma "common ground open"): same layout as Orderly — 762 text column, wide pictures
     commonground: { title: "Common Ground", when: "November 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
-      { t: "<p>Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>" },
+      { t: "<p><a href=\"https://aiyazhumagaliyeva.github.io/common-ground/\" target=\"_blank\" rel=\"noopener\">Common Ground</a> is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>" },
       { items: [["assets/cg-hero.mp4", 1218, 666.9, { v: 1, poster: "assets/cg-hero-poster.webp", ml: -36 }]] },
       { t: "<p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>" },
       { items: [["assets/cg-notes.mp4", 1236, 437.2, { v: 1, poster: "assets/cg-notes-poster.webp" }]] },
