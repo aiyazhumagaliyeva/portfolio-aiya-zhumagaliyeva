@@ -322,3 +322,15 @@ a.pg-item:hover .pg-cap { color: #000; }
   font-family: var(--helv); font-size: calc(20 * var(--fu)); line-height: normal; color: rgba(0, 0, 0, .55); transition: opacity .4s var(--ease); }
 .apple-hint.gone { opacity: 0; }
 @media (max-width: 760px) { .apple-hint { font-size: calc(30 * var(--fu)); } }
+
+/* footer spans the same width as the home cards: 30 px from each edge (1668 wide); the right-hand text keeps its distance from the right edge */
+@media (min-width: 761px) {
+  .foot-row { padding-left: calc(30 * var(--u)); padding-right: calc(30 * var(--u)); }
+  .frame.foot { width: calc(1668 * var(--u)); }
+  .foot h2 { left: calc(1080 * var(--fu)); }
+  .foot-links { left: calc(1050 * var(--fu)); }
+}
+
+/* Safari can draw a thin grey hairline around scaled videos: trim 1 px and let the mask clip rounded corners cleanly */
+.mi { -webkit-mask-image: -webkit-radial-gradient(white, black); }
+.mi > video { clip-path: inset(1px); }

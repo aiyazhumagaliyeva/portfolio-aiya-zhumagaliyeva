@@ -49,7 +49,7 @@
 
   /* ---------- Shared blocks ---------- */
   function footHTML() {
-    return `<div class="foot-row"><footer class="frame foot" data-sky="foot">
+    return `<div class="foot-row"><footer class="frame foot" data-sky="foot" data-units="foot">
       <canvas class="sky"></canvas>
       <div class="apple-slot"></div>
       <h2>Get in Touch!</h2>
@@ -241,16 +241,25 @@
   /* ---------- Videos start when you scroll to them (40% on screen), from the beginning ---------- */
   const vidIO = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
-    if (e.intersectionRatio >= 0.4) { const p = v.play(); if (p) p.catch(() => {}); }
-    else { v.pause(); if (!e.isIntersecting) v.currentTime = 0; }   // fully off screen → rewind, so it starts fresh next time
+    if (e.intersectionRatio >= 0.4) { v.dataset.want = 1; tryPlay(v); }
+    else { delete v.dataset.want; v.pause(); if (!e.isIntersecting) v.currentTime = 0; }   // fully off screen → rewind, so it starts fresh next time
   }), { threshold: [0, 0.4] });
+  /* Safari can refuse play() on page load (for example in Low Power Mode) or call it before the video is ready.
+     So: retry when the video can play, and again on the first tap / key / scroll-wheel on the page. */
+  function tryPlay(v) {
+    v.muted = true;
+    const p = v.play();
+    if (p) p.catch(() => { if (v.readyState < 3) v.addEventListener("canplay", () => v.dataset.want && v.play().catch(() => {}), { once: true }); });
+  }
+  const kick = () => document.querySelectorAll("video[data-want]").forEach((v) => { if (v.paused) tryPlay(v); });
+  ["pointerdown", "keydown", "touchstart", "wheel"].forEach((t) => addEventListener(t, kick, { passive: true }));
   const watchVideos = (root) => root.querySelectorAll("video[data-auto]").forEach((v) => { v.muted = true; vidIO.observe(v); });
 
   /* ---------- Frame units + skies + apples ---------- */
   function setFrameUnits(root) {
     root.querySelectorAll(".frame, [data-units]").forEach((f) => {
       const w = f.getBoundingClientRect().width || 1590 * U;   // (phone: 354 phone px wide)
-      f.style.setProperty("--fu", w / (f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : FRAME_UNITS(PHONE.matches)) + "px");
+      f.style.setProperty("--fu", w / (f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : (f.dataset.units === "foot" && !PHONE.matches) ? 1668 : FRAME_UNITS(PHONE.matches)) + "px");
     });
     const colW = innerWidth - 32;
     document.documentElement.style.setProperty("--m", PHONE.matches ? colW / 1000 + "px" : "var(--u)");
