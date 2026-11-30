@@ -26,14 +26,31 @@
     const sky = new S.Sky(skyEl.querySelector("canvas.sky"), { weights: [1, 0, 0] });
     const layer = new WeatherLayer(skyEl.querySelector(".wx-layer"));
     const wx = frame.querySelector(".intro-wx");
-    const apple = new Apple(frame.querySelector(".apple-slot"), { follow: true, blink: true });
+    // TRY layout: three apples, 20% smaller (0.352 scale → the 1147 × 309 sky card is 3258.5 × 877.8 units), lighter gravity
+    if (opts.b) {
+      const slots = [...frame.querySelectorAll(".apple-slot")];
+      const group = [];   // all three share one floor and bump into each other
+      const B = { W: 3258.5, H: 877.8, minX: 205, maxX: 3258.5 - 205, minY: 205, G: 2200, bounce: 0.5, vmax: 7000, throwK: 1.6, group, R: 165 };   // no rest: they drop in
+      const spots = [[2969, 30], [2810, -14], [2650, 12]];   // [x, tilt]: they fall close together, land and bump apart
+      const apples = slots.map((el, i) => {
+        const ap = new Apple(el, { follow: true, blink: true });
+        const ph = new ApplePhysics(ap, frame, Object.assign({}, B, { x: spots[i][0], y: 877.8 - 215, a: spots[i][1] }));
+        el.style.animationDelay = el.querySelector(".apple-face").style.animationDelay = (i * 0.45) + "s";
+        return { ap, ph };
+      });
+      var apple = apples[0].ap, phys = { start() { apples.forEach((a, i) => setTimeout(() => a.ph.start(), 250 + i * 380)); } };
+    } else {
+    var apple = new Apple(frame.querySelector(".apple-slot"), { follow: true, blink: true });
     // Figma: apple centre (1340.4, 294.4) in the 1634.8 × 588.8 container, turned 30°.
     // Drag and throw it from edge to edge; it passes behind the text.
-    const o = phone
+    // TRY layout: apple centre (1045.5, 210.5) in the 1147 × 309 sky card at 0.44 scale (2607.4 units wide); it rests there, no fall
+    const o = opts.b ? { W: 2607.4, H: 702.4, x: 2376.7, y: 450, a: 30, minX: 215, maxX: 2376.7, minY: 215, rest: true }
+      : phone
       ? { W: 839.7, H: 250 * PK, x: 177 * PK, y: 250 * PK - 196, a: 30, minX: 215, maxX: 839.7 - 215 }
       : { W: 1634.8, H: 588.8, x: 1340.4, y: 294.4, a: 30, minX: 215, maxX: 1634.8 - 215 };
-    o.hint = frame.querySelector(".apple-hint"); o.hintDx = 170; o.hintDy = -235;   // shows on every visit until the apple is grabbed
-    const phys = new ApplePhysics(apple, frame, o);
+    if (!opts.b) { o.hint = frame.querySelector(".apple-hint"); o.hintDx = 170; o.hintDy = -235; }   // shows on every visit until the apple is grabbed
+    var phys = new ApplePhysics(apple, frame, o);
+    }
     new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { phys.start(); ob.disconnect(); } }, { threshold: 0.2 }).observe(frame);
 
     const over = {};

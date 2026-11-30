@@ -131,6 +131,39 @@
       <span class="ph-card-t" style="top:${pct(c.tt, H)}">${c.title}</span></a>`;
   }
 
+  /* TRY phone layout (Figma "iPhone 18 Pro - 1", 517:351, 402 wide → --q). Same content: menu button, intro, 3 cards, footer. */
+  const q = (n) => `calc(${n} * var(--q))`;
+  const BCARDS = [   // [id, title, src, poster, video, card w, h, media x, y, w, h, title top]
+    ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 356, 16.5, 62, 328, 200, 331],   // same size as the other two cards
+    ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 356, 36.6, -56, 286.8, 416.6, 331],
+    ["powerpoints", "PowerPoints", "assets/pp-card.png", "", 0, 361, 356, -6, -21, 372, 350, 331]
+  ];
+  const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, tt]) => {
+    const m = v ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="metadata" data-auto class="fill"></video>` : `<img src="${src}" alt="" class="fill contain">`;
+    return `<a class="ph-card phb-card" href="#${id}" style="width:${q(W)};height:${q(H)}">
+      <span class="ph-card-m" style="left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}">${m}</span>
+      <span class="phb-card-t" style="top:${pct(tt, H)}">${t}</span></a>`;
+  };
+  // phone top bar: "Aiya" + menu button that opens a full-page menu (like the Common Ground site)
+  const PHB_HEAD = `<header class="phb-top"><a class="phb-name" href="#">Aiya</a>
+      <button class="phb-menu" type="button" aria-label="Open the menu" aria-expanded="false"><img src="assets/menu.svg" alt=""></button></header>
+    <div class="phb-full" hidden>
+      <div class="phb-full-top"><a class="phb-name" href="#">Aiya</a><button class="phb-close" type="button" aria-label="Close the menu"><img src="assets/close.svg" alt=""></button></div>
+      <nav class="phb-full-items"><a href="#about">About</a><a href="#playground">Playground</a><a href="#" data-to-foot>Contact</a></nav>
+    </div>`;
+  window.PHB_HEAD = PHB_HEAD;
+  window.PHONE_HOME_B = (links) => `<main data-page="home" class="ph phb home">
+    ${PHB_HEAD}
+    <p class="phb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
+    <p class="phb-now">Right now exploring how people interact with each other and AI.</p>
+    <div class="phb-cards">${BCARDS.map(bcard).join("")}
+      ${window.PHONE_FOOT_B(links)}</div></main>`;
+  // the same footer on every phone page
+  window.PHONE_FOOT_B = (links) => `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>
+        <h2>Get in Touch!</h2>
+        <nav class="phb-links"><a href="${links.email}">Email</a><a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${links.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${links.github}" target="_blank" rel="noopener">GitHub</a></nav>
+      </footer>`;
+
   window.PHONE_PAGES = {
     home: (intro, foot) => `<main data-page="home" class="ph home">${window.SKY_HTML}
       <header class="ph-top"><a class="ph-logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="ph-navs"><a class="ph-nav" href="#about">About</a><a class="ph-nav" href="#playground">Playground</a></nav></header>
@@ -139,8 +172,7 @@
         ${CARDS.map(card).join("")}
         ${foot}
       </div></main>`,
-    playground: (foot) => `<main data-page="playground" class="ph">
-      <header class="ph-top"><a class="ph-logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="ph-navs"><a class="ph-nav" href="#about">About</a><a class="ph-nav" href="#playground">Playground</a></nav></header>
+    playground: (foot, back) => `<main data-page="playground" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
       <div class="ph-col"><div class="pg-list">${window.PLAY_LIST()}</div>${foot}</div></main>`,
     case: (id, back, foot) => {
       const c = CASES[id];
@@ -153,8 +185,7 @@
           ${foot}
         </div></main>`;
     },
-    about: (back, foot, bio, jobs) => `<main data-page="about" class="ph">
-      <header class="ph-top"><a class="ph-logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="ph-navs"><a class="ph-nav" href="#about">About</a><a class="ph-nav" href="#playground">Playground</a></nav></header>
+    about: (back, foot, bio, jobs) => `<main data-page="about" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
       <div class="ph-col ph-col-ab">
         <div class="ph-stack" style="gap:${p(23)}">
           ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio)])}

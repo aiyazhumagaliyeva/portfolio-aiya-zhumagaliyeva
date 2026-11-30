@@ -40,7 +40,7 @@
     if (opt.blink) this.scheduleBlink();
     if (opt.follow) {
       addEventListener("pointermove", (e) => this.aim(e.clientX, e.clientY), { passive: true });
-      const tick = () => { this.stepEyes(); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+      const tick = () => { this.stepEyes(); if (host.isConnected || !this.ticked) requestAnimationFrame(tick); this.ticked = true; }; requestAnimationFrame(tick);
     }
   }
   Apple.prototype.setState = function (s) { this.state = s; this.host.dataset.eyes = s; };
@@ -98,10 +98,30 @@
   function Physics(obj, frame, o) {
     const el = obj.host, SW = (o.S || [431, 431])[0], SH = (o.S || [431, 431])[1];
     const st = { x: o.x, y: reduce || o.rest ? o.y : o.y - o.H - 300, vx: 0, vy: 0, a: o.a, va: 0, held: false };
-    const G = 5200, BOUNCE = 0.38;
+    const G = o.G || 5200, BOUNCE = o.bounce || 0.38, VMAX = o.vmax || 2500;   // o.G lower = floatier, easier to throw
     const unit = () => frame.getBoundingClientRect().width / o.W || 1;
     let lastT = 0, started = reduce || !!o.rest, grab = null, hist = [];
     obj.angle = st.a;
+    this.st = st;
+    if (o.group) o.group.push(this);   // apples in one group bump into each other
+    const R = o.R || 170;              // collision radius (Figma units) — roughly the visible apple
+    const collide = () => {
+      for (const other of o.group) {
+        if (other === this) continue;
+        const os = other.st, dx = st.x - os.x, dy = st.y - os.y, d = Math.hypot(dx, dy) || 0.01, min = R * 2;
+        if (d >= min) continue;
+        const nx = dx / d, ny = dy / d, push = min - d;
+        if (os.held) { st.x += nx * push; st.y += ny * push; }
+        else { st.x += nx * push / 2; st.y += ny * push / 2; os.x -= nx * push / 2; os.y = Math.min(other.floor, os.y - ny * push / 2); }
+        const rv = (st.vx - os.vx) * nx + (st.vy - os.vy) * ny;
+        if (rv < 0) {
+          const j = -(1 + 0.6) * rv / (os.held ? 1 : 2);
+          st.vx += j * nx; st.vy += j * ny; st.va += j * 0.04 * (Math.random() < 0.5 ? -1 : 1);
+          if (!os.held) { os.vx -= j * nx; os.vy -= j * ny; os.va -= j * 0.04; }
+        }
+      }
+    };
+    this.floor = o.y;
     const paint = () => {
       el.style.transform = `translate(calc(${(st.x - SW / 2).toFixed(2)} * var(--fu)), calc(${(st.y - SH / 2).toFixed(2)} * var(--fu))) rotate(${st.a.toFixed(2)}deg)`;
       obj.angle = st.a;
@@ -123,13 +143,17 @@
           else st.vy = 0;
           st.vx *= 0.86;
         }
+        if (o.group) { collide(); if (st.y > o.y) st.y = o.y; if (st.x < o.minX) st.x = o.minX; if (st.x > o.maxX) st.x = o.maxX; }
         if (st.x < o.minX) { st.x = o.minX; st.vx = Math.abs(st.vx) * 0.5; }
         if (st.x > o.maxX) { st.x = o.maxX; st.vx = -Math.abs(st.vx) * 0.5; }
+        if (st.y >= o.y) this.landed = true;
+        if (o.minY != null && this.landed && st.y < o.minY) { st.y = o.minY; st.vy = Math.abs(st.vy) * 0.5; }   // ceiling (after it has dropped in): stays inside its box
         // tilt springs back to the Figma angle
         st.va += ((o.a - st.a) * 40 - st.va * 7) * dt; st.a += st.va * dt;
         paint();
       }
-      requestAnimationFrame(step);
+      if (el.isConnected || !this.stepped) requestAnimationFrame(step);   // stops once its page is rebuilt
+      this.stepped = true;
     };
     requestAnimationFrame(step);
 
@@ -176,7 +200,8 @@
       const f = frame.getBoundingClientRect(), k = unit();
       const nx = (e.clientX - f.left) / k - grab.dx, ny = (e.clientY - f.top) / k - grab.dy;
       st.a += ((o.a + (nx - st.x) * 0.9) - st.a) * 0.25;
-      st.x = Math.max(o.minX - 120, Math.min(o.maxX + 120, nx)); st.y = Math.min(o.y, ny);
+      const slack = o.minY != null ? 0 : 120;   // boxed apple can't be dragged out of its container
+      st.x = Math.max(o.minX - slack, Math.min(o.maxX + slack, nx)); st.y = Math.min(o.y, o.minY != null ? Math.max(o.minY, ny) : ny);
       hist.push({ t: performance.now(), x: st.x, y: st.y }); if (hist.length > 6) hist.shift();
       paint();
     });
@@ -184,7 +209,8 @@
       if (!st.held) return;
       st.held = false; obj.dragging = false; obj.refresh && obj.refresh(); el.classList.remove("held");
       const a = hist[0], b = hist[hist.length - 1], dt = Math.max(0.016, (b.t - a.t) / 1000);
-      st.vx = Math.max(-2500, Math.min(2500, (b.x - a.x) / dt)); st.vy = Math.max(-2500, Math.min(2500, (b.y - a.y) / dt));
+      const K = o.throwK || 1;   // >1 = a flick sends it further
+      st.vx = Math.max(-VMAX, Math.min(VMAX, K * (b.x - a.x) / dt)); st.vy = Math.max(-VMAX, Math.min(VMAX, K * (b.y - a.y) / dt));
     };
     el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
   }

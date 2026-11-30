@@ -9,6 +9,11 @@
     U = Math.min(w, 1728) / 1728;
     document.documentElement.style.setProperty("--u", U + "px");
     document.documentElement.style.setProperty("--p", Math.min(w / 393, 1.1) + "px");   // phone layout never grows past 110%
+    document.documentElement.style.setProperty("--q", Math.min(w / 402, 1.1) + "px");   // TRY phone layout (Figma 402 frame)
+    document.documentElement.style.setProperty("--k", Math.min(w, 1728) / 1512 + "px");
+    // text never shrinks below 85% (normal layout) / 90% (side-menu layout), even in a narrow window
+    document.documentElement.style.setProperty("--tu", Math.max(U, 0.85) + "px");
+    document.documentElement.style.setProperty("--tk", Math.max(Math.min(w, 1728) / 1512, 0.9) + "px");   // TRY layout: Figma "MacBook Pro 14" frame (1512 wide)
   }
   setUnits();
   const px = (n) => `calc(${n} * var(--u))`, mx = (n) => `calc(${n} * var(--m))`;
@@ -190,8 +195,8 @@
     ["Product Designer at Oki (Aleem)", "August 2025 - May 2026", `I designed <a href="https://oki.team" target="_blank" rel="noopener">“Aleem,”</a> the mascot of an AI English-learning app that hit #1 in the App Store Education category across five Central Asian countries, surpassing Duolingo in ranking within three days; 300,000+ downloads by December 2025.`],
     ["Brand Designer at Energo University", "December 2024", "I designed a merchandise collection for a 5,000+ student campus, drawing on Kazakh ornamental patterns, nomadic architecture, and traditional musical instruments. The collection now regularly appears in student-generated social media content and worn by students on campus."]
   ].map(([t, d, x]) => `<div class="job"><div class="jh"><h3>${t}</h3><p class="when">${d}</p></div><p>${x}</p></div>`).join("");
-  const ABOUT = `<main class="ab" data-page="about">
-    <header class="top"><a class="logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="nav"><a href="#about" aria-current="page">About</a><a href="#playground">Playground</a></nav></header>
+  const ABOUT = `<main class="ab" data-page="about">${BACK}
+    <div class="ab-top"></div>
     <div class="col">
       <div class="ab-photo"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva"></div>
       <div class="txt">${BIO}</div>
@@ -226,11 +231,32 @@
     const ext = href && href[0] !== "#" ? ' target="_blank" rel="noopener"' : "";   // case studies open here, other sites in a new tab
     return href ? `<a class="pg-item" href="${href}"${ext}>${inner}</a>` : `<div class="pg-item">${inner}</div>`;
   }
-  const PLAYGROUND = `<main data-page="playground" class="pg">
-    <header class="top"><a class="logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="nav"><a href="#about">About</a><a href="#playground" aria-current="page">Playground</a></nav></header>
+  const PLAYGROUND = `<main data-page="playground" class="pg">${BACK}
+    <div class="ab-top"></div>
     <div class="pg-cols">${[0, 1, 2].map((c) => `<div class="pg-col">${PLAY.filter((x) => x[2] === c).map(playItem).join("")}</div>`).join("")}</div>
     ${footHTML()}</main>`;
   window.PLAY_LIST = () => PLAY.map(playItem).join("");
+
+  /* ---------- TRY: home with a left side menu (Figma "MacBook Pro 14 - 1", 505:125). Same content.
+     The apple sits in the sky card, doesn't fall, and wiggles every 3 s as a hint you can throw it. ---------- */
+  const HOME_B_ON = true; window.HOME_B_ON = HOME_B_ON;
+  const B_PP = { size: [1143, 471], rest: [282, -37, 579, 545], hover: [254, -63.4, 635, 597.7] };
+  const HOME_B = `<main data-page="home" class="home hb">
+    <aside class="hb-side">
+      <a class="hb-name" href="#">Aiya</a>
+      <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
+      <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
+      <nav class="hb-nav"><a href="#about">About</a><a href="#playground">Playground</a><a href="#" data-to-foot>Contact</a></nav>
+    </aside>
+    <div class="hb-col">
+      <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">
+        <div class="hb-sky">${window.SKY_HTML}</div>
+        <p class="intro-wx" aria-live="off"></p>
+        <div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div>
+      </section>
+      <div class="cards">${cardHTML(Object.assign({}, CARDS[0], { src: "assets/cg-card-y.mp4", poster: "assets/cg-card-y-poster.webp" }))}${cardHTML(Object.assign({}, CARDS[1], { src: "assets/orderly-card-b.mp4", poster: "assets/orderly-card-b-poster.webp" }))}${cardHTML(Object.assign({}, CARDS[2], B_PP))}</div>
+      ${footHTML()}
+    </div></main>`;
 
   const HOME = `<main data-page="home" class="home">${window.SKY_HTML}
     <header class="top"><a class="logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="nav"><a href="#about">About</a><a href="#playground">Playground</a></nav></header>
@@ -259,7 +285,7 @@
   function setFrameUnits(root) {
     root.querySelectorAll(".frame, [data-units]").forEach((f) => {
       const w = f.getBoundingClientRect().width || 1590 * U;   // (phone: 354 phone px wide)
-      f.style.setProperty("--fu", w / (f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : (f.dataset.units === "foot" && !PHONE.matches) ? 1668 : FRAME_UNITS(PHONE.matches)) + "px");
+      f.style.setProperty("--fu", w / (f.dataset.units === "herob" ? 3258.5 : f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : (f.dataset.units === "foot" && !PHONE.matches) ? 1668 : FRAME_UNITS(PHONE.matches)) + "px");
     });
     const colW = innerWidth - 32;
     document.documentElement.style.setProperty("--m", PHONE.matches ? colW / 1000 + "px" : "var(--u)");
@@ -272,18 +298,33 @@
     });
   }
 
+  // phone: the menu button opens a full-page menu; the X or any link in it closes it
+  document.addEventListener("click", (e) => {
+    const m = e.target.closest("main"), full = m && m.querySelector(".phb-full"); if (!full) return;
+    const open = (on) => { full.hidden = !on; document.documentElement.classList.toggle("menu-open", on); const b = m.querySelector(".phb-menu"); if (b) b.setAttribute("aria-expanded", String(on)); };
+    if (e.target.closest(".phb-menu")) return open(true);
+    if (e.target.closest(".phb-close") || e.target.closest(".phb-full-items a")) open(false);
+  });
+  // "Contact" in the side menu scrolls down to the Get in Touch footer
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-to-foot]"); if (!a) return;
+    e.preventDefault();
+    const f = a.closest("main").querySelector(".foot, .phb-foot"); if (f) f.scrollIntoView({ behavior: "smooth", block: "end" });
+  });
+
   /* ---------- Router ---------- */
   const app = $("#app");
   const pages = {};
   function page(name) {
     if (!pages[name]) {
       const P = PHONE.matches && window.PHONE_PAGES;
-      const html = P ? (name === "home" ? P.home(window.INTRO_HTML, footHTML()) : name === "about" ? P.about(BACK, footHTML(), BIO, JOBS) : name === "playground" ? P.playground(footHTML()) : P.case(name, BACK, footHTML()))
-                     : (name === "home" ? HOME : name === "about" ? ABOUT : name === "playground" ? PLAYGROUND : caseHTML(name));
+      const pf = HOME_B_ON ? `<div class="phb-foot-row">${window.PHONE_FOOT_B(LINKS)}</div>` : footHTML();   // phone: same footer as the home page
+      const html = P ? (name === "home" ? (HOME_B_ON ? window.PHONE_HOME_B(LINKS) : P.home(window.INTRO_HTML, footHTML())) : name === "about" ? P.about(BACK, pf, BIO, JOBS) : name === "playground" ? P.playground(pf, BACK) : P.case(name, BACK, pf))
+                     : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? PLAYGROUND : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
       setFrameUnits(el); watchVideos(el); mountFooter(el);
-      if (name === "home") window.mountIntro($("#intro"), el.querySelector(".hero-sky"), { phone: PHONE.matches });
+      if (name === "home" && !(PHONE.matches && HOME_B_ON)) window.mountIntro($("#intro"), el.querySelector(".hero-sky"), { phone: PHONE.matches, b: !PHONE.matches && HOME_B_ON });
     }
     return pages[name];
   }
@@ -300,10 +341,16 @@
   addEventListener("scroll", () => { if (route.prev === "home") route.homeY = scrollY; }, { passive: true });
   addEventListener("hashchange", route);
   addEventListener("resize", () => { setUnits(); Object.values(pages).forEach((el) => !el.hidden && setFrameUnits(el)); });
-  PHONE.addEventListener("change", () => location.reload());
+  // switching between phone and desktop size (resizing the window): rebuild the pages for the new size.
+  // (a page reload isn't always allowed inside embedded previews, so the pages are rebuilt in place)
+  PHONE.addEventListener("change", () => {
+    try { setUnits(); } catch (_) {}
+    Object.keys(pages).forEach((k) => { pages[k].remove(); delete pages[k]; });
+    route.prev = null; route();
+  });
   app.addEventListener("click", (e) => {   // the back arrow / logo go home without leaving a "#" in the address
-    const a = e.target.closest('a[href="#"]'); if (!a) return;
-    if (a.matches(".logo, .ph-logo")) { e.preventDefault(); location.assign(location.pathname + location.search); return; }   // the apples reload the whole page
+    const a = e.target.closest('a[href="#"]'); if (!a || a.hasAttribute("data-to-foot")) return;
+    if (a.matches(".logo, .ph-logo, .hb-name, .phb-name")) { e.preventDefault(); location.assign(location.pathname + location.search); return; }   // the apples reload the whole page
     e.preventDefault(); history.pushState(null, "", location.pathname + location.search); route();
   });
   route();

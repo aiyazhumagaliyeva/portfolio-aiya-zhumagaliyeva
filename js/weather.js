@@ -27,7 +27,8 @@
     let last = 0;
     const loop = (t) => {
       if (this.visible && t - last > 1000 / 40) { const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t; this.draw(dt, t); }
-      requestAnimationFrame(loop);
+      if (canvas.isConnected || !this.started) requestAnimationFrame(loop);   // stops once its page is rebuilt
+      this.started = true;
     };
     requestAnimationFrame(loop);
   }

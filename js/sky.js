@@ -147,6 +147,11 @@
   function loop(now) {
     if (now - last > 1000 / 30) {   // 30 fps is plenty for a slow sky
       last = now;
+      // skies whose page was rebuilt (phone ↔ desktop resize) are gone: free their WebGL context, so the browser never runs out
+      for (let i = skies.length - 1; i >= 0; i--) {
+        const s = skies[i];
+        if (!s.canvas.isConnected) { try { const x = s.gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } catch (_) {} skies.splice(i, 1); }
+      }
       skies.forEach((s) => { if (s.visible && s.canvas.offsetParent !== null) s.draw(now); });
     }
     if (!reduce) requestAnimationFrame(loop);
