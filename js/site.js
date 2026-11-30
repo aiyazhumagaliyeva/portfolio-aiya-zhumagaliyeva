@@ -252,7 +252,7 @@
       <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">
         <div class="hb-sky">${window.SKY_HTML}</div>
         <p class="intro-wx" aria-live="off"></p>
-        <div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div>
+        <div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div>
       </section>
       <div class="cards">${cardHTML(Object.assign({}, CARDS[0], { src: "assets/cg-card-y.mp4", poster: "assets/cg-card-y-poster.webp" }))}${cardHTML(Object.assign({}, CARDS[1], { src: "assets/orderly-card-b.mp4", poster: "assets/orderly-card-b-poster.webp" }))}${cardHTML(Object.assign({}, CARDS[2], B_PP))}</div>
       ${footHTML()}

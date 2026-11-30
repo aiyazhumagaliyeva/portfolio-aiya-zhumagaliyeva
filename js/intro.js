@@ -26,12 +26,12 @@
     const sky = new S.Sky(skyEl.querySelector("canvas.sky"), { weights: [1, 0, 0] });
     const layer = new WeatherLayer(skyEl.querySelector(".wx-layer"));
     const wx = frame.querySelector(".intro-wx");
-    // TRY layout: three apples, 20% smaller (0.352 scale → the 1147 × 309 sky card is 3258.5 × 877.8 units), lighter gravity
+    // TRY layout: five apples, 20% smaller (0.352 scale → the 1147 × 309 sky card is 3258.5 × 877.8 units), lighter gravity
     if (opts.b) {
       const slots = [...frame.querySelectorAll(".apple-slot")];
       const group = [];   // all three share one floor and bump into each other
       const B = { W: 3258.5, H: 877.8, minX: 205, maxX: 3258.5 - 205, minY: 205, G: 2200, bounce: 0.5, vmax: 7000, throwK: 1.6, group, R: 165 };   // no rest: they drop in
-      const spots = [[2969, 30], [2810, -14], [2650, 12]];   // [x, tilt]: they fall close together, land and bump apart
+      const spots = [[2969, 30], [2810, -14], [2650, 12], [2480, -22], [2320, 18]];   // [x, tilt]: five apples fall close together, land and bump apart
       const apples = slots.map((el, i) => {
         const ap = new Apple(el, { follow: true, blink: true });
         const ph = new ApplePhysics(ap, frame, Object.assign({}, B, { x: spots[i][0], y: 877.8 - 215, a: spots[i][1] }));
