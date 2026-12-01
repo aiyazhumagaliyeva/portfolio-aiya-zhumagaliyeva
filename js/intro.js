@@ -30,11 +30,12 @@
     if (opts.b) {
       const slots = [...frame.querySelectorAll(".apple-slot")];
       const group = [];   // all three share one floor and bump into each other
-      const B = { W: 3258.5, H: 877.8, minX: 205, maxX: 3258.5 - 205, minY: 205, G: 2200, bounce: 0.5, vmax: 7000, throwK: 1.6, group, R: 165 };   // no rest: they drop in
-      const spots = [[2969, 30], [2810, -14], [2650, 12], [2480, -22], [2320, 18]];   // [x, tilt]: five apples fall close together, land and bump apart
+      // 10% smaller again (sky card = 3620.6 × 975.3 units); bouncier hits, slides further, flicks go further
+      const B = { W: 3620.6, H: 975.3, minX: 205, maxX: 3620.6 - 205, minY: 205, G: 2000, bounce: 0.6, vmax: 9500, throwK: 2.2, restit: 0.95, friction: 0.93, group, R: 165 };   // no rest: they drop in
+      const spots = [[3331, 30], [3171, -14], [3011, 12], [2851, -22], [2691, 18]];   // [x, tilt]: five apples fall close together, land and bump apart
       const apples = slots.map((el, i) => {
         const ap = new Apple(el, { follow: true, blink: true });
-        const ph = new ApplePhysics(ap, frame, Object.assign({}, B, { x: spots[i][0], y: 877.8 - 215, a: spots[i][1] }));
+        const ph = new ApplePhysics(ap, frame, Object.assign({}, B, { x: spots[i][0], y: 975.3 - 215, a: spots[i][1] }));
         el.style.animationDelay = el.querySelector(".apple-face").style.animationDelay = (i * 0.45) + "s";
         return { ap, ph };
       });

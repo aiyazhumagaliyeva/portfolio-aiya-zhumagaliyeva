@@ -1,7 +1,9 @@
 /* Portfolio — pages: home (#), about (#about), case studies (#orderly, #commonground, #powerpoints, #afterimage, #open). */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
-  const PHONE = matchMedia("(max-width: 760px)");
+  // phone or desktop, read fresh every time (a stored MediaQueryList can go stale inside embedded views)
+  const PHONE_Q = "(max-width: 760px)", PHONE_MQ = matchMedia(PHONE_Q);
+  const PHONE = { get matches() { return matchMedia(PHONE_Q).matches; }, addEventListener: (t, f) => PHONE_MQ.addEventListener(t, f) };
   // sizes follow the window: desktop = Figma 1728 frame scaled to the window; phone = 393 frame scaled
   let U = 1;
   function setUnits() {
@@ -208,6 +210,7 @@
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster]
     ["assets/ati-fade-1.mp4", 335.9, 0, "After The Image, Parsons, Fall 2025", "#afterimage"],
     ["assets/ati-fade-2.mp4", 396.9, 1, "After The Image, Parsons, Fall 2025", "#afterimage"],
+    ["assets/arch-teatime.mp4", 533, 2, "Tea Time, Parsons, Fall 2026", null, "assets/arch-teatime.webp"],   // Figma: top of column 3
     ["assets/open-book.mp4", 404, 2, "Open 10AM-8PM, Parsons, Fall 2026", null, "assets/open-book-poster.webp"],   // no link for now
     ["assets/arch-allwater.jpg", 309, 0, "All Water LLC, Parsons, Fall 2026", "https://aiyazhumagaliyeva.github.io/all-water-llc/"],
     ["assets/arch-apples.mp4", 522, 1, "Apples are from Almaty, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/", "assets/arch-apples.jpg"],
@@ -240,7 +243,33 @@
   /* ---------- TRY: home with a left side menu (Figma "MacBook Pro 14 - 1", 505:125). Same content.
      The apple sits in the sky card, doesn't fall, and wiggles every 3 s as a hint you can throw it. ---------- */
   const HOME_B_ON = true; window.HOME_B_ON = HOME_B_ON;
-  const B_PP = { size: [1143, 471], rest: [282, -37, 579, 545], hover: [254, -63.4, 635, 597.7] };
+  /* new home grid (Figma 505:125): four cards, all 556.5 × 503. Laptops share one size, phones share one size.
+     The device videos keep their original white background and are cut out with a mask, so the card colour shows
+     behind them and the screens stay untouched. */
+  const BS = [556.5, 503];
+  const B_CARDS = [
+    { id: "commonground", title: "Common Ground", scope: "2026", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", mask: "assets/cg-card-mask.png", video: true,
+      rest: [38.25, 106.3, 480, 290.4], hover: [23.85, 97.6, 508.8, 307.8] },
+    { id: "orderly", title: "Orderly", scope: "2025", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
+      rest: [69.9, -51.5, 416.7, 605.3], hover: [57.4, -69.7, 441.7, 641.6] },
+    { id: "powerpoints", title: "PowerPoints", scope: "2025", src: "assets/pp-card.png", mask: "assets/pp-card-mask.png",
+      rest: [15.9, 1.7, 530.2, 499.6], hover: [0.15, -13.3, 562, 529.6] },
+    { id: "pomme", title: "Pomme", scope: "2026", src: "assets/pomme-card.mp4", poster: "assets/pomme-card-poster.webp", mask: "assets/pomme-card-mask.png", video: true, href: "https://aiyazhumagaliyeva.github.io/POMME/",
+      rest: [38.25, 105.9, 480, 291.2], hover: [23.85, 97.15, 508.8, 308.7] }
+  ];
+  function bCardHTML(c) {
+    const [W, H] = BS, mk = c.mask ? `;-webkit-mask:url(${c.mask}) 0 0/100% 100% no-repeat;mask:url(${c.mask}) 0 0/100% 100% no-repeat;object-fit:fill` : "";
+    const st = `${rect(c.rest, W, H)};--hv:${hv(c.rest, c.hover)}${mk}`;
+    const media = c.video ? `<video class="m" src="${c.src}" poster="${c.poster}" muted loop playsinline preload="metadata" data-auto style="${st}"></video>`
+                          : `<img class="m${c.mul ? " mul" : ""}" src="${c.src}" alt="" loading="lazy" style="${st}">`;
+    // tile = grey stage (device + soft shadow) + title and one-line hook underneath, always visible
+    const tag = c.noLink ? "div" : "a";
+    const href = c.noLink ? "" : c.href ? ` href="${c.href}" target="_blank" rel="noopener"` : ` href="#${c.id}"`;
+    const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
+    return `<${tag} class="tile"${href} data-card="${c.id}" aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
+      <div class="card stage"><span class="sh">${media}</span>${arrow}</div>
+      <div class="cap"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div></${tag}>`;
+  }
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
       <a class="hb-name" href="#">Aiya</a>
@@ -254,7 +283,7 @@
         <p class="intro-wx" aria-live="off"></p>
         <div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div>
       </section>
-      <div class="cards">${cardHTML(Object.assign({}, CARDS[0], { src: "assets/cg-card-y.mp4", poster: "assets/cg-card-y-poster.webp" }))}${cardHTML(Object.assign({}, CARDS[1], { src: "assets/orderly-card-b.mp4", poster: "assets/orderly-card-b-poster.webp" }))}${cardHTML(Object.assign({}, CARDS[2], B_PP))}</div>
+      <div class="cards">${B_CARDS.map(bCardHTML).join("")}</div>
       ${footHTML()}
     </div></main>`;
 
@@ -285,7 +314,7 @@
   function setFrameUnits(root) {
     root.querySelectorAll(".frame, [data-units]").forEach((f) => {
       const w = f.getBoundingClientRect().width || 1590 * U;   // (phone: 354 phone px wide)
-      f.style.setProperty("--fu", w / (f.dataset.units === "herob" ? 3258.5 : f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : (f.dataset.units === "foot" && !PHONE.matches) ? 1668 : FRAME_UNITS(PHONE.matches)) + "px");
+      f.style.setProperty("--fu", w / (f.dataset.units === "herob" ? 3620.6 : f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : (f.dataset.units === "foot" && !PHONE.matches) ? 1668 : FRAME_UNITS(PHONE.matches)) + "px");
     });
     const colW = innerWidth - 32;
     document.documentElement.style.setProperty("--m", PHONE.matches ? colW / 1000 + "px" : "var(--u)");
@@ -343,11 +372,22 @@
   addEventListener("resize", () => { setUnits(); Object.values(pages).forEach((el) => !el.hidden && setFrameUnits(el)); });
   // switching between phone and desktop size (resizing the window): rebuild the pages for the new size.
   // (a page reload isn't always allowed inside embedded previews, so the pages are rebuilt in place)
-  PHONE.addEventListener("change", () => {
+  // Rebuild when the layout (phone / desktop) no longer matches the window. Embedded views (like the Claude app's
+  // side panel) don't always send the media-query "change" event, so this also checks on every resize and size change.
+  let builtPhone = PHONE.matches;
+  function checkMode() {
+    const now = PHONE.matches;
+    if (now === builtPhone) return;
+    builtPhone = now;
     try { setUnits(); } catch (_) {}
     Object.keys(pages).forEach((k) => { pages[k].remove(); delete pages[k]; });
     route.prev = null; route();
-  });
+  }
+  PHONE.addEventListener("change", checkMode);
+  addEventListener("resize", checkMode);
+  if (window.ResizeObserver) new ResizeObserver(checkMode).observe(document.documentElement);
+  addEventListener("pageshow", checkMode); document.addEventListener("visibilitychange", checkMode);
+  setInterval(checkMode, 1000);
   app.addEventListener("click", (e) => {   // the back arrow / logo go home without leaving a "#" in the address
     const a = e.target.closest('a[href="#"]'); if (!a || a.hasAttribute("data-to-foot")) return;
     if (a.matches(".logo, .ph-logo, .hb-name, .phb-name")) { e.preventDefault(); location.assign(location.pathname + location.search); return; }   // the apples reload the whole page

@@ -133,16 +133,24 @@
 
   /* TRY phone layout (Figma "iPhone 18 Pro - 1", 517:351, 402 wide → --q). Same content: menu button, intro, 3 cards, footer. */
   const q = (n) => `calc(${n} * var(--q))`;
-  const BCARDS = [   // [id, title, src, poster, video, card w, h, media x, y, w, h, title top]
-    ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 356, 16.5, 62, 328, 200, 331],   // same size as the other two cards
-    ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 356, 36.6, -56, 286.8, 416.6, 331],
-    ["powerpoints", "PowerPoints", "assets/pp-card.png", "", 0, 361, 356, -6, -21, 372, 350, 331]
+  const BCARDS = [   // [id, title, src, poster, video, card w, h, media x, y, w, h, year, link (0 = case study, 1 = none, URL = outside), mask]
+    ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 330, 16.5, 65, 328, 200, "2026", 0, "assets/cg-card-mask.png"],
+    ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 330, 35.5, -45.8, 289.9, 421.2, "2025", 0, "assets/orderly-card-mask.png"],
+    ["powerpoints", "PowerPoints", "assets/pp-card.png", "", 0, 361, 330, -2.5, -9.3, 369.9, 348.5, "2025", 0, "assets/pp-card-mask.png"],
+    ["pomme", "Pomme", "assets/pomme-card.mp4", "assets/pomme-card-poster.webp", 1, 361, 330, 16.5, 65.5, 328, 199, "2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-mask.png"]
   ];
-  const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, tt]) => {
-    const m = v ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="metadata" data-auto class="fill"></video>` : `<img src="${src}" alt="" class="fill contain">`;
-    return `<a class="ph-card phb-card" href="#${id}" style="width:${q(W)};height:${q(H)}">
-      <span class="ph-card-m" style="left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}">${m}</span>
-      <span class="phb-card-t" style="top:${pct(tt, H)}">${t}</span></a>`;
+  // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath
+  const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, hook, noLink, mask]) => {
+    const mk = mask ? ` style="-webkit-mask:url(${mask}) 0 0/100% 100% no-repeat;mask:url(${mask}) 0 0/100% 100% no-repeat;object-fit:fill"` : "";
+    const m = v ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="metadata" data-auto class="fill"${mk}></video>` : `<img src="${src}" alt="" class="fill"${mk}>`;
+    // noLink: 1 = no link, a URL string = outside link (new tab, with an arrow in the top-right corner)
+    const ext = typeof noLink === "string", el = noLink && !ext ? "div" : "a";
+    const href = ext ? ` href="${noLink}" target="_blank" rel="noopener"` : noLink ? "" : ` href="#${id}"`;
+    const arrow = ext ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
+    return `<${el} class="phb-tile"${href}>
+      <span class="ph-card phb-card" style="width:${q(W)};height:${q(H)}"><span class="phb-sh">
+        <span class="ph-card-m" style="left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}">${m}</span></span>${arrow}</span>
+      <span class="phb-cap"><span class="phb-cap-t">${t}</span><span class="phb-cap-s">${hook}</span></span></${el}>`;
   };
   // phone top bar: "Aiya" + menu button that opens a full-page menu (like the Common Ground site)
   const PHB_HEAD = `<header class="phb-top"><a class="phb-name" href="#">Aiya</a>

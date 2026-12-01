@@ -7,7 +7,7 @@
 :root {
   --u: 1px; --fu: 1px; --m: var(--u);
   --bg: #fff; --fg: #000;
-  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;   /* whole site in Helvetica Neue */
   --helv: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   --ease: cubic-bezier(.22, .8, .24, 1);
@@ -376,8 +376,6 @@ a.pg-item:hover .pg-cap { color: #000; }
   .hb-hero { overflow: hidden; border-radius: calc(20 * var(--k)); }   /* the apple always stays inside the sky card */
   /* card colours sit UNDER the media: the videos have the colour baked into their background, so screens stay untouched */
   .hb .card .m { mix-blend-mode: normal; }
-  .hb .card[data-card="commonground"] { background: #fff2a6; }   /* sticky-note yellow */
-  .hb .card[data-card="orderly"] { background: #c4e1ff; }        /* light blue (matches the video background as browsers decode it) */
 }
 
 /* About: back arrow like the case studies (no menu). 111 + 35 = 146 from the top, like before */
@@ -481,7 +479,7 @@ a.pg-item:hover .pg-cap { color: #000; }
   @keyframes phbIn { from { opacity: 0; } to { opacity: 1; } }
 }
 @media (max-width: 760px) {
-  /* menu items in the same type as "Aiya" (Inter 20) */
+  /* menu items in the same type as "Aiya" (Helvetica Neue 20) */
   .phb-full-items { gap: calc(20 * var(--q)); top: calc(90 * var(--q) + env(safe-area-inset-top, 0px)); }
   .phb-full-items a { font-family: var(--font); font-size: calc(20 * var(--q)); }
   /* About + Playground on phone: the same top bar as home */
@@ -498,4 +496,80 @@ a.pg-item:hover .pg-cap { color: #000; }
 /* phone menu: links in the middle of the screen, a bit more space between them */
 @media (max-width: 760px) {
   .phb-full-items { left: 0; right: 0; top: 50%; transform: translateY(-50%); align-items: center; gap: calc(28 * var(--q)); }
+}
+/* colored home cards: the video's edges fade into the card colour, so no lighter box shows (Safari renders video colour a touch differently) */
+@media (min-width: 761px) {
+  .hb .card[data-card="orderly"] .m, .hb .card[data-card="commonground"] .m {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+}
+
+/* ===== home tiles: one neutral stage for every project + visible title and hook (Dec 2026 refresh) ===== */
+@media (min-width: 761px) {
+  .hb .cards { row-gap: calc(40 * var(--k)); }
+  .hb .tile { display: flex; flex-direction: column; gap: calc(16 * var(--k)); width: calc((100% - 30 * var(--k)) / 2); color: #000; }
+  .hb .tile .card { width: 100%; height: auto; aspect-ratio: 556.5 / 503; border: 0; background: #f3f3f1; border-radius: calc(20 * var(--k)); }
+  .hb .tile .card .t { display: none; }
+  .hb .tile .sh { position: absolute; inset: 0; filter: drop-shadow(0 calc(14 * var(--k)) calc(18 * var(--k)) rgba(0, 0, 0, .16)) drop-shadow(0 calc(2 * var(--k)) calc(4 * var(--k)) rgba(0, 0, 0, .10)); }
+  .hb .tile .card .m { mix-blend-mode: normal; }
+  .hb .tile:hover .m, .hb .tile:focus-visible .m { transform: var(--hv); }
+  .hb .cap { display: flex; flex-direction: column; gap: calc(4 * var(--k)); padding: 0 calc(4 * var(--k)); font-family: var(--helv); line-height: 1.3; }
+  .hb .cap-t { font-size: calc(20 * var(--tk)); }
+  .hb .cap-h { font-size: calc(16 * var(--tk)); color: rgba(0, 0, 0, .55); max-width: 46ch; }
+  .hb a.tile:hover .cap-t { text-decoration: underline; text-underline-position: from-font; }
+}
+@media (max-width: 760px) {
+  .phb-tile { display: flex; flex-direction: column; gap: calc(12 * var(--q)); color: #000; }
+  .phb-card { border: 0; background: #f3f3f1; display: block; }
+  .phb-sh { position: absolute; inset: 0; filter: drop-shadow(0 calc(10 * var(--q)) calc(12 * var(--q)) rgba(0, 0, 0, .16)) drop-shadow(0 calc(2 * var(--q)) calc(3 * var(--q)) rgba(0, 0, 0, .1)); }
+  .phb-card .ph-card-m > video, .phb-card .ph-card-m > img { mix-blend-mode: normal; }
+  .phb-cap { display: flex; flex-direction: column; gap: calc(3 * var(--q)); padding: 0 calc(4 * var(--q)); font-family: var(--helv); line-height: 1.3; }
+  .phb-cap-t { font-size: calc(18 * var(--q)); }
+  .phb-cap-h { font-size: calc(15 * var(--q)); color: rgba(0, 0, 0, .55); }
+}
+/* title on the left, one-word scope across from it on the right */
+@media (min-width: 761px) {
+  .hb .cap { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .hb .cap-s { font-size: calc(20 * var(--tk)); color: rgba(0, 0, 0, .5); }
+}
+@media (max-width: 760px) {
+  .phb-cap { flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .phb-cap-s { font-size: calc(18 * var(--q)); color: rgba(0, 0, 0, .5); }
+}
+/* outside-link arrow in the top-right corner of the card (Pomme) */
+.tile .ext, .phb-tile .ext { position: absolute; z-index: 3; color: #000; transition: transform .3s var(--ease); }
+@media (min-width: 761px) { .hb .tile .ext { top: calc(18 * var(--k)); right: calc(18 * var(--k)); width: calc(26 * var(--tk)); height: calc(26 * var(--tk)); } }
+@media (max-width: 760px) { .phb-tile .ext { top: calc(12 * var(--q)); right: calc(12 * var(--q)); width: calc(22 * var(--q)); height: calc(22 * var(--q)); } }
+.tile:hover .ext, .phb-tile:hover .ext { transform: translate(2px, -2px); }
+/* captions: same font and size as the intro on the left (Helvetica Neue 18) */
+@media (min-width: 761px) { .hb .cap { line-height: normal; } .hb .cap-t, .hb .cap-s { font-family: var(--helv); font-size: calc(18 * var(--tk)); } }
+@media (max-width: 760px) { .phb-cap { line-height: normal; } .phb-cap-t, .phb-cap-s { font-family: var(--helv); font-size: calc(18 * var(--q)); } }
+/* arrow: bigger, stays put on hover */
+.tile:hover .ext, .phb-tile:hover .ext { transform: none; }
+@media (min-width: 761px) { .hb .tile .ext { top: calc(16 * var(--k)); right: calc(16 * var(--k)); width: calc(36 * var(--tk)); height: calc(36 * var(--tk)); } }
+@media (max-width: 760px) { .phb-tile .ext { width: calc(28 * var(--q)); height: calc(28 * var(--q)); } }
+/* Pomme: on hover the top-right corner peels up a little, like a sticker */
+@media (min-width: 761px) {
+  .hb .tile[data-card="pomme"] .card::after { content: ""; position: absolute; z-index: 2; top: 0; right: 0; width: 0; height: 0;
+    background: linear-gradient(to bottom left, #fff 50%, #e6e6e3 50%, #f3f3f1 100%);
+    border-bottom-left-radius: calc(10 * var(--k)); box-shadow: calc(-4 * var(--k)) calc(4 * var(--k)) calc(8 * var(--k)) rgba(0, 0, 0, .14);
+    transition: width .35s var(--ease), height .35s var(--ease); }
+  .hb .tile[data-card="pomme"]:hover .card::after { width: calc(70 * var(--k)); height: calc(70 * var(--k)); }
+  .hb .tile[data-card="pomme"] .ext { z-index: 3; }
+}
+/* Pomme peel: a bigger corner folds down, and the arrow is printed on that corner, so it folds over with the paper */
+@media (min-width: 761px) {
+  .hb .tile[data-card="pomme"]:hover .card::after { width: calc(92 * var(--k)); height: calc(92 * var(--k)); }
+  .hb .tile[data-card="pomme"] .ext { top: calc(16 * var(--k)); right: calc(16 * var(--k)); width: calc(36 * var(--k)); height: calc(36 * var(--k));
+    transform-origin: calc(-24 * var(--k)) 0; transition: transform .35s var(--ease); backface-visibility: visible; }
+  .hb .tile[data-card="pomme"]:hover .ext { transform: perspective(calc(600 * var(--k))) rotate3d(1, 1, 0, 180deg); }
+}
+/* the arrow is printed on the front of the paper only: when the corner folds over, its back (blank) shows */
+@media (min-width: 761px) { .hb .tile[data-card="pomme"] .ext { backface-visibility: hidden; -webkit-backface-visibility: hidden; } }
+/* card titles: smooth underline that draws in on hover (same motion as the menu links) */
+@media (min-width: 761px) {
+  .hb a.tile:hover .cap-t { text-decoration: none; }
+  .hb .cap-t { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 100% 100%; background-repeat: no-repeat;
+    transition: background-size .45s var(--ease); }
+  .hb a.tile:hover .cap-t, .hb a.tile:focus-visible .cap-t { background-size: 100% 1px; background-position: 0 100%; }
 }

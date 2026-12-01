@@ -115,7 +115,7 @@
         else { st.x += nx * push / 2; st.y += ny * push / 2; os.x -= nx * push / 2; os.y = Math.min(other.floor, os.y - ny * push / 2); }
         const rv = (st.vx - os.vx) * nx + (st.vy - os.vy) * ny;
         if (rv < 0) {
-          const j = -(1 + 0.6) * rv / (os.held ? 1 : 2);
+          const j = -(1 + (o.restit ?? 0.6)) * rv / (os.held ? 1 : 2);   // o.restit: how bouncy apple-on-apple hits are
           st.vx += j * nx; st.vy += j * ny; st.va += j * 0.04 * (Math.random() < 0.5 ? -1 : 1);
           if (!os.held) { os.vx -= j * nx; os.vy -= j * ny; os.va -= j * 0.04; }
         }
@@ -141,7 +141,7 @@
           st.y = o.y;
           if (st.vy > 260) { st.vy = -st.vy * BOUNCE; st.va += (Math.random() - 0.5) * 60 + st.vx * 0.05; }
           else st.vy = 0;
-          st.vx *= 0.86;
+          st.vx *= o.friction ?? 0.86;
         }
         if (o.group) { collide(); if (st.y > o.y) st.y = o.y; if (st.x < o.minX) st.x = o.minX; if (st.x > o.maxX) st.x = o.maxX; }
         if (st.x < o.minX) { st.x = o.minX; st.vx = Math.abs(st.vx) * 0.5; }
