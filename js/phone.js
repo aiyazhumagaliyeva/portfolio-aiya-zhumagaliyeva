@@ -153,11 +153,11 @@
       <span class="phb-cap"><span class="phb-cap-t">${t}</span><span class="phb-cap-s">${hook}</span></span></${el}>`;
   };
   // phone top bar: "Aiya" + menu button that opens a full-page menu (like the Common Ground site)
-  const PHB_HEAD = `<header class="phb-top"><span class="phb-left"><a class="phb-name" href="#">Aiya</a><button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button></span>
+  const PHB_HEAD = `<header class="phb-top"><a class="phb-name" href="#">Aiya</a>
       <button class="phb-menu" type="button" aria-label="Open the menu" aria-expanded="false"><img src="assets/menu.svg" alt=""></button></header>
     <div class="phb-full" hidden>
       <div class="phb-full-top"><a class="phb-name" href="#">Aiya</a><button class="phb-close" type="button" aria-label="Close the menu"><img src="assets/close.svg" alt=""></button></div>
-      <nav class="phb-full-items"><a href="#about">About</a><a href="#playground">Playground</a><a href="#" data-to-foot>Contact</a></nav>
+      <nav class="phb-full-items"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a><button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button></nav>
     </div>`;
   window.PHB_HEAD = PHB_HEAD;
   window.PHONE_HOME_B = (links) => `<main data-page="home" class="ph phb home">
@@ -174,14 +174,14 @@
 
   window.PHONE_PAGES = {
     home: (intro, foot) => `<main data-page="home" class="ph home">${window.SKY_HTML}
-      <header class="ph-top"><a class="ph-logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="ph-navs"><a class="ph-nav" href="#about">About</a><a class="ph-nav" href="#playground">Playground</a></nav></header>
+      <header class="ph-top"><a class="ph-logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="ph-navs"><a class="ph-nav" href="#about">About</a><a class="ph-nav" href="#experiments">Experiments</a></nav></header>
       <div class="ph-col">
         <section class="hero" id="intro" data-units="hero" aria-label="Introduction">${intro}</section>
         ${CARDS.map(card).join("")}
         ${foot}
       </div></main>`,
     playground: (foot, back) => `<main data-page="playground" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
-      <div class="ph-col"><div class="pg-list">${window.PLAY_LIST()}</div>${foot}</div></main>`,
+      <div class="ph-col">${window.HOME_B_ON ? `<div class="pg2-col">${window.PG2_LIST()}</div>` : `<div class="pg-list">${window.PLAY_LIST()}</div>`}${foot}</div></main>`,
     case: (id, back, foot) => {
       const c = CASES[id];
       return `<main data-page="${id}" class="ph ph-cs">${back}

@@ -240,6 +240,30 @@
     ${footHTML()}</main>`;
   window.PLAY_LIST = () => PLAY.map(playItem).join("");
 
+  /* ---------- TRY: new Playground (Figma 505:238) — one centred 727 column: media, then title · date, then a short text ---------- */
+  const PG2 = [   // [title, date, text, [[src, h(at 727 wide), poster], …]]
+    ["Tea Time", "October 2026", "A brand that aims to give a community to those who don’t like drinking coffee but still want to go on coffee dates and enjoy time with their friends over a cup of a hot drink.",
+      [["assets/arch-teatime.mp4", 550, "assets/arch-teatime.webp", 550]]],
+    ["Open 10AM - 8PM", "September 2026", "A photographic archive exploring the relationship between people and the objects they choose. Through 256 photographs taken across Manhattan stores, the project documents everyday purchasing decisions, questioning what draws our attention to certain products and what those choices might reveal about us.",
+      [["assets/open-book.mp4", 550, "assets/open-book-poster.webp"]]],
+    ["Apples are from Almaty", "August 2026", "A self-initiated project made to explore 3D media and creative coding. You can bounce the apple around the screen and read the phrase “Central Asia is considered the center of origin for apples due to the genetic variability in specimens there.”",
+      [["assets/arch-apples.mp4", 522, "assets/arch-apples.jpg"]], "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/"],
+    ["After the Image", "Fall 2025", "After the Image is an exploration of grief. How it lives in memory, and in the empty spaces memory leaves behind. The project pairs a printed book with an interactive website, each offering a different way to sit with loss.",
+      [["assets/ati-fade-1.mp4", 456], ["assets/ati-fade-2.mp4", 479]]],
+    ["Oki (Aleem)", "August 2025 - May 2026", "Mascot & product design for an app that hit #1 in App Store across 5 Central Asian countries.",
+      [["assets/pg-oki.webp", 550, "", 596]]]
+  ];
+  const pg2Media = ([src, h, poster, w = 727]) => {   // w < 727: narrower picture, centred (Figma)
+    const m = /\.mp4$/.test(src) ? `<video src="${src}"${poster ? ` poster="${poster}"` : ""} muted loop playsinline preload="metadata" data-auto></video>` : `<img src="${src}" alt="" loading="lazy">`;
+    return `<div class="pg2-m" style="aspect-ratio:${w} / ${h};width:${(w / 727 * 100).toFixed(3)}%">${m}</div>`;
+  };
+  window.PG2_LIST = () => PG2.map(([t, d, x, media, href]) => `<article class="pg2-item">
+      <div class="pg2-media">${media.map(pg2Media).join("")}</div>
+      <div class="pg2-meta"><div class="pg2-row"><h2>${href ? `<a href="${href}" target="_blank" rel="noopener">${t} ↗</a>` : t}</h2><span>${d}</span></div><p>${x}</p></div></article>`).join("");
+  const PLAYGROUND2 = `<main data-page="playground" class="pg2">${BACK}
+    <div class="pg2-col">${window.PG2_LIST()}</div>
+    ${footHTML()}</main>`;
+
   /* ---------- TRY: home with a left side menu (Figma "MacBook Pro 14 - 1", 505:125). Same content.
      The apple sits in the sky card, doesn't fall, and wiggles every 3 s as a hint you can throw it. ---------- */
   /* dark / light switch: remembered per visitor, starts light */
@@ -285,7 +309,7 @@
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
-      <nav class="hb-nav"><a href="#about">About</a><a href="#playground">Playground</a><a href="#" data-to-foot>Contact</a></nav>
+      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a></nav>
     </aside>
     <div class="hb-col">
       <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">
@@ -298,7 +322,7 @@
     </div></main>`;
 
   const HOME = `<main data-page="home" class="home">${window.SKY_HTML}
-    <header class="top"><a class="logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="nav"><a href="#about">About</a><a href="#playground">Playground</a></nav></header>
+    <header class="top"><a class="logo" href="#" aria-label="Home"><span>🍎</span><span>🍎</span><span>🍎</span><span>🍎</span></a><nav class="nav"><a href="#about">About</a><a href="#experiments">Experiments</a></nav></header>
     <section class="hero" id="intro" data-units="hero" aria-label="Introduction">${window.INTRO_HTML}</section>
     <div class="cards">${cardHTML(CARDS[0])}${cardHTML(CARDS[1])}${cardHTML(CARDS[2])}</div>
     ${footHTML()}<div class="trail"></div></main>`;
@@ -359,7 +383,7 @@
       const P = PHONE.matches && window.PHONE_PAGES;
       const pf = HOME_B_ON ? `<div class="phb-foot-row">${window.PHONE_FOOT_B(LINKS)}</div>` : footHTML();   // phone: same footer as the home page
       const html = P ? (name === "home" ? (HOME_B_ON ? window.PHONE_HOME_B(LINKS) : P.home(window.INTRO_HTML, footHTML())) : name === "about" ? P.about(BACK, pf, BIO, JOBS) : name === "playground" ? P.playground(pf, BACK) : P.case(name, BACK, pf))
-                     : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? PLAYGROUND : caseHTML(name));
+                     : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? (HOME_B_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
       el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(document.documentElement.dataset.theme === "dark")));
@@ -369,12 +393,13 @@
     return pages[name];
   }
   function route() {
-    const h = location.hash.slice(1);
+    let h = location.hash.slice(1);
+    if (h === "experiments") h = "playground";   // "Experiments" (renamed from Playground); old #playground links still work
     const name = h === "about" || h === "playground" || CASES[h] ? h : "home";
     Object.entries(pages).forEach(([k, el]) => (el.hidden = k !== name));
     const el = page(name); el.hidden = false;
     setFrameUnits(el);
-    document.title = name === "home" ? "Aiya Zhumagaliyeva" : (name === "about" ? "About" : name === "playground" ? "Playground" : CASES[name].title) + " — Aiya Zhumagaliyeva";
+    document.title = name === "home" ? "Aiya Zhumagaliyeva" : (name === "about" ? "About" : name === "playground" ? "Experiments" : CASES[name].title) + " — Aiya Zhumagaliyeva";
     if (route.prev && route.prev !== name) scrollTo(0, name === "home" ? route.homeY || 0 : 0);
     route.prev = name;
   }

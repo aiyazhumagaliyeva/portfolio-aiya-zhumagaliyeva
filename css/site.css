@@ -621,3 +621,27 @@ html[data-theme="dark"] :is(.hb-intro a, .phb-intro a, .txt a, .job a) { color: 
 html[data-theme="dark"] .hb-hero .apple { cursor: default; }
 .hb-hero .apple { cursor: default; }
 html[data-theme="dark"] .hb-name:hover { background-color: rgba(255, 255, 255, .1); }   /* dark mode: "Aiya" pill hover is 10% white */
+
+/* ===== TRY: new Playground (Figma 505:238) ===== */
+.pg2 { padding-bottom: calc(30 * var(--k)); }
+.pg2-col { width: calc(727 * var(--k)); margin: calc(119 * var(--k)) auto 0; display: flex; flex-direction: column; gap: calc(70 * var(--k)); }
+.pg2-item { display: flex; flex-direction: column; gap: calc(21 * var(--k)); }
+.pg2-media { display: flex; flex-direction: column; gap: calc(21 * var(--k)); }
+.pg2-m { position: relative; width: 100%; overflow: hidden; }
+.pg2-m > img, .pg2-m > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pg2-meta { display: flex; flex-direction: column; gap: calc(21 * var(--k)); font-family: var(--helv); }
+.pg2-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+.pg2-row h2 { margin: 0; font-weight: 400; font-size: calc(24 * var(--tk)); line-height: normal; }
+.pg2-row h2 a { background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-position: 100% 100%; background-repeat: no-repeat; transition: background-size .45s var(--ease); }
+.pg2-row h2 a:hover { background-size: 100% 1px; background-position: 0 100%; }
+.pg2-row span { font-size: calc(24 * var(--tk)); opacity: .6; white-space: nowrap; }
+.pg2-meta p { margin: 0; font-size: calc(24 * var(--tk)); line-height: normal; }
+.pg2 .foot-row { margin-top: calc(70 * var(--k)); }
+html[data-theme="dark"] .pg2-meta p { color: #8b8b8b; }
+@media (max-width: 760px) {
+  .pg2-col { width: 100%; margin: 0; gap: calc(40 * var(--q)); }
+  .pg2-item, .pg2-media, .pg2-meta { gap: calc(12 * var(--q)); }
+  .pg2-row h2, .pg2-row span, .pg2-meta p { font-size: calc(16 * var(--q)); }
+}
+.pg2-media { align-items: center; }
+@media (max-width: 760px) { .phb-full-items .theme-tog { margin-top: calc(12 * var(--q)); } }   /* phone: dark/light switch lives in the full-page menu */
