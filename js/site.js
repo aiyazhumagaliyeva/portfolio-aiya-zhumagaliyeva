@@ -259,7 +259,7 @@
   };
   window.PG2_LIST = () => PG2.map(([t, d, x, media, href]) => `<article class="pg2-item">
       <div class="pg2-media">${media.map(pg2Media).join("")}</div>
-      <div class="pg2-meta"><div class="pg2-row"><h2>${href ? `<a href="${href}" target="_blank" rel="noopener">${t} ↗</a>` : t}</h2><span>${d}</span></div><p>${x}</p></div></article>`).join("");
+      <div class="pg2-meta"><div class="pg2-row"><h2>${href ? `<a href="${href}" target="_blank" rel="noopener">${t}</a><svg class="pg2-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : t}</h2><span>${d}</span></div><p>${x}</p></div></article>`).join("");
   const PLAYGROUND2 = `<main data-page="playground" class="pg2">${BACK}
     <div class="pg2-col">${window.PG2_LIST()}</div>
     ${footHTML()}</main>`;

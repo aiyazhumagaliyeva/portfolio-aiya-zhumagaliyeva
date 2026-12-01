@@ -645,3 +645,4 @@ html[data-theme="dark"] .pg2-meta p { color: #8b8b8b; }
 }
 .pg2-media { align-items: center; }
 @media (max-width: 760px) { .phb-full-items .theme-tog { margin-top: calc(12 * var(--q)); } }   /* phone: dark/light switch lives in the full-page menu */
+.pg2-row h2 { display: inline-flex; align-items: center; gap: .3em; } .pg2-ext { width: 1em; height: 1em; flex: none; }   /* same arrow as the Pomme card */
