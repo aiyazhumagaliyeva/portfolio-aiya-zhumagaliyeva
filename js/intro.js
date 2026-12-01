@@ -31,7 +31,7 @@
       const slots = [...frame.querySelectorAll(".apple-slot")];
       const group = [];   // all three share one floor and bump into each other
       // 10% smaller again (sky card = 3620.6 × 975.3 units); bouncier hits, slides further, flicks go further
-      const B = { W: 3620.6, H: 975.3, minX: 205, maxX: 3620.6 - 205, minY: 205, G: 2000, bounce: 0.6, vmax: 9500, throwK: 2.2, restit: 0.95, friction: 0.93, group, R: 165 };   // no rest: they drop in
+      const B = { W: 3620.6, H: 975.3, minX: 205, maxX: 3620.6 - 205, minY: 205, G: 2000, bounce: 0.6, vmax: 9500, throwK: 2.2, restit: 0.95, friction: 0.93, group, R: 165, flee: true, fleeR: 400, fleeV: 4200, fleeK: 11, fleeHop: 1.35 };   // they run away from the cursor instead of being dragged   // no rest: they drop in
       const spots = [[3331, 30], [3171, -14], [3011, 12], [2851, -22], [2691, 18]];   // [x, tilt]: five apples fall close together, land and bump apart
       const apples = slots.map((el, i) => {
         const ap = new Apple(el, { follow: true, blink: true });

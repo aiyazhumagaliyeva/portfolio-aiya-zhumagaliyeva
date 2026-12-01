@@ -153,7 +153,7 @@
       <span class="phb-cap"><span class="phb-cap-t">${t}</span><span class="phb-cap-s">${hook}</span></span></${el}>`;
   };
   // phone top bar: "Aiya" + menu button that opens a full-page menu (like the Common Ground site)
-  const PHB_HEAD = `<header class="phb-top"><a class="phb-name" href="#">Aiya</a>
+  const PHB_HEAD = `<header class="phb-top"><span class="phb-left"><a class="phb-name" href="#">Aiya</a><button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button></span>
       <button class="phb-menu" type="button" aria-label="Open the menu" aria-expanded="false"><img src="assets/menu.svg" alt=""></button></header>
     <div class="phb-full" hidden>
       <div class="phb-full-top"><a class="phb-name" href="#">Aiya</a><button class="phb-close" type="button" aria-label="Close the menu"><img src="assets/close.svg" alt=""></button></div>

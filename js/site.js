@@ -242,6 +242,16 @@
 
   /* ---------- TRY: home with a left side menu (Figma "MacBook Pro 14 - 1", 505:125). Same content.
      The apple sits in the sky card, doesn't fall, and wiggles every 3 s as a hint you can throw it. ---------- */
+  /* dark / light switch: remembered per visitor, starts light */
+  const THEME_TOG = `<button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button>`; window.THEME_TOG = THEME_TOG;
+  const setTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    document.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(t === "dark")));
+    try { localStorage.setItem("theme", t); } catch (_) {}
+  };
+  let theme0 = "light"; try { theme0 = localStorage.getItem("theme") || "light"; } catch (_) {}
+  document.documentElement.dataset.theme = theme0;
+  document.addEventListener("click", (e) => { if (e.target.closest(".theme-tog")) setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); });
   const HOME_B_ON = true; window.HOME_B_ON = HOME_B_ON;
   /* new home grid (Figma 505:125): four cards, all 556.5 × 503. Laptops share one size, phones share one size.
      The device videos keep their original white background and are cut out with a mask, so the card colour shows
@@ -272,7 +282,7 @@
   }
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
-      <a class="hb-name" href="#">Aiya</a>
+      <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
       <nav class="hb-nav"><a href="#about">About</a><a href="#playground">Playground</a><a href="#" data-to-foot>Contact</a></nav>
@@ -352,6 +362,7 @@
                      : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? PLAYGROUND : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
+      el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(document.documentElement.dataset.theme === "dark")));
       setFrameUnits(el); watchVideos(el); mountFooter(el);
       if (name === "home" && !(PHONE.matches && HOME_B_ON)) window.mountIntro($("#intro"), el.querySelector(".hero-sky"), { phone: PHONE.matches, b: !PHONE.matches && HOME_B_ON });
     }
