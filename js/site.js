@@ -277,6 +277,7 @@
   document.documentElement.dataset.theme = theme0;
   document.addEventListener("click", (e) => { if (e.target.closest(".theme-tog")) setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); });
   const HOME_B_ON = true; window.HOME_B_ON = HOME_B_ON;
+  window.PG2_ON = false;   // Experiments page: false = the grid (columns), true = the one-column list
   /* new home grid (Figma 505:125): four cards, all 556.5 × 503. Laptops share one size, phones share one size.
      The device videos keep their original white background and are cut out with a mask, so the card colour shows
      behind them and the screens stay untouched. */
@@ -383,7 +384,7 @@
       const P = PHONE.matches && window.PHONE_PAGES;
       const pf = HOME_B_ON ? `<div class="phb-foot-row">${window.PHONE_FOOT_B(LINKS)}</div>` : footHTML();   // phone: same footer as the home page
       const html = P ? (name === "home" ? (HOME_B_ON ? window.PHONE_HOME_B(LINKS) : P.home(window.INTRO_HTML, footHTML())) : name === "about" ? P.about(BACK, pf, BIO, JOBS) : name === "playground" ? P.playground(pf, BACK) : P.case(name, BACK, pf))
-                     : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? (HOME_B_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
+                     : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? (window.PG2_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
       el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(document.documentElement.dataset.theme === "dark")));

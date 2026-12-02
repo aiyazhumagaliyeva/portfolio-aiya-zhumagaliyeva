@@ -181,7 +181,7 @@
         ${foot}
       </div></main>`,
     playground: (foot, back) => `<main data-page="playground" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
-      <div class="ph-col">${window.HOME_B_ON ? `<div class="pg2-col">${window.PG2_LIST()}</div>` : `<div class="pg-list">${window.PLAY_LIST()}</div>`}${foot}</div></main>`,
+      <div class="ph-col">${window.PG2_ON ? `<div class="pg2-col">${window.PG2_LIST()}</div>` : `<div class="pg-list">${window.PLAY_LIST()}</div>`}${foot}</div></main>`,
     case: (id, back, foot) => {
       const c = CASES[id];
       return `<main data-page="${id}" class="ph ph-cs">${back}
