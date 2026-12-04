@@ -648,3 +648,6 @@ html[data-theme="dark"] .pg2-meta p { color: #8b8b8b; }
 .pg2-row h2 { display: inline-flex; align-items: center; gap: .3em; } .pg2-ext { width: 1em; height: 1em; flex: none; }   /* same arrow as the Pomme card */
 /* Experiments: titles, dates and text all the same size as the home card titles (Helvetica Neue 18) */
 @media (min-width: 761px) { .pg2-row h2, .pg2-row span, .pg2-meta p { font-size: calc(18 * var(--tk)); } .pg2-meta { gap: calc(14 * var(--k)); } }
+/* case studies: body text the same size as the intro on the home page (Helvetica Neue 18) */
+.cs .txt { font-size: calc(18 * var(--tk, var(--k))); font-family: var(--helv); }
+@media (max-width: 760px) { .ph-cs .ph-txt { font-size: calc(18 * var(--q)); font-family: var(--helv); } }
