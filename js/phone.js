@@ -18,23 +18,23 @@
 
   const CASES = {
     commonground: { title: "Common Ground", when: "November 2026", body: [group(40, [
-      text("<p><a href=\"https://aiyazhumagaliyeva.github.io/common-ground/\" target=\"_blank\" rel=\"noopener\">Common Ground</a> is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>"),
+      text("<p><a href=\"https://aiyazhumagaliyeva.github.io/common-ground/\" target=\"_blank\" rel=\"noopener\">Common Ground</a> is a digital participatory project that connects people who are going through complicated periods of life. It is built around the prompt “I wish I could…”.</p>"),
       item(["assets/cg-hero.mp4", 354, 193.8, { v: 1, poster: "assets/cg-hero-poster.webp" }]),
       text("<p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>"),
       item(["assets/cg-notes.mp4", 354, 125.2, { v: 1, poster: "assets/cg-notes-poster.webp" }]),
       text("<p>“I wish I could” is a prompt that is simple enough to have something to say but also relatable enough for very different people to find something for themselves there.</p>"),
       item(["assets/cg-bag.mp4", 354, 179.2, { v: 1, poster: "assets/cg-bag-poster.webp" }]),
-      text("<p>The notes are grouped together and placed based on what is written. Notes are grouped by meaning. There is an AI connected that reads the handwriting and turns its meaning into a long list of numbers. Notes with similar numbers end up close together on the x, y and z axes, the same logic as the TensorFlow Projector.</p>"),
+      text("<p>Notes are grouped and placed by meaning. An AI reads the handwriting and turns its meaning into a long list of numbers. Notes with similar numbers end up close together on the x, y and z axes, the same logic as the TensorFlow Projector.</p>"),
       item(["assets/cg-map.mp4", 354, 217.3, { v: 1, poster: "assets/cg-map-poster.webp" }]),
-      text("<p>Groups appear based on what is written on the note. They only appear once 3 or more similar notes of the same topic exist. The map re-centers as new groups form, so older notes do not get priority.</p>"),
+      text("<p>A group only appears once 3 or more notes on the same topic exist. The map re-centers as new groups form, so older notes do not get priority.</p>"),
       item(["assets/cg-sending.mp4", 354, 199.1, { v: 1, poster: "assets/cg-sending-poster.webp" }]),
-      text("<p>Notes are submitted through a QR code and appear in my Google Sheets document. There I can browse through them and monitor if any of the notes need to be deleted because they are inappropriate or reveal any personal information.</p>"),
+      text("<p>Notes are submitted through a QR code and appear in my Google Sheets document. There I can browse through them and check if any notes need to be deleted because they are inappropriate or reveal personal information.</p>"),
       item(["assets/cg-flying.mp4", 354, 199.1, { v: 1, poster: "assets/cg-flying-poster.webp" }]),
-      text("<p>When a QR code near a laptop is scanned, I made a feature where the laptop sees that you scanned the specific QR code and is awaiting your note. When you submit it, you can see it fly onto the map live.</p>"),
+      text("<p>When you scan the QR code next to a laptop, that laptop knows it was you and waits for your note. When you submit it, you can see it fly onto the map live.</p>"),
       `<div class="mrow" style="gap:${p(10)}">${item(["assets/cg-sheet.webp", 172, 121.8, {}])}${item(["assets/cg-email.webp", 172, 121.8, {}])}</div>`,
-      text("<p>Every 10 notes, I get an email to check the document, so I can check if the notes are appropriate and if anything needs changing. This is done to make sure that to some degree notes can be posted without me, but there is still some order. Notes with people in them, self-harm, or other personal information are flagged and not posted on the website, and I get an email.</p>"),
+      text("<p>Every 10 notes, I get an email reminding me to check the document, so I can see if the notes are appropriate and if anything needs changing. This way notes can be posted without me, but there is still some order. Notes with people in them, self-harm, or other personal information are flagged and not posted on the website, and I get an email.</p>"),
       item(["assets/cg-responses.mp4", 354, 219.0, { v: 1, poster: "assets/cg-responses-poster.webp" }]),
-      text("<p>You can also add a response to notes through a QR code. The responses appear on the edge of the note you responded to, and you can click between them or move around to clearly see each one.</p>"),
+      text("<p>You can also respond to a note through a QR code. The responses appear on the edge of the note you responded to, and you can click between them or move around to clearly see each one.</p>"),
       item(["assets/cg-scan.mp4", 354, 178.3, { v: 1, poster: "assets/cg-scan-poster.webp" }]),
       text("<p>Process</p><p>I started this project curious about how people interact with digital media. After a lot of ideation, my question went from how people interact with the web to how they interact with each other through it. Could I build a platform that doesn't just study people, but also gives them a space to express themselves?</p>"),
       item(["assets/cg-process.webp", 354, 182.4, {}]),
@@ -43,10 +43,18 @@
       text("<p>My hypothesis was that most people have thoughts and worries they don't feel comfortable sharing, even with loved ones. To test it, I ran a survey and got 37 responses.</p>"),
       item(["assets/cg-survey.webp", 354, 170.5, {}]),
       text("<p>After the survey, I concluded that people carry the same worries but don't share them, so each person ends up feeling alone.</p>"),
+      text("<p>Testing</p><p>I watched 10 people add a note without any help from me, and used Clarity heatmaps to see where they got stuck. Three problems came up again and again.</p>"),
+      text("<p>1. Taking a photo of the note<br>I added a frame on the camera screen to show where the note should go. It made things more confusing, so I removed it and only kept the pre-filled “I wish I could…”. The website also rejects photos that aren’t notes.</p>"),
+      item(["assets/cg-test-camera.webp", 354, 196, { r: 10 }]),
+      text("<p>2. Nothing happened after scanning<br>After scanning the QR code, the instructions page stayed open until you closed it yourself, so people didn’t know if it worked. Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>"),
+      item(["assets/cg-test-scan.mp4", 354, 129.7, { v: 1, poster: "assets/cg-test-scan-poster.webp", r: 10 }]),
+      text("<p>3. Getting lost on the map<br>Dragging moved the map 5 times faster than people’s hands, so it slid away from the notes. Now the map follows your hand and only turns around its center.</p>"),
+      item(["assets/cg-test-map.mp4", 354, 129.7, { v: 1, poster: "assets/cg-test-map-poster.webp", r: 10 }]),
+      text("<p>Most testers were people I know. Next I want to test with strangers through a poster and social campaign.</p>"),
       item(["assets/cg-stats.webp", 354, 103.5, {}]),
       text("<p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>"),
       item(["assets/cg-opening.mp4", 354, 199.1, { v: 1, poster: "assets/cg-opening-poster.webp" }]),
-      text("<p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear for someone seeing it for the first time.</p>")
+      text("<p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear to someone seeing it for the first time.</p>")
     ])]},
     orderly: { title: "Orderly", when: "September - December 2025", body: [group(40, [
       text("<p>Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.</p>"),
@@ -61,9 +69,10 @@
       item(["assets/or-suggest.mp4", 354, 262.6, { v: 1, poster: "assets/or-suggest-poster.webp", fit: "fill" }]),
       text("<p>Process</p><p>I started with time management: how might we help students organize their time and manage personal and school life in one place?</p>"),
       item(["assets/or-motion.mp4", 354, 140.3, { v: 1, poster: "assets/or-motion-poster.webp" }]),
-      text("<p>Research<br>I interviewed 4 international students studying in New York, ages 18-21, about daily life, family back home, and the tools they use to stay in touch with family and friends.</p>"),
+      text("<p>Research<br>I interviewed 4 international students studying in New York, ages 18–21, about daily life, family back home, and the tools they use to stay in touch with family and friends.</p>"),
       item(["assets/or-wire.webp", 354, 153.7, {}]),
-      text("<p>A few things kept coming up across all of the interviews:</p><p>Staying close takes a lot of effort. In New York you don’t see the same people every day, so friendships only last if you actively keep them going.<br>Time zones restrict when international students can call home. One student calls her family only in a small window because of a 13–14 hour difference, another said her mom’s most common text is “Are you asleep?”</p><p>The tools they use right now don’t help much. Notion feels too complex to set up, and Apple Calendar shows too little to connect with someone. As one student put it, there should be a “golden middle.”</p>"),
+      text("<p>A few things kept coming up across the interviews:</p><p>Staying close takes a lot of effort. In New York you don’t see the same people every day, so friendships only last if you actively keep them going.<br>Time zones restrict when international students can call home. One student calls her family only in a small window because of a 13–14 hour difference, another said her mom’s most common text is “Are you asleep?”</p><p>The tools they use right now don’t help much. Notion feels too complex to set up, and Apple Calendar shows too little to connect with someone. As one student put it, there should be a “golden middle.”</p>"),
+      item(["assets/or-affinity.webp", 354, 245.9, { r: 10 }]),
       `<div class="mrow" style="gap:0">${item(["assets/or-old1.webp", 182, 143, {}])}${item(["assets/or-old2.webp", 188.4, 143, { ml: -16.3 }])}</div>`,
       text("<p>The shift<br>The interviews showed the bigger problem wasn’t time management, it was staying in touch with friends nearby and family far away.</p>"),
       item(["assets/orderly-weekly.mp4", 338, 468, { v: 1, c: [128.4, 134.65, -14.2, -17.13], r: TOP20, cap: "Solo event creation" }]),
@@ -137,6 +146,7 @@
     ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 330, 16.5, 65, 328, 200, "2026", 0, "assets/cg-card-mask.png"],
     ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 330, 35.5, -45.8, 289.9, 421.2, "2025", 0, "assets/orderly-card-mask.png"],
     ["powerpoints", "PowerPoints", "assets/pp-card.png", "", 0, 361, 330, -2.5, -9.3, 369.9, 348.5, "2025", 0, "assets/pp-card-mask.png"],
+    ["lovesigns", "LoveSigns", "assets/lovesigns-card.webp", "", 0, 361, 330, 16.5, 63, 328, 204, "2026", "https://lovesigns.com", ""],
     ["pomme", "Pomme", "assets/pomme-card.mp4", "assets/pomme-card-poster.webp", 1, 361, 330, 16.5, 65.5, 328, 199, "2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-mask.png"]
   ];
   // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath
@@ -157,7 +167,7 @@
       <button class="phb-menu" type="button" aria-label="Open the menu" aria-expanded="false"><img src="assets/menu.svg" alt=""></button></header>
     <div class="phb-full" hidden>
       <div class="phb-full-top"><a class="phb-name" href="#">Aiya</a><button class="phb-close" type="button" aria-label="Close the menu"><img src="assets/close.svg" alt=""></button></div>
-      <nav class="phb-full-items"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a><button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button></nav>
+      <nav class="phb-full-items"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a></nav>
     </div>`;
   window.PHB_HEAD = PHB_HEAD;
   window.PHONE_HOME_B = (links) => `<main data-page="home" class="ph phb home">
@@ -167,7 +177,7 @@
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
       ${window.PHONE_FOOT_B(links)}</div></main>`;
   // the same footer on every phone page
-  window.PHONE_FOOT_B = (links) => `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>
+  window.PHONE_FOOT_B = (links) => window.FOOT_ON === false ? "" : `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>
         <h2>Get in Touch!</h2>
         <nav class="phb-links"><a href="${links.email}">Email</a><a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${links.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${links.github}" target="_blank" rel="noopener">GitHub</a></nav>
       </footer>`;
@@ -196,8 +206,8 @@
     about: (back, foot, bio, jobs) => `<main data-page="about" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
       <div class="ph-col ph-col-ab">
         <div class="ph-stack" style="gap:${p(23)}">
-          ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio)])}
-          <section class="ph-exp"><h2>Experience</h2><div class="ph-jobs">${jobs}</div></section>
+          ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio + (window.ABOUT_LINKS || ""))])}
+          <section class="ph-exp"><h2>Experience</h2><div class="ph-jobs">${jobs}</div></section>${window.ABOUT_MORE || ""}
         </div>
         ${foot}
       </div></main>`

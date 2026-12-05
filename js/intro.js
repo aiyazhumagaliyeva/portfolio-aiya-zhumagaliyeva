@@ -31,14 +31,22 @@
       const slots = [...frame.querySelectorAll(".apple-slot")];
       const group = [];   // all three share one floor and bump into each other
       // 10% smaller again (sky card = 3620.6 × 975.3 units); bouncier hits, slides further, flicks go further
-      const B = { W: 3620.6, H: 975.3, minX: 205, maxX: 3620.6 - 205, minY: 205, G: 2000, bounce: 0.6, vmax: 9500, throwK: 2.2, restit: 0.95, friction: 0.93, group, R: 165, flee: true, fleeR: 400, fleeV: 4200, fleeK: 11, fleeHop: 1.35 };   // they run away from the cursor instead of being dragged   // no rest: they drop in
-      const spots = [[3331, 30], [3171, -14], [3011, 12], [2851, -22], [2691, 18]];   // [x, tilt]: five apples fall close together, land and bump apart
+      // AS = apple size: 1.35 = apples 35% bigger (the card gets fewer units; speeds scale down so they feel the same)
+      const AS = window.APPLE_SIZE || 1, BW = 3620.6 / AS;
+      const B = { W: BW, H: 975.3 / AS, minX: 205, maxX: BW - 205, minY: 205, G: 2000 / AS, bounce: 0.6, vmax: 9500 / AS, throwK: 2.2, restit: 0.95, friction: 0.93, group, R: 165, flee: true, fleeR: 400 / AS * 1.15, fleeV: 4200 / AS, fleeK: 11 / AS, fleeHop: 1.35 / AS };   // they run away from the cursor instead of being dragged   // no rest: they drop in
+      const spots = [[3331, 30], [3171, -14], [3011, 12], [2851, -22], [2691, 18]].map(([x, a]) => [BW - (3620.6 - x) / AS, a]);   // same spots, measured from the right edge   // [x, tilt]: five apples fall close together, land and bump apart
+      // the card's height in units follows its real size (it is as tall as the project windows), so the floor sits at its bottom
+      const hU = () => { const r = frame.getBoundingClientRect(); return r.width ? r.height * B.W / r.width : 975.3; };
+      B.H = hU();
+      const opts5 = [];
       const apples = slots.map((el, i) => {
         const ap = new Apple(el, { follow: true, blink: true });
-        const ph = new ApplePhysics(ap, frame, Object.assign({}, B, { x: spots[i][0], y: 975.3 - 215, a: spots[i][1] }));
+        const oi = Object.assign({}, B, { x: spots[i][0], y: B.H - 215, a: spots[i][1] }); opts5.push(oi);
+        const ph = new ApplePhysics(ap, frame, oi);
         el.style.animationDelay = el.querySelector(".apple-face").style.animationDelay = (i * 0.45) + "s";
         return { ap, ph };
       });
+      if (window.ResizeObserver) new ResizeObserver(() => { const H = hU(); opts5.forEach((oi, i) => { oi.H = H; oi.y = H - 215; apples[i].ph.floor = oi.y; if (apples[i].ph.st.y > oi.y) apples[i].ph.st.y = oi.y; }); }).observe(frame);
       var apple = apples[0].ap, phys = { start() { apples.forEach((a, i) => setTimeout(() => a.ph.start(), 250 + i * 380)); } };
     } else {
     var apple = new Apple(frame.querySelector(".apple-slot"), { follow: true, blink: true });

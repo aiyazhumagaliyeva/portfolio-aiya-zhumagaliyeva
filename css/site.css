@@ -550,22 +550,22 @@ a.pg-item:hover .pg-cap { color: #000; }
 @media (max-width: 760px) { .phb-tile .ext { width: calc(28 * var(--q)); height: calc(28 * var(--q)); } }
 /* Pomme: on hover the top-right corner peels up a little, like a sticker */
 @media (min-width: 761px) {
-  .hb .tile[data-card="pomme"] .card::after { content: ""; position: absolute; z-index: 2; top: 0; right: 0; width: 0; height: 0;
+  .hb .tile.out .card::after { content: ""; position: absolute; z-index: 2; top: 0; right: 0; width: 0; height: 0;
     background: linear-gradient(to bottom left, #fff 50%, #e6e6e3 50%, #f3f3f1 100%);
     border-bottom-left-radius: calc(10 * var(--k)); box-shadow: calc(-4 * var(--k)) calc(4 * var(--k)) calc(8 * var(--k)) rgba(0, 0, 0, .14);
     transition: width .35s var(--ease), height .35s var(--ease); }
-  .hb .tile[data-card="pomme"]:hover .card::after { width: calc(70 * var(--k)); height: calc(70 * var(--k)); }
-  .hb .tile[data-card="pomme"] .ext { z-index: 3; }
+  .hb .tile.out:hover .card::after { width: calc(70 * var(--k)); height: calc(70 * var(--k)); }
+  .hb .tile.out .ext { z-index: 3; }
 }
 /* Pomme peel: a bigger corner folds down, and the arrow is printed on that corner, so it folds over with the paper */
 @media (min-width: 761px) {
-  .hb .tile[data-card="pomme"]:hover .card::after { width: calc(92 * var(--k)); height: calc(92 * var(--k)); }
-  .hb .tile[data-card="pomme"] .ext { top: calc(16 * var(--k)); right: calc(16 * var(--k)); width: calc(36 * var(--k)); height: calc(36 * var(--k));
+  .hb .tile.out:hover .card::after { width: calc(92 * var(--k)); height: calc(92 * var(--k)); }
+  .hb .tile.out .ext { top: calc(16 * var(--k)); right: calc(16 * var(--k)); width: calc(36 * var(--k)); height: calc(36 * var(--k));
     transform-origin: calc(-24 * var(--k)) 0; transition: transform .35s var(--ease); backface-visibility: visible; }
-  .hb .tile[data-card="pomme"]:hover .ext { transform: perspective(calc(600 * var(--k))) rotate3d(1, 1, 0, 180deg); }
+  .hb .tile.out:hover .ext { transform: perspective(calc(600 * var(--k))) rotate3d(1, 1, 0, 180deg); }
 }
 /* the arrow is printed on the front of the paper only: when the corner folds over, its back (blank) shows */
-@media (min-width: 761px) { .hb .tile[data-card="pomme"] .ext { backface-visibility: hidden; -webkit-backface-visibility: hidden; } }
+@media (min-width: 761px) { .hb .tile.out .ext { backface-visibility: hidden; -webkit-backface-visibility: hidden; } }
 /* card titles: smooth underline that draws in on hover (same motion as the menu links) */
 @media (min-width: 761px) {
   .hb a.tile:hover .cap-t { text-decoration: none; }
@@ -598,7 +598,7 @@ html[data-theme="dark"] .hb-name:hover { background-color: rgba(255, 70, 70, .18
 html[data-theme="dark"] :is(.hb .tile .card, .phb-card) { background: #1d1d1c; }
 html[data-theme="dark"] :is(.hb .cap-s, .phb-cap-s) { color: rgba(255, 255, 255, .5); }
 html[data-theme="dark"] .card { background: #1d1d1c; border-color: #3a3a3a; }
-html[data-theme="dark"] .hb .tile[data-card="pomme"] .card::after { background: linear-gradient(to bottom left, var(--bg) 50%, #2c2c2b 50%, #1d1d1c 100%); }
+html[data-theme="dark"] .hb .tile.out .card::after { background: linear-gradient(to bottom left, var(--bg) 50%, #2c2c2b 50%, #1d1d1c 100%); }
 html[data-theme="dark"] :is(.phb-menu img, .phb-close img, .back img) { filter: invert(1); }
 html[data-theme="dark"] :is(.ab .txt a, .txt a, .hb-intro a, .phb-intro a) { color: var(--fg); }
 @media (min-width: 761px) { .hb-row { flex: none; } .hb-row > .hb-name { position: static; } }
@@ -606,7 +606,7 @@ html[data-theme="dark"] :is(.ab .txt a, .txt a, .hb-intro a, .phb-intro a) { col
 /* dark theme — colours from Figma 540:587 */
 html[data-theme="dark"] { --bg: #242322; --fg: #ffffff; }
 html[data-theme="dark"] :is(.hb .tile .card, .phb-card, .card) { background: #363433; border-color: #363433; }
-html[data-theme="dark"] .hb .tile[data-card="pomme"] .card::after { background: linear-gradient(to bottom left, var(--bg) 50%, #454341 50%, #363433 100%); }
+html[data-theme="dark"] .hb .tile.out .card::after { background: linear-gradient(to bottom left, var(--bg) 50%, #454341 50%, #363433 100%); }
 /* top sky card: 16% darker in dark mode, apples a touch darker too */
 html[data-theme="dark"] .hb-sky::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .16); pointer-events: none; }
 html[data-theme="dark"] .hb-hero .apple-face { filter: brightness(.82); }
@@ -651,3 +651,82 @@ html[data-theme="dark"] .pg2-meta p { color: #8b8b8b; }
 /* case studies: body text the same size as the intro on the home page (Helvetica Neue 18) */
 .cs .txt { font-size: calc(18 * var(--tk, var(--k))); font-family: var(--helv); }
 @media (max-width: 760px) { .ph-cs .ph-txt { font-size: calc(18 * var(--q)); font-family: var(--helv); } }
+
+
+/* case studies end with breathing room (no footer anymore) */
+main.cs, main.ab { padding-bottom: calc(80 * var(--k)); }
+@media (max-width: 760px) { main.ph-cs[data-page]:not([data-page="home"]) { padding-bottom: calc(48 * var(--q)); } }
+
+/* TRY: placeholder where a picture still has to go */
+.ph-box { width: calc(1174 * var(--k)); max-width: 100%; aspect-ratio: 1174 / 520; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%;
+  border: 2px dashed rgba(0,0,0,.25); border-radius: calc(20 * var(--k)); color: rgba(0,0,0,.5); font-family: var(--helv); font-size: calc(18 * var(--tk, var(--k))); box-sizing: border-box; }
+@media (max-width: 760px) { .ph-box { width: calc(354 * var(--q)); border-radius: calc(12 * var(--q)); font-size: calc(14 * var(--q)); } }
+html[data-theme="dark"] .ph-box { border-color: rgba(255,255,255,.25); color: rgba(255,255,255,.5); }
+
+/* outside links (LoveSigns, Pomme): just the arrow, no peeling corner */
+.hb .tile.out .card::after { display: none; }
+.hb .tile.out:hover .ext { transform: none; }
+
+/* About: same text size as the case studies (18), headings scaled to match */
+@media (min-width: 761px) {
+  .ab .txt { font-size: calc(18 * var(--tk, var(--k))); }
+  .ab .col { gap: calc(48 * var(--k)); }
+  .exp { gap: calc(28 * var(--k)); }
+  .exp h2, .more h2 { font-size: calc(24 * var(--tk, var(--k))); font-weight: 700; margin: 0; }
+  .exp-list { gap: calc(32 * var(--k)); }
+  .job { gap: calc(12 * var(--k)); }
+  .job .jh, .exp-list .job:first-child .jh { gap: calc(4 * var(--k)); }
+  .job h3 { font-size: calc(20 * var(--tk, var(--k))); }
+  .job .when { font-size: calc(16 * var(--tk, var(--k))); color: rgba(0, 0, 0, .5); }
+  .job p { font-size: calc(18 * var(--tk, var(--k))); line-height: 1.35; }
+}
+@media (max-width: 760px) {
+  .phb-page[data-page="about"] .ph-txt { font-size: calc(18 * var(--q)); font-family: var(--helv); }
+  .ph-exp h2, .more h2 { font-size: calc(22 * var(--q)); font-weight: 700; margin: 0; }
+  .ph-jobs .job h3 { font-size: calc(19 * var(--q)); }
+  .ph-jobs .job .when { font-size: calc(15 * var(--q)); color: rgba(0, 0, 0, .5); }
+  .ph-jobs .job p { font-size: calc(17 * var(--q)); line-height: 1.35; }
+}
+/* About: "Outside of work" — label on the left, items on the right */
+.more { width: 100%; display: flex; flex-direction: column; gap: calc(20 * var(--k)); font-family: var(--helv); margin-top: calc(10 * var(--k)); }
+.more-list { display: flex; flex-direction: column; }
+.more-row { display: grid; grid-template-columns: 30% 1fr; gap: calc(20 * var(--k)); padding: calc(16 * var(--k)) 0; border-top: 1px solid rgba(0, 0, 0, .12); }
+.more-row:last-child { border-bottom: 1px solid rgba(0, 0, 0, .12); }
+.more-row h3 { margin: 0; font-weight: 400; font-size: calc(18 * var(--tk, var(--k))); color: rgba(0, 0, 0, .5); }
+.more-row ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: calc(6 * var(--k)); font-size: calc(18 * var(--tk, var(--k))); }
+.more-row li.todo { color: rgba(0, 0, 0, .35); }
+@media (max-width: 760px) {
+  .more { gap: calc(16 * var(--q)); margin-top: calc(40 * var(--q)); }
+  .more-row { grid-template-columns: 1fr; gap: calc(6 * var(--q)); padding: calc(14 * var(--q)) 0; }
+  .more-row h3, .more-row ul { font-size: calc(17 * var(--q)); }
+}
+html[data-theme="dark"] .more-row { border-color: rgba(255, 255, 255, .14); }
+html[data-theme="dark"] :is(.more-row h3, .job .when, .ph-jobs .job .when) { color: rgba(255, 255, 255, .5); }
+html[data-theme="dark"] .more-row li { color: #8b8b8b; }
+html[data-theme="dark"] .more-row li.todo { color: rgba(255, 255, 255, .3); }
+html[data-theme="dark"] .more h2 { color: var(--fg); }
+
+/* ===== Apple-style neutrals (Dec 5): #f5f5f7 page, white cards, no borders, ink #1d1d1f, gray #6e6e73.
+   Case studies and About stay white. ===== */
+:root { --bg: #f5f5f7; }
+html:not([data-theme="dark"]) body { background: var(--bg); color: #1d1d1f; }
+html:not([data-theme="dark"]) :is(main.cs, main.ab, main.ph-cs, main.phb-page[data-page="about"]) { background: #fff; min-height: 100vh; }
+html:not([data-theme="dark"]) :is(.hb-side, .phb-full, .zoom) { background: var(--bg); }
+@media (min-width: 761px) {
+  html:not([data-theme="dark"]) .hb .tile .card { background: #fff; box-shadow: none; }
+  html:not([data-theme="dark"]) .hb :is(.cap-t, .hb-intro, .hb-now, .hb-nav a, .hb-name) { color: #1d1d1f; }
+  html:not([data-theme="dark"]) .hb .cap-s { color: #6e6e73; }
+}
+@media (max-width: 760px) {
+  html:not([data-theme="dark"]) .phb-card { background: #fff; box-shadow: none; }
+  html:not([data-theme="dark"]) .phb-cap-s { color: #6e6e73; }
+}
+/* apple mode (laptop): apples cover the whole screen, only the switch stays on top */
+.apple-rain { position: fixed; top: 0; left: 0; z-index: 6; display: block; pointer-events: none; }
+.apple-rain[hidden] { display: none; }
+.theme-tog.float { background: #fff; }
+html:not([data-theme="dark"]) .pg-cap { color: #6e6e73; }
+html:not([data-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
+/* About: links under the bio */
+.ab-links { display: flex; flex-wrap: wrap; gap: 0 1.2em; margin-top: 1em !important; }
+.ab-links a { text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }

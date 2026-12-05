@@ -55,7 +55,9 @@
   }
 
   /* ---------- Shared blocks ---------- */
+  window.FOOT_ON = false;   // TRY: no "Get in Touch" footer anywhere (set true to bring it back)
   function footHTML() {
+    if (!window.FOOT_ON) return "";
     return `<div class="foot-row"><footer class="frame foot" data-sky="foot" data-units="foot">
       <canvas class="sky"></canvas>
       <div class="apple-slot"></div>
@@ -88,10 +90,11 @@
       { items: [["assets/or-suggest.mp4", 1174, 871, { v: 1, poster: "assets/or-suggest-poster.webp", fit: "fill" }]] },
       { t: "<p>Process</p><p>I started with time management: how might we help students organize their time and manage personal and school life in one place?</p>" },
       { items: [["assets/or-motion.mp4", 1174, 465.2, { v: 1, poster: "assets/or-motion-poster.webp" }]] },
-      { t: "<p>Research<br>I interviewed 4 international students studying in New York, ages 18-21, about daily life, family back home, and the tools they use to stay in touch with family and friends.</p>" },
-      { items: [["assets/or-wire.webp", 873, 379, {}]] },
-      { t: "<p>A few things kept coming up across all of the interviews:</p><p>Staying close takes a lot of effort. In New York you don’t see the same people every day, so friendships only last if you actively keep them going.<br>Time zones restrict when international students can call home. One student calls her family only in a small window because of a 13–14 hour difference, another said her mom’s most common text is “Are you asleep?”</p><p>The tools they use right now don’t help much. Notion feels too complex to set up, and Apple Calendar shows too little to connect with someone. As one student put it, there should be a “golden middle.”</p>" },
-      { mgap: 0, items: [["assets/or-old1.webp", 481, 377.9, {}], ["assets/or-old2.webp", 498.1, 377.9, { ml: -43.1 }]] },
+      { t: "<p>Research<br>I interviewed 4 international students studying in New York, ages 18–21, about daily life, family back home, and the tools they use to stay in touch with family and friends.</p>" },
+      { items: [["assets/or-wire.webp", 1174, 509.7, {}]] },
+      { t: "<p>A few things kept coming up across the interviews:</p><p>Staying close takes a lot of effort. In New York you don’t see the same people every day, so friendships only last if you actively keep them going.<br>Time zones restrict when international students can call home. One student calls her family only in a small window because of a 13–14 hour difference, another said her mom’s most common text is “Are you asleep?”</p><p>The tools they use right now don’t help much. Notion feels too complex to set up, and Apple Calendar shows too little to connect with someone. As one student put it, there should be a “golden middle.”</p>" },
+      { items: [["assets/or-affinity.webp", 1174, 815.5, { r: "20px" }]] },
+      { mgap: 0, items: [["assets/or-old1.webp", 603.3, 474, {}], ["assets/or-old2.webp", 624.8, 474, { ml: -54.1 }]] },
       { t: "<p>The shift<br>The interviews showed the bigger problem wasn’t time management, it was staying in touch with friends nearby and family far away.</p>" },
       { caps: ["Solo event creation", "Group event creation"], gap: 321, items: [
         ["assets/orderly-weekly.mp4", 486, 709, { v: 1, c: PH_C, r: TOP20 }], ["assets/orderly-group-event.mp4", 454, 709, { v: 1, c: [140.39, 131.2, -22.63, -15.6], r: TOP20 }]] },
@@ -99,23 +102,23 @@
     ]},
     // Common Ground (Figma "common ground open"): same layout as Orderly — 762 text column, wide pictures
     commonground: { title: "Common Ground", when: "November 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
-      { t: "<p><a href=\"https://aiyazhumagaliyeva.github.io/common-ground/\" target=\"_blank\" rel=\"noopener\">Common Ground</a> is a digital participatory project that connects people who are going through complicated periods of life. It is built around a prompt “I wish I could…”.</p>" },
+      { t: "<p><a href=\"https://aiyazhumagaliyeva.github.io/common-ground/\" target=\"_blank\" rel=\"noopener\">Common Ground</a> is a digital participatory project that connects people who are going through complicated periods of life. It is built around the prompt “I wish I could…”.</p>" },
       { items: [["assets/cg-hero.mp4", 1218, 666.9, { v: 1, poster: "assets/cg-hero-poster.webp", ml: -36 }]] },
       { t: "<p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>" },
       { items: [["assets/cg-notes.mp4", 1236, 437.2, { v: 1, poster: "assets/cg-notes-poster.webp" }]] },
       { t: "<p>“I wish I could” is a prompt that is simple enough to have something to say but also relatable enough for very different people to find something for themselves there.</p>" },
       { items: [["assets/cg-bag.mp4", 1256, 635.9, { v: 1, poster: "assets/cg-bag-poster.webp" }]] },
-      { t: "<p>The notes are grouped together and placed based on what is written. Notes are grouped by meaning. There is an AI connected that reads the handwriting and turns its meaning into a long list of numbers. Notes with similar numbers end up close together on the x, y and z axes, the same logic as the TensorFlow Projector.</p>" },
+      { t: "<p>Notes are grouped and placed by meaning. An AI reads the handwriting and turns its meaning into a long list of numbers. Notes with similar numbers end up close together on the x, y and z axes, the same logic as the TensorFlow Projector.</p>" },
       { items: [["assets/cg-map.mp4", 1276, 783.2, { v: 1, poster: "assets/cg-map-poster.webp" }]] },
-      { t: "<p>Groups appear based on what is written on the note. They only appear once 3 or more similar notes of the same topic exist. The map re-centers as new groups form, so older notes do not get priority.</p>" },
+      { t: "<p>A group only appears once 3 or more notes on the same topic exist. The map re-centers as new groups form, so older notes do not get priority.</p>" },
       { items: [["assets/cg-sending.mp4", 1236, 695, { v: 1, poster: "assets/cg-sending-poster.webp" }]] },
-      { t: "<p>Notes are submitted through a QR code and appear in my Google Sheets document. There I can browse through them and monitor if any of the notes need to be deleted because they are inappropriate or reveal any personal information.</p>" },
+      { t: "<p>Notes are submitted through a QR code and appear in my Google Sheets document. There I can browse through them and check if any notes need to be deleted because they are inappropriate or reveal personal information.</p>" },
       { items: [["assets/cg-flying.mp4", 1236, 695, { v: 1, poster: "assets/cg-flying-poster.webp" }]] },
-      { t: "<p>When a QR code near a laptop is scanned, I made a feature where the laptop sees that you scanned the specific QR code and is awaiting your note. When you submit it, you can see it fly onto the map live.</p>" },
+      { t: "<p>When you scan the QR code next to a laptop, that laptop knows it was you and waits for your note. When you submit it, you can see it fly onto the map live.</p>" },
       { mgap: 10, items: [["assets/cg-sheet.webp", 613, 434, {}], ["assets/cg-email.webp", 613, 434, {}]] },
-      { t: "<p>Every 10 notes, I get an email to check the document, so I can check if the notes are appropriate and if anything needs changing. This is done to make sure that to some degree notes can be posted without me, but there is still some order. Notes with people in them, self-harm, or other personal information are flagged and not posted on the website, and I get an email.</p>" },
+      { t: "<p>Every 10 notes, I get an email reminding me to check the document, so I can see if the notes are appropriate and if anything needs changing. This way notes can be posted without me, but there is still some order. Notes with people in them, self-harm, or other personal information are flagged and not posted on the website, and I get an email.</p>" },
       { items: [["assets/cg-responses.mp4", 1276, 789.5, { v: 1, poster: "assets/cg-responses-poster.webp" }]] },
-      { t: "<p>You can also add a response to notes through a QR code. The responses appear on the edge of the note you responded to, and you can click between them or move around to clearly see each one.</p>" },
+      { t: "<p>You can also respond to a note through a QR code. The responses appear on the edge of the note you responded to, and you can click between them or move around to clearly see each one.</p>" },
       { items: [["assets/cg-scan.mp4", 1256, 632.7, { v: 1, poster: "assets/cg-scan-poster.webp" }]] },
       { t: "<p>Process</p><p>I started this project curious about how people interact with digital media. After a lot of ideation, my question went from how people interact with the web to how they interact with each other through it. Could I build a platform that doesn't just study people, but also gives them a space to express themselves?</p>" },
       { items: [["assets/cg-process.webp", 1256, 647, {}]] },
@@ -124,10 +127,18 @@
       { t: "<p>My hypothesis was that most people have thoughts and worries they don't feel comfortable sharing, even with loved ones. To test it, I ran a survey and got 37 responses.</p>" },
       { items: [["assets/cg-survey.webp", 1173, 565, {}]] },
       { t: "<p>After the survey, I concluded that people carry the same worries but don't share them, so each person ends up feeling alone.</p>" },
+      { t: "<p>Testing</p><p>I watched 10 people add a note without any help from me, and used Clarity heatmaps to see where they got stuck. Three problems came up again and again.</p>" },
+      { t: "<p>1. Taking a photo of the note<br>I added a frame on the camera screen to show where the note should go. It made things more confusing, so I removed it and only kept the pre-filled “I wish I could…”. The website also rejects photos that aren’t notes.</p>" },
+      { items: [["assets/cg-test-camera.webp", 1174, 650, { r: "20px" }]] },
+      { t: "<p>2. Nothing happened after scanning<br>After scanning the QR code, the instructions page stayed open until you closed it yourself, so people didn’t know if it worked. Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>" },
+      { items: [["assets/cg-test-scan.mp4", 1174, 430, { v: 1, poster: "assets/cg-test-scan-poster.webp", r: "20px" }]] },
+      { t: "<p>3. Getting lost on the map<br>Dragging moved the map 5 times faster than people’s hands, so it slid away from the notes. Now the map follows your hand and only turns around its center.</p>" },
+      { items: [["assets/cg-test-map.mp4", 1174, 430, { v: 1, poster: "assets/cg-test-map-poster.webp", r: "20px" }]] },
+      { t: "<p>Most testers were people I know. Next I want to test with strangers through a poster and social campaign.</p>" },
       { items: [["assets/cg-stats.webp", 1221, 357, {}]] },
       { t: "<p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>" },
       { items: [["assets/cg-opening.mp4", 1253, 704.8, { v: 1, poster: "assets/cg-opening-poster.webp" }]] },
-      { t: "<p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear for someone seeing it for the first time.</p>" }
+      { t: "<p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear to someone seeing it for the first time.</p>" }
     ]},
     powerpoints: { title: "PowerPoints", when: "April 2025", v2: { head: 872, col: 872, gap: 53, cls: "pp" }, blocks: [
       { t: "<p>Long hours of studying and working can leave students physically exhausted and mentally drained. Between all-nighters, demanding deadlines, and hours spent at a desk, pain and fatigue often build up in different parts of the body. But what if we could move that discomfort somewhere else, or share it with someone else? PowerPoints explores this possibility through a speculative app that allows users to track, redistribute, and transfer physical energy and pain within their bodies and between other people.</p>" },
@@ -175,6 +186,7 @@
     return `<div class="mi" style="width:${mx(w)};height:${mx(h)};border-radius:${r}${o.ml ? `;margin-left:${mx(o.ml)}` : ""}">${tag}</div>`;
   }
   function blockHTML(b) {
+    if (b.ph) return `<div class="show"><div class="ph-box">${b.ph}</div></div>`;   // TRY: where a picture still has to go
     if (b.t) return `<div class="txt"${b.pad ? ` style="padding-bottom:${px(b.pad)}"` : ""}>${b.t}</div>`;
     if (b.rows) return `<div class="show" style="gap:${mx(b.grid)}">${b.rows.map((r) => `<div class="mrow" style="gap:${mx(b.grid)}">${r.map(itemHTML).join("")}</div>`).join("")}</div>`;
     const caps = b.caps ? `<div class="caps" style="gap:${mx(b.gap)}"><span>${b.caps[0]}</span><span>${b.caps[1]}</span></div>` : "";
@@ -193,37 +205,46 @@
   const BIO = `<p>My name is Aiya.<br>I'm a product designer and a senior at Parsons in NYC. I was born and raised in <a href="https://www.google.com/search?q=almaty%2C+kazakhstan" target="_blank" rel="noopener">Almaty, Kazakhstan,</a> where I grew up painting and exploring the world through art, from still lifes and portraits to sculptures and <a href="https://aiyapaints.cargo.site/" target="_blank" rel="noopener">human-size oil paintings</a>.</p>
         <p>When I came to <a href="https://www.newschool.edu/parsons/" target="_blank" rel="noopener">Parsons</a>, design changed the way I think about creativity and became my way to contribute to the world around me. I've painted for loved ones, designed brand assets for local companies, and worked on UX projects. Now I start with research, build what I design, and focus on how people interact with each other and AI.</p>`;
   const JOBS = [
-    ["Product Designer at Maxworld Inc.", "February - August 2026", `In Maxworld Inc., I was the sole designer on a web project. I led wireframing, visual direction, and user research for <a href="https://lovesigns.com" target="_blank" rel="noopener">Lovesigns.com,</a> from concept to developer handoff, and designed the full visual system and all site imagery. While working I conducted extended research using AI agents to inform product decisions.`],
+    ["Product Designer at Maxworld Inc.", "February - August 2026", `At Maxworld Inc., I was the sole designer on a web project. I led wireframing, visual direction, and user research for <a href="https://lovesigns.com" target="_blank" rel="noopener">Lovesigns.com</a>, from concept to developer handoff, and designed the full visual system and all site imagery. While working, I conducted extended research using AI agents to inform product decisions.`],
     ["Product Designer at Oki (Aleem)", "August 2025 - May 2026", `I designed <a href="https://oki.team" target="_blank" rel="noopener">“Aleem,”</a> the mascot of an AI English-learning app that hit #1 in the App Store Education category across five Central Asian countries, surpassing Duolingo in ranking within three days; 300,000+ downloads by December 2025.`],
-    ["Brand Designer at Energo University", "December 2024", "I designed a merchandise collection for a 5,000+ student campus, drawing on Kazakh ornamental patterns, nomadic architecture, and traditional musical instruments. The collection now regularly appears in student-generated social media content and worn by students on campus."]
+    ["Brand Designer at Energo University", "December 2024", "I designed a merchandise collection for a 5,000+ student campus, drawing on Kazakh ornamental patterns, nomadic architecture, and traditional musical instruments. The collection now regularly appears in student-generated social media content and is worn by students on campus."]
   ].map(([t, d, x]) => `<div class="job"><div class="jh"><h3>${t}</h3><p class="when">${d}</p></div><p>${x}</p></div>`).join("");
+  // TRY: "Outside of work" — Aiya fills these in (gray = placeholder)
+  const MORE = [
+    ["On repeat", ["[song] – [artist]", "[song] – [artist]", "[song] – [artist]"]],
+    ["Eating", ["[favorite food or a place in NYC]"]],
+    ["Where I am", ["[city right now / last trip / next trip]"]],
+    ["Making", ["[a craft or painting I’m working on]"]],
+    ["Styles & inspo", ["[a style, artist or designer I love]", "[another one]"]]
+  ];
+  const MORE_HTML = `<section class="more"><h2>Outside of work</h2><div class="more-list">${MORE.map(([t, xs]) =>
+    `<div class="more-row"><h3>${t}</h3><ul>${xs.map((x) => `<li${x[0] === "[" ? ' class="todo"' : ""}>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>`;
+  const MORE_ON = false;   // "Outside of work" — hidden until it is filled in
+  window.ABOUT_MORE = MORE_ON ? MORE_HTML : "";
+  const ABOUT_LINKS = `<p class="ab-links"><a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${LINKS.github}" target="_blank" rel="noopener">GitHub</a><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${LINKS.email}">Email</a></p>`;
+  window.ABOUT_LINKS = ABOUT_LINKS;
   const ABOUT = `<main class="ab" data-page="about">${BACK}
     <div class="ab-top"></div>
     <div class="col">
       <div class="ab-photo"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva"></div>
-      <div class="txt">${BIO}</div>
+      <div class="txt">${BIO}${ABOUT_LINKS}</div>
       <section class="exp"><h2>Experience</h2><div class="exp-list">${JOBS}</div></section>
+      ${MORE_ON ? MORE_HTML : ""}
     </div>
     ${footHTML()}</main>`;
 
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
-  const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster]
-    ["assets/ati-fade-1.mp4", 335.9, 0, "After The Image, Parsons, Fall 2025", "#afterimage"],
-    ["assets/ati-fade-2.mp4", 396.9, 1, "After The Image, Parsons, Fall 2025", "#afterimage"],
-    ["assets/arch-teatime.mp4", 533, 2, "Tea Time, Parsons, Fall 2026", null, "assets/arch-teatime.webp"],   // Figma: top of column 3
-    ["assets/open-book.mp4", 404, 2, "Open 10AM-8PM, Parsons, Fall 2026", null, "assets/open-book-poster.webp"],   // no link for now
+  const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
+    ["assets/ati-fade-1.mp4", 335.9, 0, "After the Image, Parsons, Fall 2025", null],
+    ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
+    ["assets/arch-circles.webp", 320, 2, "Circles, Parsons, Fall 2026"],
     ["assets/arch-allwater.jpg", 309, 0, "All Water LLC, Parsons, Fall 2026", "https://aiyazhumagaliyeva.github.io/all-water-llc/"],
     ["assets/arch-apples.mp4", 522, 1, "Apples are from Almaty, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/", "assets/arch-apples.jpg"],
-    ["assets/arch-circles.webp", 320, 2, "Circles, Parsons, Fall 2026"],
-    ["assets/arch-oki.webp", 522, 0, "Mascot design, Oki (Aleem), 2026"],
-    ["assets/arch-sansu.webp", 533, 1, "Sansu Brand Design, Side Project, February 2026"],
     ["assets/arch-change.mp4", 305, 2, "Change, Parsons, Spring 2024", "https://aiyazhumagaliyeva.github.io/change/index.html", "assets/arch-change.jpg"],
-    ["assets/arch-mantra.webp", 604, 0, "Mantra Merch, Parsons, Fall 2024"],
-    ["assets/arch-poster.webp", 530, 1, "Poster Design, Parsons, Fall 2024"],
-    ["assets/arch-fish.webp", 427, 2, "Fish, Parsons, Fall 2024"],
-    ["assets/arch-merch.webp", 497, 0, "Brand Merchandise, Side Project, Winter 2026"],
-    ["assets/arch-tag.webp", 322, 1, "Tag Design, Side Project, Fall 2023"],
-    ["assets/arch-qazaq.webp", 387, 2, "Qazaq Blend Brand Design, Side Project, Winter 2024"]
+    ["assets/arch-oki.webp", 522, 0, "Mascot design, Oki (Aleem), 2026"],
+    ["assets/arch-teatime.mp4", 533, 1, "Tea Time, Parsons, Fall 2026", null, "assets/arch-teatime.webp"],
+    ["assets/open-book.mp4", 404, 2, "Open 10AM-8PM, Parsons, Fall 2026", null, "assets/open-book-poster.webp"],
+    ["assets/arch-jalgas.webp", 400, 0, "Jalgas, Parsons, Fall 2026"]
   ];
   function playItem([src, h, , cap, href, poster]) {
     const video = /\.mp4$/.test(src);
@@ -274,8 +295,15 @@
     try { localStorage.setItem("theme", t); } catch (_) {}
   };
   let theme0 = "light"; try { theme0 = localStorage.getItem("theme") || "light"; } catch (_) {}
+  theme0 = "light";   // no dark mode for now: laptops get apple mode, phones have no switch
   document.documentElement.dataset.theme = theme0;
-  document.addEventListener("click", (e) => { if (e.target.closest(".theme-tog")) setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); });
+  const togState = (v) => document.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(v)));
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".theme-tog")) return;
+    if (!PHONE.matches && window.APPLE_RAIN) { togState(window.APPLE_RAIN.toggle()); return; }   // laptop: apple mode
+    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+  addEventListener("hashchange", () => { if (window.APPLE_RAIN && window.APPLE_RAIN.on) { window.APPLE_RAIN.stop(); togState(false); } });
   const HOME_B_ON = true; window.HOME_B_ON = HOME_B_ON;
   window.PG2_ON = false;   // Experiments page: false = the grid (columns), true = the one-column list
   /* new home grid (Figma 505:125): four cards, all 556.5 × 503. Laptops share one size, phones share one size.
@@ -289,6 +317,8 @@
       rest: [69.9, -51.5, 416.7, 605.3], hover: [57.4, -69.7, 441.7, 641.6] },
     { id: "powerpoints", title: "PowerPoints", scope: "2025", src: "assets/pp-card.png", mask: "assets/pp-card-mask.png",
       rest: [15.9, 1.7, 530.2, 499.6], hover: [0.15, -13.3, 562, 529.6] },
+    { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", href: "https://lovesigns.com",
+      rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] },
     { id: "pomme", title: "Pomme", scope: "2026", src: "assets/pomme-card.mp4", poster: "assets/pomme-card-poster.webp", mask: "assets/pomme-card-mask.png", video: true, href: "https://aiyazhumagaliyeva.github.io/POMME/",
       rest: [38.25, 105.9, 480, 291.2], hover: [23.85, 97.15, 508.8, 308.7] }
   ];
@@ -301,7 +331,7 @@
     const tag = c.noLink ? "div" : "a";
     const href = c.noLink ? "" : c.href ? ` href="${c.href}" target="_blank" rel="noopener"` : ` href="#${c.id}"`;
     const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
-    return `<${tag} class="tile"${href} data-card="${c.id}" aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
+    return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}" aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
       <div class="card stage"><span class="sh">${media}</span>${arrow}</div>
       <div class="cap"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div></${tag}>`;
   }
@@ -349,7 +379,7 @@
   function setFrameUnits(root) {
     root.querySelectorAll(".frame, [data-units]").forEach((f) => {
       const w = f.getBoundingClientRect().width || 1590 * U;   // (phone: 354 phone px wide)
-      f.style.setProperty("--fu", w / (f.dataset.units === "herob" ? 3620.6 : f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : (f.dataset.units === "foot" && !PHONE.matches) ? 1668 : FRAME_UNITS(PHONE.matches)) + "px");
+      f.style.setProperty("--fu", w / (f.dataset.units === "herob" ? 3620.6 / (window.APPLE_SIZE || 1) : f.dataset.units === "hero" ? HERO_UNITS(PHONE.matches) : (f.dataset.units === "foot" && !PHONE.matches) ? 1668 : FRAME_UNITS(PHONE.matches)) + "px");
     });
     const colW = innerWidth - 32;
     document.documentElement.style.setProperty("--m", PHONE.matches ? colW / 1000 + "px" : "var(--u)");
@@ -374,6 +404,7 @@
     const a = e.target.closest("[data-to-foot]"); if (!a) return;
     e.preventDefault();
     const f = a.closest("main").querySelector(".foot, .phb-foot"); if (f) f.scrollIntoView({ behavior: "smooth", block: "end" });
+    else location.href = LINKS.email;   // no footer: Contact opens an email
   });
 
   /* ---------- Router ---------- */
@@ -387,7 +418,7 @@
                      : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? (window.PG2_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
-      el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(document.documentElement.dataset.theme === "dark")));
+      el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(PHONE.matches ? document.documentElement.dataset.theme === "dark" : !!(window.APPLE_RAIN && window.APPLE_RAIN.on))));
       setFrameUnits(el); watchVideos(el); mountFooter(el);
       if (name === "home" && !(PHONE.matches && HOME_B_ON)) window.mountIntro($("#intro"), el.querySelector(".hero-sky"), { phone: PHONE.matches, b: !PHONE.matches && HOME_B_ON });
     }
