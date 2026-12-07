@@ -739,3 +739,5 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
   html:not([data-site-theme="dark"]) :is(.phb-intro, .phb-now) { color: #8b8b8b; }
   html:not([data-site-theme="dark"]) :is(.phb-intro, .phb-now) a { color: #000; }
 }
+/* Jello: the video is dark, so its link arrow is white */
+.tile[data-card="jello"] .ext, .phb-tile[href*="aiyazhumagaliyeva/jello"] .ext { color: #fff; }

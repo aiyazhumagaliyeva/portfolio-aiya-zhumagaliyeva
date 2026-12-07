@@ -236,7 +236,7 @@
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
     ["assets/pomme-card.mp4", 323.5, 1, "Pomme, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-poster.webp"],
-    ["assets/jello-card.mp4", 482, 2, "Jello, Side Project, 2026", null, "assets/jello-card-poster.webp"],
+    ["assets/jello-card.mp4", 482, 2, "Jello, Side Project, 2026", "https://github.com/aiyazhumagaliyeva/jello", "assets/jello-card-poster.webp"],
     ["assets/ati-fade-1.mp4", 335.9, 0, "After the Image, Parsons, Fall 2025", null],
     ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
     ["assets/arch-circles.webp", 320, 2, "Circles, Parsons, Fall 2026"],
@@ -322,7 +322,7 @@
       rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] },
     { id: "pomme", title: "Pomme", scope: "2026", src: "assets/pomme-card.mp4", poster: "assets/pomme-card-poster.webp", mask: "assets/pomme-card-mask.png", video: true, href: "https://aiyazhumagaliyeva.github.io/POMME/",
       rest: [38.25, 105.9, 480, 291.2], hover: [23.85, 97.15, 508.8, 308.7] },
-    { id: "jello", title: "Jello", scope: "2026", video: 1, src: "assets/jello-card.mp4", poster: "assets/jello-card-poster.webp", noLink: 1,
+    { id: "jello", title: "Jello", scope: "2026", video: 1, src: "assets/jello-card.mp4", poster: "assets/jello-card-poster.webp", href: "https://github.com/aiyazhumagaliyeva/jello",
       rest: [0, 0, 556.5, 503], hover: [-11.1, -10, 578.7, 523] }
   ];
   function bCardHTML(c) {
