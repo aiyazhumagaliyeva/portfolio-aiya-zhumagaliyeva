@@ -147,7 +147,8 @@
     ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 330, 35.5, -45.8, 289.9, 421.2, "2025", 0, "assets/orderly-card-mask.png"],
     ["powerpoints", "PowerPoints", "assets/pp-card.png", "", 0, 361, 330, -2.5, -9.3, 369.9, 348.5, "2025", 0, "assets/pp-card-mask.png"],
     ["lovesigns", "LoveSigns", "assets/lovesigns-card.webp", "", 0, 361, 330, 16.5, 63, 328, 204, "2026", "https://lovesigns.com", ""],
-    ["pomme", "Pomme", "assets/pomme-card.mp4", "assets/pomme-card-poster.webp", 1, 361, 330, 16.5, 65.5, 328, 199, "2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-mask.png"]
+    ["pomme", "Pomme", "assets/pomme-card.mp4", "assets/pomme-card-poster.webp", 1, 361, 330, 16.5, 65.5, 328, 199, "2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-mask.png"],
+    ["jello", "Jello", "assets/jello-card.mp4", "assets/jello-card-poster.webp", 1, 361, 330, 0, 0, 361, 330, "2026", 1, ""]
   ];
   // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath
   const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, hook, noLink, mask]) => {

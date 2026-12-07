@@ -235,6 +235,8 @@
 
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
+    ["assets/pomme-card.mp4", 323.5, 1, "Pomme, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-poster.webp"],
+    ["assets/jello-card.mp4", 482, 2, "Jello, Side Project, 2026", null, "assets/jello-card-poster.webp"],
     ["assets/ati-fade-1.mp4", 335.9, 0, "After the Image, Parsons, Fall 2025", null],
     ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
     ["assets/arch-circles.webp", 320, 2, "Circles, Parsons, Fall 2026"],
@@ -290,18 +292,17 @@
   /* dark / light switch: remembered per visitor, starts light */
   const THEME_TOG = `<button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button>`; window.THEME_TOG = THEME_TOG;
   const setTheme = (t) => {
-    document.documentElement.dataset.theme = t;
+    document.documentElement.dataset.siteTheme = t;
     document.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(t === "dark")));
     try { localStorage.setItem("theme", t); } catch (_) {}
   };
-  let theme0 = "light"; try { theme0 = localStorage.getItem("theme") || "light"; } catch (_) {}
-  theme0 = "light";   // no dark mode for now: laptops get apple mode, phones have no switch
-  document.documentElement.dataset.theme = theme0;
+  const theme0 = "light";   // no night mode: always light (and forget any old saved choice)
+  try { localStorage.removeItem("theme"); } catch (_) {}
+  document.documentElement.dataset.siteTheme = theme0;
   const togState = (v) => document.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(v)));
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".theme-tog")) return;
-    if (!PHONE.matches && window.APPLE_RAIN) { togState(window.APPLE_RAIN.toggle()); return; }   // laptop: apple mode
-    setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    if (window.APPLE_RAIN) togState(window.APPLE_RAIN.toggle());   // the switch only drops apples (no night mode)
   });
   addEventListener("hashchange", () => { if (window.APPLE_RAIN && window.APPLE_RAIN.on) { window.APPLE_RAIN.stop(); togState(false); } });
   const HOME_B_ON = true; window.HOME_B_ON = HOME_B_ON;
@@ -320,7 +321,9 @@
     { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", href: "https://lovesigns.com",
       rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] },
     { id: "pomme", title: "Pomme", scope: "2026", src: "assets/pomme-card.mp4", poster: "assets/pomme-card-poster.webp", mask: "assets/pomme-card-mask.png", video: true, href: "https://aiyazhumagaliyeva.github.io/POMME/",
-      rest: [38.25, 105.9, 480, 291.2], hover: [23.85, 97.15, 508.8, 308.7] }
+      rest: [38.25, 105.9, 480, 291.2], hover: [23.85, 97.15, 508.8, 308.7] },
+    { id: "jello", title: "Jello", scope: "2026", video: 1, src: "assets/jello-card.mp4", poster: "assets/jello-card-poster.webp", noLink: 1,
+      rest: [0, 0, 556.5, 503], hover: [-11.1, -10, 578.7, 523] }
   ];
   function bCardHTML(c) {
     const [W, H] = BS, mk = c.mask ? `;-webkit-mask:url(${c.mask}) 0 0/100% 100% no-repeat;mask:url(${c.mask}) 0 0/100% 100% no-repeat;object-fit:fill` : "";
@@ -418,7 +421,7 @@
                      : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? (window.PG2_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
-      el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(PHONE.matches ? document.documentElement.dataset.theme === "dark" : !!(window.APPLE_RAIN && window.APPLE_RAIN.on))));
+      el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(PHONE.matches ? document.documentElement.dataset.siteTheme === "dark" : !!(window.APPLE_RAIN && window.APPLE_RAIN.on))));
       setFrameUnits(el); watchVideos(el); mountFooter(el);
       if (name === "home" && !(PHONE.matches && HOME_B_ON)) window.mountIntro($("#intro"), el.querySelector(".hero-sky"), { phone: PHONE.matches, b: !PHONE.matches && HOME_B_ON });
     }
