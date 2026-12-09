@@ -111,6 +111,8 @@
         const os = other.st, dx = st.x - os.x, dy = st.y - os.y, d = Math.hypot(dx, dy) || 0.01, min = R * 2;
         if (d >= min) continue;
         const nx = dx / d, ny = dy / d, push = min - d;
+        // resting on top of another apple → roll off sideways (no towers in the corners)
+        if (ny < -0.55 && !st.held && !os.held) st.vx += (nx >= 0 ? 1 : -1) * Math.max(60, 400 * (1 + ny)) + (nx === 0 ? (Math.random() - 0.5) * 200 : 0);
         if (os.held) { st.x += nx * push; st.y += ny * push; }
         else { st.x += nx * push / 2; st.y += ny * push / 2; os.x -= nx * push / 2; os.y = Math.min(other.floor, os.y - ny * push / 2); }
         const rv = (st.vx - os.vx) * nx + (st.vy - os.vy) * ny;
@@ -134,6 +136,8 @@
     this.reset = () => { st.x = o.x; st.y = o.y; st.vx = st.vy = st.va = 0; st.a = o.a; paint(); };
     const step = (t) => {
       const dt = Math.min(0.033, (t - (lastT || t)) / 1000); lastT = t;
+      if (Math.abs(st.vx) > VMAX) st.vx = Math.sign(st.vx) * VMAX;
+      if (Math.abs(st.vy) > VMAX) st.vy = Math.sign(st.vy) * VMAX;
       if (started && !st.held) {
         st.vy += G * dt;
         st.x += st.vx * dt; st.y += st.vy * dt;
@@ -143,7 +147,20 @@
           else st.vy = 0;
           st.vx *= o.friction ?? 0.86;
         }
-        if (o.group) { collide(); if (st.y > o.y) st.y = o.y; if (st.x < o.minX) st.x = o.minX; if (st.x > o.maxX) st.x = o.maxX; }
+        if (o.group) {
+          // when the cursor has left them alone for a while, they slowly wander back to their spot
+          if (this.landed && performance.now() - (o.group.lastFlee || 0) > 2500) {
+            const off = o.x - st.x;
+            if (Math.abs(off) > 60) st.vx += Math.sign(off) * Math.min(Math.abs(off), 900) * 1.6 * dt;
+          }
+          // a few passes so piles settle without apples sinking into each other or the walls
+          for (let pass = 0; pass < 3; pass++) {
+            collide();
+            if (st.y > o.y) st.y = o.y;
+            if (st.x < o.minX) st.x = o.minX; if (st.x > o.maxX) st.x = o.maxX;
+            if (o.minY != null && this.landed && st.y < o.minY) st.y = o.minY;
+          }
+        }
         if (st.x < o.minX) { st.x = o.minX; st.vx = Math.abs(st.vx) * 0.5; }
         if (st.x > o.maxX) { st.x = o.maxX; st.vx = -Math.abs(st.vx) * 0.5; }
         if (st.y >= o.y) this.landed = true;
@@ -161,12 +178,13 @@
     if (o.flee) {
       let lastHop = 0, scaredT = 0;
       addEventListener("pointermove", (e) => {
-        if (!started || e.pointerType === "touch") return;
+        if (!started || e.pointerType === "touch" || !el.isConnected) return;
         const f = frame.getBoundingClientRect(), k = unit();
         const px = (e.clientX - f.left) / k, py = (e.clientY - f.top) / k;
         const dx = st.x - px, dy = st.y - py, d = Math.hypot(dx, dy), R = o.fleeR || 330;
         if (d > R) return;
         const now = performance.now();
+        if (o.group) o.group.lastFlee = now;
         let dir = Math.sign(dx) || 1;
         // cornered against a wall → jump over the mouse to the other side
         if ((dir < 0 && st.x < o.minX + 60) || (dir > 0 && st.x > o.maxX - 60)) dir = -dir;
