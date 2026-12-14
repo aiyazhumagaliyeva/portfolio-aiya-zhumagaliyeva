@@ -241,7 +241,6 @@
     ["assets/exp-pomme.mp4", 374.2, 1, "Pomme, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/exp-pomme-poster.jpg"],
     ["assets/exp-ati1.mp4", 374.2, 0, "After the Image, Parsons, Fall 2025", null, "assets/exp-ati1-poster.jpg"],
     ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
-    ["assets/exp-circles.webp", 374.2, 2, "Circles, Parsons, Fall 2026"],
     ["assets/arch-apples.mp4", 370.6, 1, "Apples are from Almaty, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/", "assets/arch-apples.jpg"],
     ["assets/arch-change.mp4", 305, 2, "Change, Parsons, Spring 2024", "https://aiyazhumagaliyeva.github.io/change/index.html", "assets/arch-change.jpg"],
     ["assets/arch-oki.webp", 522, 0, "Mascot design, Oki (Aleem), 2026"],
