@@ -146,9 +146,7 @@
     ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 330, 16.5, 65, 328, 200, "2026", 0, "assets/cg-card-mask.png"],
     ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 330, 35.5, -45.8, 289.9, 421.2, "2025", 0, "assets/orderly-card-mask.png"],
     ["powerpoints", "PowerPoints", "assets/pp-card.png", "", 0, 361, 330, -2.5, -9.3, 369.9, 348.5, "2025", 0, "assets/pp-card-mask.png"],
-    ["lovesigns", "LoveSigns", "assets/lovesigns-card.webp", "", 0, 361, 330, 16.5, 63, 328, 204, "2026", "https://lovesigns.com", ""],
-    ["pomme", "Pomme", "assets/pomme-card.mp4", "assets/pomme-card-poster.webp", 1, 361, 330, 16.5, 65.5, 328, 199, "2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-mask.png"],
-    ["jello", "Jello", "assets/jello-card.mp4", "assets/jello-card-poster.webp", 1, 361, 330, 0, 0, 361, 330, "2026", "https://github.com/aiyazhumagaliyeva/jello", ""]
+    ["lovesigns", "LoveSigns", "assets/lovesigns-card.webp", "", 0, 361, 330, 16.5, 63, 328, 204, "2026", "https://lovesigns.com", ""]
   ];
   // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath
   const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, hook, noLink, mask]) => {
@@ -207,8 +205,8 @@
     about: (back, foot, bio, jobs) => `<main data-page="about" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
       <div class="ph-col ph-col-ab">
         <div class="ph-stack" style="gap:${p(23)}">
-          ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio + (window.ABOUT_LINKS || ""))])}
-          <section class="ph-exp"><h2>Experience</h2><div class="ph-jobs">${jobs}</div></section>${window.ABOUT_MORE || ""}
+          ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio)])}
+          <section class="ph-exp"><h2>Experience</h2><div class="ph-jobs">${jobs}</div></section><div class="ph-txt">${window.ABOUT_LINKS || ""}</div>${window.ABOUT_MORE || ""}
         </div>
         ${foot}
       </div></main>`

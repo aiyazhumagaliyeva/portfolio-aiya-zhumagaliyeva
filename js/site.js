@@ -227,21 +227,22 @@
     <div class="ab-top"></div>
     <div class="col">
       <div class="ab-photo"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva"></div>
-      <div class="txt">${BIO}${ABOUT_LINKS}</div>
+      <div class="txt">${BIO}</div>
       <section class="exp"><h2>Experience</h2><div class="exp-list">${JOBS}</div></section>
+      <div class="txt">${ABOUT_LINKS}</div>
       ${MORE_ON ? MORE_HTML : ""}
     </div>
     ${footHTML()}</main>`;
 
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
-    ["assets/pomme-card.mp4", 323.5, 1, "Pomme, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/pomme-card-poster.webp"],
+    ["assets/exp-pomme.mp4", 374.2, 1, "Pomme, Side Project, 2026", "https://github.com/aiyazhumagaliyeva/POMME", "assets/exp-pomme-poster.jpg"],
     ["assets/jello-card.mp4", 482, 2, "Jello, Side Project, 2026", "https://github.com/aiyazhumagaliyeva/jello", "assets/jello-card-poster.webp"],
-    ["assets/ati-fade-1.mp4", 335.9, 0, "After the Image, Parsons, Fall 2025", null],
+    ["assets/arch-allwater.mp4", 374.2, 0, "AllWaterLLC, Parsons, Fall 2026", "https://github.com/aiyazhumagaliyeva/all-water-llc", "assets/arch-allwater-poster.jpg"],
+    ["assets/exp-ati1.mp4", 374.2, 0, "After the Image, Parsons, Fall 2025", null, "assets/exp-ati1-poster.jpg"],
     ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
-    ["assets/arch-circles.webp", 320, 2, "Circles, Parsons, Fall 2026"],
-    ["assets/arch-allwater.jpg", 309, 0, "All Water LLC, Parsons, Fall 2026", "https://aiyazhumagaliyeva.github.io/all-water-llc/"],
-    ["assets/arch-apples.mp4", 522, 1, "Apples are from Almaty, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/", "assets/arch-apples.jpg"],
+    ["assets/exp-circles.webp", 374.2, 2, "Circles, Parsons, Fall 2026"],
+    ["assets/arch-apples.mp4", 370.6, 1, "Apples are from Almaty, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/", "assets/arch-apples.jpg"],
     ["assets/arch-change.mp4", 305, 2, "Change, Parsons, Spring 2024", "https://aiyazhumagaliyeva.github.io/change/index.html", "assets/arch-change.jpg"],
     ["assets/arch-oki.webp", 522, 0, "Mascot design, Oki (Aleem), 2026"],
     ["assets/arch-teatime.mp4", 533, 1, "Tea Time, Parsons, Fall 2026", null, "assets/arch-teatime.webp"],
@@ -270,7 +271,7 @@
     ["Open 10AM - 8PM", "September 2026", "A photographic archive exploring the relationship between people and the objects they choose. Through 256 photographs taken across Manhattan stores, the project documents everyday purchasing decisions, questioning what draws our attention to certain products and what those choices might reveal about us.",
       [["assets/open-book.mp4", 550, "assets/open-book-poster.webp"]]],
     ["Apples are from Almaty", "August 2026", "A self-initiated project made to explore 3D media and creative coding. You can bounce the apple around the screen and read the phrase “Central Asia is considered the center of origin for apples due to the genetic variability in specimens there.”",
-      [["assets/arch-apples.mp4", 522, "assets/arch-apples.jpg"]], "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/"],
+      [["assets/arch-apples.mp4", 370.6, "assets/arch-apples.jpg"]], "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/"],
     ["After the Image", "Fall 2025", "After the Image is an exploration of grief. How it lives in memory, and in the empty spaces memory leaves behind. The project pairs a printed book with an interactive website, each offering a different way to sit with loss.",
       [["assets/ati-fade-1.mp4", 456], ["assets/ati-fade-2.mp4", 479]]],
     ["Oki (Aleem)", "August 2025 - May 2026", "Mascot & product design for an app that hit #1 in App Store across 5 Central Asian countries.",
@@ -319,11 +320,7 @@
     { id: "powerpoints", title: "PowerPoints", scope: "2025", src: "assets/pp-card.png", mask: "assets/pp-card-mask.png",
       rest: [15.9, 1.7, 530.2, 499.6], hover: [0.15, -13.3, 562, 529.6] },
     { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", href: "https://lovesigns.com",
-      rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] },
-    { id: "pomme", title: "Pomme", scope: "2026", src: "assets/pomme-card.mp4", poster: "assets/pomme-card-poster.webp", mask: "assets/pomme-card-mask.png", video: true, href: "https://aiyazhumagaliyeva.github.io/POMME/",
-      rest: [38.25, 105.9, 480, 291.2], hover: [23.85, 97.15, 508.8, 308.7] },
-    { id: "jello", title: "Jello", scope: "2026", video: 1, src: "assets/jello-card.mp4", poster: "assets/jello-card-poster.webp", href: "https://github.com/aiyazhumagaliyeva/jello",
-      rest: [0, 0, 556.5, 503], hover: [-11.1, -10, 578.7, 523] }
+      rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] }
   ];
   function bCardHTML(c) {
     const [W, H] = BS, mk = c.mask ? `;-webkit-mask:url(${c.mask}) 0 0/100% 100% no-repeat;mask:url(${c.mask}) 0 0/100% 100% no-repeat;object-fit:fill` : "";

@@ -741,3 +741,6 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
 }
 /* Jello: the video is dark, so its link arrow is white */
 .tile[data-card="jello"] .ext, .phb-tile[href*="aiyazhumagaliyeva/jello"] .ext { color: #fff; }
+/* About: links under Experience, in red */
+.ab-links { margin-top: 0 !important; }
+.ab-links a { color: #ff0006 !important; }
