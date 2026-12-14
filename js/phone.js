@@ -8,7 +8,7 @@
   function item([src, w, h, o]) {
     o = o || {};
     const pos = o.c ? `style="width:${o.c[0]}%;height:${o.c[1]}%;left:${o.c[2]}%;top:${o.c[3]}%"` : `class="fill${o.fit === "contain" ? " contain" : ""}"${o.fit === "fill" ? ' style="object-fit:fill"' : ""}`;
-    const tag = o.v ? `<video src="${src}"${o.poster ? ` poster="${o.poster}"` : ""} muted loop playsinline preload="metadata" data-auto ${pos}></video>` : `<img src="${src}" alt="" loading="lazy" ${pos}>`;
+    const tag = o.v ? `<video src="${src}"poster="${o.poster || src.replace(/\.mp4$/, "-p.jpg")}" muted loop playsinline preload="none" data-auto ${pos}></video>` : `<img src="${src}" alt="" loading="lazy" ${pos}>`;
     const r = o.r == null ? "0" : (Array.isArray(o.r) ? o.r : [o.r]).map(p).join(" ");
     const box = `<div class="mi" style="width:${p(w)};height:${p(h)};border-radius:${r}${o.ml ? `;margin-left:${p(o.ml)}` : ""}">${tag}</div>`;
     return o.cap ? `<div class="ph-fig">${box}<span class="ph-cap">${o.cap}</span></div>` : box;
@@ -92,7 +92,7 @@
     afterimage: { title: "After the Image", when: "September - December 2025", body: [
       group(40, [
         text("<p>After the Image is a print and digital exploration of grief. How it lives in memory, and in the empty spaces memory leaves behind. The project pairs a printed book with an interactive website, each offering a different way to sit with loss.</p><p>When someone passes, their memories don't disappear, they become harder to hold. After the Image is a two-part project that explores grief through image, absence, and the spaces a reader is forced to face on their own.</p>"),
-        item(["assets/ati-mockups.png", 354, 135, { c: [100, 100.62, 0, -0.54], r: TOP20 }]),
+        item(["assets/ati-mockups.webp", 354, 135, { c: [100, 100.62, 0, -0.54], r: TOP20 }]),
         item(["assets/ati-fade-1.mp4", 354, 223, { v: 1, r: TOP20 }]),
         item(["assets/ati-fade-2.mp4", 354, 275, { v: 1, r: 30 }]),
         text("<p>Each chapter is separated by an interactive puzzle that encourages visitors to pause and reflect before moving forward. By asking them to reconstruct fragments of memories, these interactions turn grief into something to actively engage with rather than passively observe.</p>")
@@ -134,7 +134,7 @@
   function card(c) {
     const [W, H] = c.size, [x, y, w, h] = c.box;
     const pos = c.c ? `style="width:${c.c[0]}%;height:${c.c[1]}%;left:${c.c[2]}%;top:${c.c[3]}%"` : `class="fill${c.fit === "contain" ? " contain" : ""}"`;
-    const tag = c.v ? `<video src="${c.src}"${c.poster ? ` poster="${c.poster}"` : ""} muted loop playsinline preload="metadata" data-auto ${pos}></video>` : `<img src="${c.src}" alt="" loading="lazy" ${pos}>`;
+    const tag = c.v ? `<video src="${c.src}"poster="${c.poster || c.src.replace(/\.mp4$/, "-p.jpg")}" muted loop playsinline preload="none" data-auto ${pos}></video>` : `<img src="${c.src}" alt="" loading="lazy" ${pos}>`;
     return `<a class="ph-card${c.light ? " light" : ""}${c.noStroke ? " nostroke" : ""}" href="#${c.id}" style="width:${p(W)};height:${p(H)}">
       <span class="ph-card-m" style="left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}">${tag}</span>
       <span class="ph-card-t" style="top:${pct(c.tt, H)}">${c.title}</span></a>`;
@@ -151,7 +151,7 @@
   // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath
   const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, hook, noLink, mask]) => {
     const mk = mask ? ` style="-webkit-mask:url(${mask}) 0 0/100% 100% no-repeat;mask:url(${mask}) 0 0/100% 100% no-repeat;object-fit:fill"` : "";
-    const m = v ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="metadata" data-auto class="fill"${mk}></video>` : `<img src="${src}" alt="" class="fill"${mk}>`;
+    const m = v ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto class="fill"${mk}></video>` : `<img src="${src}" alt="" class="fill"${mk}>`;
     // noLink: 1 = no link, a URL string = outside link (new tab, with an arrow in the top-right corner)
     const ext = typeof noLink === "string", el = noLink && !ext ? "div" : "a";
     const href = ext ? ` href="${noLink}" target="_blank" rel="noopener"` : noLink ? "" : ` href="#${id}"`;

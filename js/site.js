@@ -35,7 +35,7 @@
       rest: [183.7, 30.1, 451.6, 694], hover: [159.8, 19, 499.5, 765.3] },
     { id: "powerpoints", title: "PowerPoints", src: "assets/pp-card.png", mul: true, wide: true, size: [1668, 740],   // Figma home: one wide card under the first row
       rest: [544.5, 97.5, 579, 545], hover: [516.5, 71.1, 635, 597.7] },
-    { id: "afterimage", title: "After the Image", src: "assets/ati-card.png", mul: true,
+    { id: "afterimage", title: "After the Image", src: "assets/ati-card.webp", mul: true,
       rest: [-1, -19, 762, 718], hover: [-20, 4, 800, 753.8] },
     { id: "open", title: "Open 10AM - 8PM", src: "assets/open-cover.jpg", light: true, noStroke: true,
       rest: [-63, -5.2, 926, 810.5], hover: [-177, -89.6, 1118.9, 979.3] }
@@ -48,7 +48,7 @@
   function cardHTML(c) {
     const [W, H] = c.size || [CW, CH];
     const media = c.video
-      ? `<video class="m" src="${c.src}"${c.poster ? ` poster="${c.poster}"` : ""} muted loop playsinline preload="metadata" data-auto style="${rect(c.rest, W, H)};--hv:${hv(c.rest, c.hover)}"></video>`
+      ? `<video class="m" src="${c.src}"poster="${c.poster || c.src.replace(/\.mp4$/, "-p.jpg")}" muted loop playsinline preload="none" data-auto style="${rect(c.rest, W, H)};--hv:${hv(c.rest, c.hover)}"></video>`
       : `<img class="m${c.mul ? " mul" : ""}" src="${c.src}" alt="" loading="lazy" style="${rect(c.rest, W, H)};--hv:${hv(c.rest, c.hover)}">`;
     return `<a class="card${c.wide ? " wide" : ""}${c.light ? " light" : ""}${c.noStroke ? " nostroke" : ""}" href="#${c.id}" data-card="${c.id}" aria-label="${c.title}"${c.titleTop ? ` style="--tt:${pc(c.titleTop, H)}"` : ""}>
       ${media}<span class="t">${c.title}</span></a>`;
@@ -152,7 +152,7 @@
     ]},
     afterimage: { title: "After the Image", when: "September - December 2025", blocks: [
       { t: "<p>After the Image is a print and digital exploration of grief. How it lives in memory, and in the empty spaces memory leaves behind. The project pairs a printed book with an interactive website, each offering a different way to sit with loss.</p><p>When someone passes, their memories don't disappear, they become harder to hold. After the Image is a two-part project that explores grief through image, absence, and the spaces a reader is forced to face on their own.</p>" },
-      { items: [["assets/ati-mockups.png", 995, 381, { c: [100, 100.62, 0, -0.54], r: TOP20 }]] },
+      { items: [["assets/ati-mockups.webp", 995, 381, { c: [100, 100.62, 0, -0.54], r: TOP20 }]] },
       { items: [["assets/ati-fade-1.mp4", 995, 627, { v: 1, r: TOP20 }]] },
       { items: [["assets/ati-fade-2.mp4", 995, 741, { v: 1, r: "30px" }]] },
       { t: "<p>Each chapter is separated by an interactive puzzle that encourages visitors to pause and reflect before moving forward. By asking them to reconstruct fragments of memories, these interactions turn grief into something to actively engage with rather than passively observe.</p>" },
@@ -178,7 +178,7 @@
   function itemHTML([src, w, h, o]) {
     const v = o.v, crop = o.c;
     const pos = crop ? `style="width:${crop[0]}%;height:${crop[1]}%;left:${crop[2]}%;top:${crop[3]}%"` : `class="fill"${o.fit ? ` style="object-fit:${o.fit}"` : ""}`;
-    const tag = v ? `<video src="${src}"${o.poster ? ` poster="${o.poster}"` : ""} muted loop playsinline preload="metadata" data-auto ${pos}></video>` : `<img src="${src}" alt="" loading="lazy" ${pos}>`;
+    const tag = v ? `<video src="${src}"poster="${o.poster || src.replace(/\.mp4$/, "-p.jpg")}" muted loop playsinline preload="none" data-auto ${pos}></video>` : `<img src="${src}" alt="" loading="lazy" ${pos}>`;
     if (o.inner) {   // a smaller rounded box centred in its slot
       return `<div style="flex:none;width:${mx(w)};height:${mx(h)};display:flex;justify-content:center"><div class="mi" style="width:${mx(o.inner)};height:100%;border-radius:${o.r ? `calc(${parseFloat(o.r)} * var(--m))` : 0}">${tag}</div></div>`;
     }
@@ -251,7 +251,7 @@
   ];
   function playItem([src, h, , cap, href, poster]) {
     const video = /\.mp4$/.test(src);
-    const m = video ? `<video class="fill" src="${src}"${poster ? ` poster="${poster}"` : ""} muted loop playsinline preload="metadata" data-auto></video>`
+    const m = video ? `<video class="fill" src="${src}"poster="${poster || src.replace(/\.mp4$/, "-p.jpg")}" muted loop playsinline preload="none" data-auto></video>`
                     : `<img class="fill" src="${src}" alt="${cap}" loading="lazy">`;
     const box = href ? `<div class="pg-m" style="aspect-ratio:533.3 / ${h}">${m}</div>` : `<div class="mi pg-m" style="aspect-ratio:533.3 / ${h}">${m}</div>`;
     const inner = `${box}<span class="pg-cap">${cap}</span>`;
@@ -278,7 +278,7 @@
       [["assets/pg-oki.webp", 550, "", 596]]]
   ];
   const pg2Media = ([src, h, poster, w = 727]) => {   // w < 727: narrower picture, centred (Figma)
-    const m = /\.mp4$/.test(src) ? `<video src="${src}"${poster ? ` poster="${poster}"` : ""} muted loop playsinline preload="metadata" data-auto></video>` : `<img src="${src}" alt="" loading="lazy">`;
+    const m = /\.mp4$/.test(src) ? `<video src="${src}"poster="${poster || src.replace(/\.mp4$/, "-p.jpg")}" muted loop playsinline preload="none" data-auto></video>` : `<img src="${src}" alt="" loading="lazy">`;
     return `<div class="pg2-m" style="aspect-ratio:${w} / ${h};width:${(w / 727 * 100).toFixed(3)}%">${m}</div>`;
   };
   window.PG2_LIST = () => PG2.map(([t, d, x, media, href]) => `<article class="pg2-item">
@@ -325,7 +325,7 @@
   function bCardHTML(c) {
     const [W, H] = BS, mk = c.mask ? `;-webkit-mask:url(${c.mask}) 0 0/100% 100% no-repeat;mask:url(${c.mask}) 0 0/100% 100% no-repeat;object-fit:fill` : "";
     const st = `${rect(c.rest, W, H)};--hv:${hv(c.rest, c.hover)}${mk}`;
-    const media = c.video ? `<video class="m" src="${c.src}" poster="${c.poster}" muted loop playsinline preload="metadata" data-auto style="${st}"></video>`
+    const media = c.video ? `<video class="m" src="${c.src}" poster="${c.poster}" muted loop playsinline preload="none" data-auto style="${st}"></video>`
                           : `<img class="m${c.mul ? " mul" : ""}" src="${c.src}" alt="" loading="lazy" style="${st}">`;
     // tile = grey stage (device + soft shadow) + title and one-line hook underneath, always visible
     const tag = c.noLink ? "div" : "a";
