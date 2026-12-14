@@ -743,4 +743,8 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
 .tile[data-card="jello"] .ext, .phb-tile[href*="aiyazhumagaliyeva/jello"] .ext { color: #fff; }
 /* About: links under Experience, in red */
 .ab-links { margin-top: 0 !important; }
-.ab-links a { color: #ff0006 !important; }
+/* phone: links at the end of every page */
+@media (max-width: 760px) {
+  .phb-links { position: static !important; inset: auto !important; transform: none !important; width: calc(361 * var(--q)); max-width: 100%; margin: calc(48 * var(--q)) auto calc(32 * var(--q)); display: flex; flex-wrap: wrap; gap: calc(8 * var(--q)) calc(20 * var(--q)); font-family: var(--helv); font-size: calc(17 * var(--q)); }
+  .phb-links a { color: #000; text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
+}

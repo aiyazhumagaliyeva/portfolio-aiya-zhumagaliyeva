@@ -176,7 +176,7 @@
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
       ${window.PHONE_FOOT_B(links)}</div></main>`;
   // the same footer on every phone page
-  window.PHONE_FOOT_B = (links) => window.FOOT_ON === false ? "" : `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>
+  window.PHONE_FOOT_B = (links) => window.FOOT_ON === false ? `<footer class="phb-links"><a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${links.github}" target="_blank" rel="noopener">GitHub</a><a href="${links.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${links.email}">Email</a></footer>` : `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>
         <h2>Get in Touch!</h2>
         <nav class="phb-links"><a href="${links.email}">Email</a><a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${links.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${links.github}" target="_blank" rel="noopener">GitHub</a></nav>
       </footer>`;
@@ -206,7 +206,7 @@
       <div class="ph-col ph-col-ab">
         <div class="ph-stack" style="gap:${p(23)}">
           ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio)])}
-          <section class="ph-exp"><h2>Experience</h2><div class="ph-jobs">${jobs}</div></section><div class="ph-txt">${window.ABOUT_LINKS || ""}</div>${window.ABOUT_MORE || ""}
+          <section class="ph-exp"><h2>Experience</h2><div class="ph-jobs">${jobs}</div></section>${window.ABOUT_MORE || ""}
         </div>
         ${foot}
       </div></main>`
