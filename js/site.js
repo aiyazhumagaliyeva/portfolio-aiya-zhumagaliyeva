@@ -236,9 +236,9 @@
 
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
-    ["assets/exp-pomme.mp4", 374.2, 1, "Pomme, Side Project, 2026", "https://github.com/aiyazhumagaliyeva/POMME", "assets/exp-pomme-poster.jpg"],
+    ["assets/exp-pomme.mp4", 374.2, 1, "Pomme, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/POMME/", "assets/exp-pomme-poster.jpg"],
     ["assets/jello-card.mp4", 482, 2, "Jello, Side Project, 2026", "https://github.com/aiyazhumagaliyeva/jello", "assets/jello-card-poster.webp"],
-    ["assets/arch-allwater.mp4", 374.2, 0, "AllWaterLLC, Parsons, Fall 2026", "https://github.com/aiyazhumagaliyeva/all-water-llc", "assets/arch-allwater-poster.jpg"],
+    ["assets/arch-allwater.mp4", 374.2, 0, "AllWaterLLC, Parsons, Fall 2026", "https://aiyazhumagaliyeva.github.io/all-water-llc/", "assets/arch-allwater-poster.jpg"],
     ["assets/exp-ati1.mp4", 374.2, 0, "After the Image, Parsons, Fall 2025", null, "assets/exp-ati1-poster.jpg"],
     ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
     ["assets/exp-circles.webp", 374.2, 2, "Circles, Parsons, Fall 2026"],
