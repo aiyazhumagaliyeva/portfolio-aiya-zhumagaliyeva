@@ -1009,3 +1009,10 @@ html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commongr
 @media (max-width: 760px) { main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: 15px; } }
 /* labels: no single word left alone on the last line */
 main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { text-wrap: balance; }
+
+/* hover v2 tweaks: Georgia at body-text size; picture uses --hv2 so it stays fully inside the card */
+@media (min-width: 761px) {
+  .hb .tile .hv-desc { font-family: Georgia, "Times New Roman", serif; font-size: calc(18 * var(--tk)); line-height: 1.35; }
+  .hb .tile .hv-desc em { font-size: calc(18 * var(--tk)); margin-top: calc(4 * var(--k)); }
+  .hb .tile:hover .m, .hb .tile:focus-visible .m { transform: var(--hv2); }
+}
