@@ -1125,3 +1125,8 @@ a.pg-item:hover .pg-arrow { transform: translate(2px, -2px); }
 @media (min-width: 761px) { html main.cs .cs-head > h1 { font-size: calc(30 * var(--tu, var(--u))); } }
 @media (max-width: 760px) { html main .phb-cap-t, html main .phb-cap-s { font-size: calc(16 * var(--q)); } }
 html:not([data-site-theme="dark"]) :is(main.cs .cs-head > p, .hb-intro a, .phb-intro a, .phb-cap-t, .phb-links a) { color: #1d1d1f !important; }
+/* Experiments arrow: just the arrow, no circle (white on the dark Jello video) */
+.pg-arrow { background: none; box-shadow: none; width: 24px; height: 24px; top: 12px; right: 12px; color: #1d1d1f; }
+.pg-arrow svg { width: 24px; height: 24px; }
+a.pg-item[href*="aiyazhumagaliyeva/jello"] .pg-arrow { color: #fff; }
+@media (max-width: 760px) { .pg-arrow { width: 20px; height: 20px; top: 10px; right: 10px; } .pg-arrow svg { width: 20px; height: 20px; } }
