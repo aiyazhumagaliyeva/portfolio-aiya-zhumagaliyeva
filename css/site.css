@@ -1058,3 +1058,5 @@ html[data-site-theme="dark"] main .cs-panel.t-orderly { --acc: #8fa6d6; }
 @media (min-width: 761px) { .hb .tile .hv-desc { max-width: 22em; } }
 /* hover text: sits deeper in the card, lines run 70% of the card width */
 @media (min-width: 761px) { .hb .tile .hv-desc { top: calc(42 * var(--k)); left: calc(42 * var(--k)); right: auto; width: 70%; max-width: none; } }
+/* hover text: in between (32 from the edges), full width of the card */
+@media (min-width: 761px) { .hb .tile .hv-desc { top: calc(32 * var(--k)); left: calc(32 * var(--k)); right: calc(32 * var(--k)); width: auto; max-width: none; } }

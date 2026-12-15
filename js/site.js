@@ -405,7 +405,7 @@
     { id: "commonground", title: "Common Ground", scope: "2026", hm: "Senior thesis · Parsons", hook: "A live map of anonymous “I wish I could…” notes. Research, design and code.", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", mask: "assets/cg-card-mask.png", video: true,
       rest: [38.25, 106.3, 480, 290.4], hover: [23.85, 97.6, 508.8, 307.8] },
     { id: "orderly", title: "Orderly", scope: "2025", hm: "UX class · Parsons", hook: "An app that helps international students keep in touch across time zones. Research and UX.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
-      rest: [69.9, -51.5, 416.7, 605.3], fit: [80, 505], hover: [57.4, -69.7, 441.7, 641.6] },
+      rest: [69.9, -51.5, 416.7, 605.3], fit: [84, 498], hover: [57.4, -69.7, 441.7, 641.6] },
     { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", hm: "Founding designer · Oki", src: "assets/aleem-card.webp", hook: "First designer at a startup whose AI English app hit #1 in Central Asia. Worked with founders and developers.",
       rest: [76.5, 65.3, 403.5, 372.4], hover: [66.4, 56, 423.7, 391] },
     { id: "lovesigns", title: "LoveSigns", scope: "2026", hm: "Product design intern · Maxworld", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site. UX research, wireframes, visual system.",
@@ -612,9 +612,11 @@
     const card = t.querySelector(".card"), d = t.querySelector(".hv-desc"), m = t.querySelector(".m");
     if (!card || !d || !m || !t.dataset.rest) return;
     const [W, H] = BS, U = card.clientWidth / W, r = t.dataset.rest.split(",").map(Number), [ft, fb] = t.dataset.fit.split(",").map(Number);
-    const zt = (d.offsetTop + d.offsetHeight) / U + 16, zb = 18;
-    const sc = Math.max(0.2, Math.min(1, (H - zt - zb) / (fb - ft), (W - 40) / r[2]));
-    m.style.setProperty("--hv2", hv(r, [(W - r[2] * sc) / 2, zt + (H - zt - zb - (fb - ft) * sc) / 2 - ft * sc, r[2] * sc]));
+    const zt = (d.offsetTop + d.offsetHeight) / U + 8, zb = 8;
+    // never shrink below 88% of the resting size; if it still doesn't fit (narrow windows, long text), it starts under the text and the bottom tucks under the card edge
+    const sc = Math.max(0.88, Math.min(1, (H - zt - zb) / (fb - ft), (W - 40) / r[2]));
+    const top = Math.max(zt, zt + (H - zt - zb - (fb - ft) * sc) / 2);
+    m.style.setProperty("--hv2", hv(r, [(W - r[2] * sc) / 2, top - ft * sc, r[2] * sc]));
   };
   app.addEventListener("pointerover", (e) => { const t = e.target.closest(".hb .tile"); if (t) fitHover(t); });
   app.addEventListener("focusin", (e) => { const t = e.target.closest(".hb .tile"); if (t) fitHover(t); });
