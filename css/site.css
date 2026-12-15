@@ -1130,3 +1130,6 @@ html:not([data-site-theme="dark"]) :is(main.cs .cs-head > p, .hb-intro a, .phb-i
 .pg-arrow svg { width: 24px; height: 24px; }
 a.pg-item[href*="aiyazhumagaliyeva/jello"] .pg-arrow { color: #fff; }
 @media (max-width: 760px) { .pg-arrow { width: 20px; height: 20px; top: 10px; right: 10px; } .pg-arrow svg { width: 20px; height: 20px; } }
+/* Role / Team / Tools: label = same size as the text under it, just bold */
+.cs-meta3 dt { font-size: .92em; font-weight: 700; color: #1d1d1f; margin-bottom: .2em; }
+html[data-site-theme="dark"] .cs-meta3 dt { color: var(--fg); }
