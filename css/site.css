@@ -1133,3 +1133,7 @@ a.pg-item[href*="aiyazhumagaliyeva/jello"] .pg-arrow { color: #fff; }
 /* Role / Team / Tools: label = same size as the text under it, just bold */
 .cs-meta3 dt { font-size: .92em; font-weight: 700; color: #1d1d1f; margin-bottom: .2em; }
 html[data-site-theme="dark"] .cs-meta3 dt { color: var(--fg); }
+/* Experiments arrow: tucked closer to the corner; white on the blue AllWater card */
+.pg-arrow { top: 8px; right: 8px; }
+a.pg-item[href*="all-water-llc"] .pg-arrow { color: #fff; }
+@media (max-width: 760px) { .pg-arrow { top: 6px; right: 6px; } }
