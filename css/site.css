@@ -977,4 +977,4 @@ main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main 
   .cs-panel.t-commonground b { font-size: min(40px, 12cqi); }
 }
 .cs-statimg { max-width: 100%; } .cs-statimg img { cursor: default; }
-.txt .press { color: #6e6e73; font-size: .9em; } .txt .press a { color: #1d1d1f; }
+
