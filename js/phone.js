@@ -198,7 +198,7 @@
       return `<main data-page="${id}" class="ph ph-cs">${back}
         <div class="ph-col ph-col-cs">
           <div class="ph-stack" style="gap:${p(23)}">
-            <header class="ph-head"><h1>${c.title}</h1><p>${c.when}</p></header>
+            <header class="ph-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK ? window.CS_LINK(id) : ""}</header>
             ${window.CS_INTRO ? `<div class="ph-txt ph-intro">${window.CS_INTRO(id)}</div>` : ""}
             ${c.body.join("")}
           </div>

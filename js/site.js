@@ -179,7 +179,7 @@
     aleem: { title: "Oki (Aleem)", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
       { items: [["assets/oki-hero.webp", 1174, 509.2, {}]] },
       { t: `<h2>Joining before launch</h2><p>I joined Oki before launch as the first designer on a small startup team. I worked straight with the Founder and Co-Founder: I proposed directions, took their feedback, and changed things fast until we locked the character.</p>` },
-      { items: [["assets/oki-compA.webp", 1174, 316, { r: "20px" }]] },
+      { items: [["assets/oki-compA.webp", 1174, 1059.5, { r: "20px" }]] },
       { t: `<h2>Shipping it in the product</h2><p>The mascot grew into the app's whole visual system: UI elements, the lesson maps, an animated daily statistics screen and the app icon. I rebuilt him as vectors in Illustrator so he worked at every screen size.</p>` },
       { items: [["assets/oki-compB.webp", 1174, 456.9, { r: "20px" }]] },
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
@@ -241,13 +241,15 @@
     const nums = c.stats && c.stats.length ? `<ul>${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : "";
     const panel = nums ? `<figure class="cs-panel t-${id}" style="--n:${c.stats.length}">${nums}</figure>` : "";
     const meta = `<dl class="cs-meta3">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: meta + link };
+    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: meta, link };
   }
   function introHTML(id) {   // phone: everything in one column
     const p = introParts(id); if (!p) return "";
     return `<section class="cs-intro">${p.lead}${p.panel}${p.cap}</section>`;
   }
   window.CS_INTRO = introHTML;
+  // the live-site link sits right under the title and date, like most product portfolios
+  window.CS_LINK = (id) => { const p = introParts(id); return p ? p.link : ""; };
   // phone: build a page from the desktop blocks (used for the new pages that have no phone version yet)
   window.PH_FROM_DESK = (id) => {
     const c = CASES[id]; if (!c) return null;
@@ -280,7 +282,7 @@
     const c = CASES[id];
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
     return `<main class="cs${v}" data-page="${id}">${BACK}
-      <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p></header>
+      <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK(id)}</header>
       <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
       ${footHTML()}</main>`;
   }
