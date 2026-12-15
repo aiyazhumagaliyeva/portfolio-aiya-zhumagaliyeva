@@ -408,7 +408,7 @@
       rest: [38.25, 106.3, 480, 290.4], hover: [23.85, 97.6, 508.8, 307.8] },
     { id: "orderly", title: "Orderly", scope: "2025", hm: "UX class · Parsons", hook: "An app that helps international students keep in touch across time zones. Research and UX.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
       rest: [69.9, -51.5, 416.7, 605.3], fit: [84, 498], hover: [57.4, -69.7, 441.7, 641.6] },
-    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", hm: "Founding designer · Oki", src: "assets/aleem-card.webp", hook: "First designer at a startup whose AI English app hit #1 in Central Asia. Worked with founders and developers.",
+    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", hm: "Founding designer · Oki", src: "assets/aleem-card.webp", hook: "Founding designer at a startup whose AI English app hit #1 in Central Asia. Worked with founders and developers.",
       rest: [76.5, 65.3, 403.5, 372.4], hover: [66.4, 56, 423.7, 391] },
     { id: "lovesigns", title: "LoveSigns", scope: "2026", hm: "Product design intern · Maxworld", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site. UX research, wireframes, visual system.",
       rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] }
