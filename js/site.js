@@ -214,8 +214,7 @@
       lead: `Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.`,
       problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
       meta: [["Role", "Solo: UX research and design"], ["Context", "UX class, Parsons"], ["Tools", "Figma, Google Docs, Granola AI"]],
-      stats: [["4", "students interviewed"], ["14 hrs", "time difference with home"], ["3", "key insights"]],
-      statsImg: ["assets/or-stats.png", 1174, 162.5],
+      // numbers removed (Dec 15): were 4 students interviewed / 14 hrs time difference with home / 3 key insights
       cta: null
     },
     aleem: {
