@@ -1155,8 +1155,8 @@ a.pg-item[href*="all-water-llc"] .pg-arrow { color: #fff; }
 /* sky apples wiggle only as an idle hint at the start (JS adds .wiggle, removes it for good at the first touch) */
 .hb-hero .apple-face { animation: none; }
 .hb-hero.wiggle .apple-face { animation: appleWiggle 3s ease-in-out infinite; }
-/* Home only (Dec 15): colours flipped — white page, light grey project windows */
+/* Home only (Dec 15): colours flipped — white page (#fff), light grey project windows (#f6f6f6, from Aiya's sample) */
 html:not([data-site-theme="dark"]) body:has(> #app > main.hb), html:not([data-site-theme="dark"]) body:has(main.phb.home) { background: #fff; }
 html:not([data-site-theme="dark"]) main.hb .hb-side { background: #fff; }
-@media (min-width: 761px) { html:not([data-site-theme="dark"]) .hb .tile .card { background: #f5f5f7; } }
-@media (max-width: 760px) { html:not([data-site-theme="dark"]) main.phb.home .phb-card { background: #f5f5f7; } }
+@media (min-width: 761px) { html:not([data-site-theme="dark"]) .hb .tile .card { background: #f6f6f6; } }
+@media (max-width: 760px) { html:not([data-site-theme="dark"]) main.phb.home .phb-card { background: #f6f6f6; } }
