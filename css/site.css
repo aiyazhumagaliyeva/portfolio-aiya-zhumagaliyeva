@@ -932,6 +932,20 @@ main .cs-head > .cs-link { font-family: var(--helv); font-size: calc(20 * var(--
   .cs-panel:is(.t-aleem, .t-orderly) span { font-size: 13px; }
 }
 html[data-site-theme="dark"] .cs-panel:is(.t-aleem, .t-orderly) { border-color: rgba(255,255,255,.14); }
+/* Oki + Orderly numbers, spec-sheet style: big plain figures, each under its own thin dark rule, small grey label */
+main .cs-panel:is(.t-aleem, .t-orderly) { border: 0; padding: 0; }
+main .cs-panel:is(.t-aleem, .t-orderly) ul { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: calc(28 * var(--m)); margin: 0; padding: 0; list-style: none; }
+main .cs-panel:is(.t-aleem, .t-orderly) li { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: calc(10 * var(--m)); padding: calc(16 * var(--m)) 0 0; border: 0; border-top: 1px solid #1d1d1f; background: none; min-height: 0; }
+main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: calc(52 * var(--tk, var(--m))); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: #1d1d1f; white-space: nowrap; }
+main .cs-panel:is(.t-aleem, .t-orderly) li span { font-size: calc(15 * var(--tk, var(--m))); line-height: 1.35; color: #6e6e73; }
+html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li { border-top-color: rgba(255,255,255,.6); }
+html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { color: var(--fg); }
+@media (max-width: 760px) {
+  main .cs-panel:is(.t-aleem, .t-orderly) ul { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+  main .cs-panel:is(.t-aleem, .t-orderly) li { padding: 12px 0 0; border-top: 1px solid #1d1d1f; gap: 6px; }
+  main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: 34px; }
+  main .cs-panel:is(.t-aleem, .t-orderly) li span { font-size: 13px; }
+}
 /* ===== v6: role / context / tools under the number picture, 3 easy columns ===== */
 .cs-intro .cs-meta3 { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4em; }
 .cs-meta3 dt { font-size: .78em; color: #6e6e73; margin-bottom: .3em; }
