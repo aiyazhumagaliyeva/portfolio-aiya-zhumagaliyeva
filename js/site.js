@@ -203,34 +203,34 @@
   const INTROS = {
     commonground: {
       hook: `Most people carry the same worries, but don’t share them.`,
-      lead: `Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around the prompt “I wish I could…”.`,
+      lead: `Common Ground is a participatory map where people going through hard times share anonymous “I wish I could…” notes.`,
       problem: `Most people carry the same worries but don't share them, even with loved ones, so each person ends up feeling alone.`,
-      meta: [["Role", "Solo: research, design and code"], ["Context", "Senior thesis, Parsons"], ["Tools", "Figma, Google Sheets, Microsoft Clarity"]],
+      meta: [["Role", "Solo: research, design, code"], ["Context", "Senior thesis, Parsons"], ["Tools", "Figma, Sheets, Clarity"]],
       stats: [["37", "survey responses"], ["10", "people tested"], ["3", "problems fixed"], ["96", "notes on the map"]],
       cta: ["Try it live", "https://aiyazhumagaliyeva.github.io/common-ground/"]
     },
     orderly: {
       hook: `Time zones decide when international students can call home.`,
-      lead: `Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.`,
+      lead: `Orderly helps international students stay in touch with family and friends across time zones.`,
       problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
-      meta: [["Role", "Solo: UX research and design"], ["Context", "UX class, Parsons"], ["Tools", "Figma, Google Docs, Granola AI"]],
+      meta: [["Role", "Solo: UX research, design"], ["Context", "UX class, Parsons"], ["Tools", "Figma, Google Docs, Granola"]],
       // numbers removed (Dec 15): were 4 students interviewed / 14 hrs time difference with home / 3 key insights
       cta: null
     },
     aleem: {
       hook: ``,
-      lead: `Oki is a Kazakh AI app for learning English. I was the first designer on a small startup team before launch, working straight with the two founders, the UI team and developers.`,
-      meta: [["Role", "Founding designer: mascot, illustration system, UI elements, app icon"], ["Team", "2 founders, the UI team and developers"], ["Tools", "Procreate, Adobe Illustrator, Figma"]],
-      stats: [["#1", "App Store Education in 5 countries"], ["3 days", "to rank above Duolingo"], ["300K+", "downloads by Dec 2025"], ["150+", "assets shipped"]],
+      lead: `Oki is a Kazakh AI app for learning English. I joined as its first designer, before launch.`,
+      meta: [["Role", "Founding designer"], ["Team", "2 founders, UI team, developers"], ["Tools", "Procreate, Illustrator, Figma"]],
+      stats: [["#1", "Education, 5 countries"], ["3 days", "to pass Duolingo"], ["300K+", "downloads"], ["150+", "assets shipped"]],
       statsImg: ["assets/oki-stats.png", 1174, 195],
       cta: ["See Oki", "https://oki.team"]
     },
     lovesigns: {
       hook: `Sole designer, from concept to developer handoff.`,
-      lead: `LoveSigns is an astrology site about love and relationships. I was the only designer at Maxworld Inc. and took it from concept to developer handoff.`,
+      lead: `LoveSigns is an astrology site about love. I was its only designer, from concept to developer handoff.`,
       label: "Under NDA",
       problem: `I can't share the process or files, so this page only shows what's public on the live site.`,
-      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc. (under NDA)"], ["What I did", "Wireframes, user research, visual system, imagery, developer handoff"]],
+      meta: [["Role", "Product design intern"], ["Company", "Maxworld Inc. (NDA)"], ["What I did", "Wireframes, research, visuals"]],
       stats: [],
       cta: ["Visit lovesigns.com", "https://lovesigns.com"]
     }

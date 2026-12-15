@@ -1137,3 +1137,17 @@ html[data-site-theme="dark"] .cs-meta3 dt { color: var(--fg); }
 .pg-arrow { top: 8px; right: 8px; }
 a.pg-item[href*="all-water-llc"] .pg-arrow { color: #fff; }
 @media (max-width: 760px) { .pg-arrow { top: 6px; right: 6px; } }
+/* Role / Context / Tools: columns as wide as their text, spread across the row, one line each (desktop) */
+@media (min-width: 761px) {
+  .cs-intro .cs-meta3 { grid-template-columns: repeat(3, max-content); justify-content: space-between; column-gap: 2em; }
+  .cs-meta3 dd { white-space: nowrap; }
+}
+@media (min-width: 761px) {
+  .cs-intro .cs-meta3 { grid-template-columns: repeat(3, auto); }
+  .cs-meta3 dd { white-space: normal; }
+}
+@media (min-width: 761px) {
+  .cs-intro .cs-meta3 { display: flex; justify-content: space-between; gap: 2em; }
+  .cs-intro .cs-meta3 > div { flex: 0 1 auto; min-width: 0; }
+}
+@media (min-width: 761px) { .cs-intro .cs-meta3 { gap: 1.2em; } }
