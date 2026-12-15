@@ -1048,3 +1048,9 @@ main .cs-panel.t-commonground { --acc: #f5bf00; }
 main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { color: #1d1d1f; border-bottom: 2px solid var(--acc); }
 html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { color: var(--fg); border-bottom: 2px solid var(--acc); }
 html[data-site-theme="dark"] main .cs-panel.t-orderly { --acc: #8fa6d6; }
+/* hover text easier to read: more line spacing, a bit more space before the small line, small line darker and slightly bigger */
+@media (min-width: 761px) {
+  .hb .tile .hv-desc { line-height: 1.45; max-width: 30em; }
+  .hb .tile .hv-desc em { font-size: calc(15 * var(--tk)); margin-top: calc(9 * var(--k)); color: #515154; }
+  html[data-site-theme="dark"] .hb .tile .hv-desc em { color: rgba(255,255,255,.62); }
+}
