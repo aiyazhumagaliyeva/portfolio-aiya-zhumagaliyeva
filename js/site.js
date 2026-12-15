@@ -241,15 +241,18 @@
     }
   };
   const EXT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  function introHTML(id) {   // v3: big hook line → short lead → big numbers → small facts line → link
-    const c = INTROS[id]; if (!c) return "";
+  // v4: short intro, then the numbers as a picture themed like the project, captioned with role / context / tools
+  function introParts(id) {
+    const c = INTROS[id]; if (!c) return null;
     const link = c.cta ? (c.cta[1] ? `<a class="cs-link" href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]} ↗</a>` : `<span class="cs-link">${c.cta[0]}</span>`) : "";
-    return `<section class="cs-intro">
-      <p class="cs-hook">${c.hook || c.problem}</p>
-      <p class="cs-lead">${c.lead}</p>
-      ${c.stats && c.stats.length ? `<ul class="cs-stats">${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : ""}
-      <p class="cs-facts">${c.meta.map(([k, v]) => `<span><i>${k}</i>${v}</span>`).join("")}</p>
-      ${link}</section>`;
+    const cap = `<p class="cs-cap">${c.meta.map(([k, v]) => `<span><i>${k}</i> ${v}</span>`).join("")}</p>`;
+    const panel = c.stats && c.stats.length
+      ? `<figure class="cs-panel t-${id}" style="--n:${c.stats.length}"><ul>${c.stats.map(([n, l], i) => `<li style="--i:${i}"><b>${n}</b><span>${l}</span></li>`).join("")}</ul></figure>` : "";
+    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: cap + link };
+  }
+  function introHTML(id) {   // phone: everything in one column
+    const p = introParts(id); if (!p) return "";
+    return `<section class="cs-intro">${p.lead}${p.panel}${p.cap}</section>`;
   }
   window.CS_INTRO = introHTML;
   // phone: build a page from the desktop blocks (used for the new pages that have no phone version yet)
@@ -283,7 +286,7 @@
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
     return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p></header>
-      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? `<div class="txt">${introHTML(id)}</div>` : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
+      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
       ${footHTML()}</main>`;
   }
 

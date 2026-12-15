@@ -836,3 +836,43 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
   .cs-intro .cs-stats, .cs-intro .cs-stats:has(li:nth-child(3):last-child) { grid-template-columns: 1fr 1fr; row-gap: 1.3em; }
   .cs-intro .cs-facts { flex-direction: column; gap: .4em; }
 }
+/* ===== first screen v4: numbers as a themed picture + caption ===== */
+.cs-intro .cs-hook { display: none; }
+.cs-intro .cs-lead { margin: 0 !important; font-size: 1em; line-height: 1.42; }
+.cs-panel { margin: 0; width: calc(1174 * var(--m)); max-width: 100%; box-sizing: border-box; border-radius: calc(20 * var(--m)); padding: calc(56 * var(--m)) calc(56 * var(--m)); font-family: var(--helv); }
+.cs-panel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: calc(28 * var(--m)); }
+.cs-panel li { display: flex; flex-direction: column; justify-content: space-between; gap: calc(14 * var(--m)); min-height: calc(190 * var(--m)); padding: calc(26 * var(--m)); box-sizing: border-box; }
+.cs-panel b { font-size: calc(76 * var(--m)); font-weight: 500; line-height: .95; letter-spacing: -.03em; white-space: nowrap; }
+.cs-panel span { font-size: calc(19 * var(--m)); line-height: 1.25; }
+/* Common Ground: sticky notes on the map */
+.t-commonground { background: #f4f2ee; }
+.t-commonground li { aspect-ratio: 1; min-height: 0; color: #1d1d1f; box-shadow: 0 calc(10 * var(--m)) calc(20 * var(--m)) rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08); transform: rotate(var(--r)); }
+.t-commonground li:nth-child(1) { background: #fde68a; --r: -3deg; }
+.t-commonground li:nth-child(2) { background: #f9b9cf; --r: 2deg; }
+.t-commonground li:nth-child(3) { background: #aee3a5; --r: -1.5deg; }
+.t-commonground li:nth-child(4) { background: #b9c6ff; --r: 2.5deg; }
+/* Orderly: the cream app with navy time-zone widgets */
+.t-orderly { background: #f5efe6; }
+.t-orderly li { background: #2b3a5c; color: #fff; border-radius: calc(26 * var(--m)); }
+.t-orderly span { color: rgba(255,255,255,.75); }
+/* Oki: the dark app, orange cat, yellow button */
+.t-aleem { background: #0e1326; }
+.t-aleem li { background: #1a2140; border-radius: calc(26 * var(--m)); color: #fff; }
+.t-aleem b { color: #ffb31a; }
+.t-aleem li:nth-child(even) b { color: #ff7a1a; }
+.t-aleem span { color: rgba(255,255,255,.72); }
+/* caption under the picture: role / context / tools */
+.cs-intro .cs-cap { margin: 0 !important; display: flex; flex-wrap: wrap; gap: .3em 1.6em; font-size: .85em; line-height: 1.4; color: #1d1d1f; }
+.cs-intro .cs-cap i { font-style: normal; color: #6e6e73; }
+.cs-intro .cs-link { display: inline-block; margin-top: 1em; }
+@media (max-width: 760px) {
+  .ph-intro .cs-intro { display: flex; flex-direction: column; gap: 1.1em; }
+  .cs-panel { width: 100%; border-radius: 14px; padding: 20px; }
+  .cs-panel ul { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cs-panel li { min-height: 0; padding: 14px; gap: 10px; }
+  .cs-panel b { font-size: 40px; }
+  .cs-panel span { font-size: 13px; }
+  .t-orderly ul:has(li:nth-child(3):last-child) li:last-child { grid-column: span 2; }
+  .cs-intro .cs-cap { flex-direction: column; }
+}
+.t-aleem b { font-size: calc(62 * var(--m)); } @media (max-width: 760px) { .t-aleem b { font-size: 34px; } }
