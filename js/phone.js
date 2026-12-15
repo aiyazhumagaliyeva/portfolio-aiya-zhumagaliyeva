@@ -111,17 +111,17 @@
       group(40, [
         text("<p>Open 10AM - 8PM is a photographic archive exploring the relationship between people and the objects they choose. Through 256 photographs taken across Manhattan stores, the project documents everyday purchasing decisions, questioning what draws our attention to certain products and what those choices might reveal about us.</p>"),
         item(["assets/open-front.jpg", 354, 393, { c: [171.55, 121.41, -35.78, -10.7], r: 20 }]),
-        item(["assets/open-back.jpg", 354, 261, { c: [116.63, 138.64, -11.49, -23.09], r: 20 }]),
+        item(["assets/open-back.webp", 354, 261, { c: [116.63, 138.64, -11.49, -23.09], r: 20 }]),
         text("<p>Each spread pairs a person with an object they selected. The person appears smaller on the left, while the product occupies the entire right page. This contrast shifts attention toward the object, encouraging readers to observe the relationship between the buyer and their choice without being given an explanation.</p>")
       ]),
       item(["assets/open-walkthrough.mp4", 354, 223, { v: 1 }]),
       text("<p>The photographs are arranged chronologically, following a day of shopping from 10 AM to 8 PM. A detachable cover index records the objects and their timestamps, allowing readers to navigate the collection as both a visual archive and a timeline of everyday consumption.</p>"),
-      item(["assets/open-index.jpg", 352, 168, { c: [103.23, 162.32, 0.07, -24.43], r: 20 }]),
-      item(["assets/open-timestamp.jpg", 352, 254, { c: [99.9, 103.57, 0.05, -1.79], r: 20 }]),
-      item(["assets/open-backspread.jpg", 360, 252.1, { r: 30 }]),
-      item(["assets/open-spiral.jpg", 360, 251, { r: 30 }]),
-      item(["assets/open-canned.jpg", 360, 274, { c: [111.25, 109.65, -5.73, -3.63], r: 30 }]),
-      item(["assets/open-bag.jpg", 360, 275, { c: [108.9, 106.9, -4.44, -3.45], r: 30 }])
+      item(["assets/open-index.webp", 352, 168, { c: [103.23, 162.32, 0.07, -24.43], r: 20 }]),
+      item(["assets/open-timestamp.webp", 352, 254, { c: [99.9, 103.57, 0.05, -1.79], r: 20 }]),
+      item(["assets/open-backspread.webp", 360, 252.1, { r: 30 }]),
+      item(["assets/open-spiral.webp", 360, 251, { r: 30 }]),
+      item(["assets/open-canned.webp", 360, 274, { c: [111.25, 109.65, -5.73, -3.63], r: 30 }]),
+      item(["assets/open-bag.webp", 360, 275, { c: [108.9, 106.9, -4.44, -3.45], r: 30 }])
     ] }
   };
 
@@ -208,7 +208,7 @@
     about: (back, foot, bio, jobs) => `<main data-page="about" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
       <div class="ph-col ph-col-ab">
         <div class="ph-stack" style="gap:${p(23)}">
-          ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio)])}
+          ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.webp" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio)])}
           <section class="ph-exp"><h2>Experience</h2><div class="ph-jobs">${jobs}</div></section>${window.ABOUT_MORE || ""}
         </div>
         ${foot}

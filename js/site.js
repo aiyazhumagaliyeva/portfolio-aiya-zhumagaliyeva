@@ -1,4 +1,5 @@
 /* Portfolio — pages: home (#), about (#about), case studies (#orderly, #commonground, #powerpoints, #afterimage, #open). */
+window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original artwork size (Dec 15)
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   // phone or desktop, read fresh every time (a stored MediaQueryList can go stale inside embedded views)
@@ -38,7 +39,7 @@
       rest: [544.5, 97.5, 579, 545], hover: [516.5, 71.1, 635, 597.7] },
     { id: "afterimage", title: "After the Image", src: "assets/ati-card.webp", mul: true,
       rest: [-1, -19, 762, 718], hover: [-20, 4, 800, 753.8] },
-    { id: "open", title: "Open 10AM - 8PM", src: "assets/open-cover.jpg", light: true, noStroke: true,
+    { id: "open", title: "Open 10AM - 8PM", src: "assets/open-cover.webp", light: true, noStroke: true,
       rest: [-63, -5.2, 926, 810.5], hover: [-177, -89.6, 1118.9, 979.3] }
   ];
   const pc = (v, of) => (v / of * 100).toFixed(3) + "%";
@@ -165,15 +166,15 @@
     ]},
     open: { title: "Open 10AM - 8PM", when: "August - September 2026", start: true, blocks: [
       { t: "<p>Open 10AM - 8PM is a photographic archive exploring the relationship between people and the objects they choose. Through 256 photographs taken across Manhattan stores, the project documents everyday purchasing decisions, questioning what draws our attention to certain products and what those choices might reveal about us.</p>" },
-      { mgap: 20, rowW: 995, items: [["assets/open-front.jpg", 400, 443, { c: [175.85, 124.70, -36.67, -10.99], r: "30px" }], ["assets/open-back.jpg", 602, 443, { c: [119.54, 142.40, -11.78, -23.72], r: "30px" }]] },
+      { mgap: 20, rowW: 995, items: [["assets/open-front.jpg", 400, 443, { c: [175.85, 124.70, -36.67, -10.99], r: "30px" }], ["assets/open-back.webp", 602, 443, { c: [119.54, 142.40, -11.78, -23.72], r: "30px" }]] },
       { t: "<p>Each spread pairs a person with an object they selected. The person appears smaller on the left, while the product occupies the entire right page. This contrast shifts attention toward the object, encouraging readers to observe the relationship between the buyer and their choice without being given an explanation.</p>" },
       { items: [["assets/open-walkthrough.mp4", 995, 627, { v: 1 }]] },
       { t: "<p>The photographs are arranged chronologically, following a day of shopping from 10 AM to 8 PM. A detachable cover index records the objects and their timestamps, allowing readers to navigate the collection as both a visual archive and a timeline of everyday consumption.</p>" },
-      { items: [["assets/open-index.jpg", 978, 467, { c: [103.23, 162.32, 0.07, -24.43], r: "30px" }]] },
-      { items: [["assets/open-timestamp.jpg", 979, 708, { c: [99.9, 103.57, 0.05, -1.79], r: "30px" }]] },
+      { items: [["assets/open-index.webp", 978, 467, { c: [103.23, 162.32, 0.07, -24.43], r: "30px" }]] },
+      { items: [["assets/open-timestamp.webp", 979, 708, { c: [99.9, 103.57, 0.05, -1.79], r: "30px" }]] },
       { grid: 30, rows: [   // 2 × 2, the same 30 px gap across and down
-        [["assets/open-backspread.jpg", 474.5, 332.32, { r: "30px" }], ["assets/open-spiral.jpg", 474.5, 332.32, { r: "30px" }]],
-        [["assets/open-canned.jpg", 474.5, 332.32, { c: [102.17, 109.65, -1.18, -3.63], r: "30px" }], ["assets/open-bag.jpg", 474.5, 332.32, { r: "30px" }]]] }
+        [["assets/open-backspread.webp", 474.5, 332.32, { r: "30px" }], ["assets/open-spiral.webp", 474.5, 332.32, { r: "30px" }]],
+        [["assets/open-canned.webp", 474.5, 332.32, { c: [102.17, 109.65, -1.18, -3.63], r: "30px" }], ["assets/open-bag.webp", 474.5, 332.32, { r: "30px" }]]] }
     ]},
     // Oki (Aleem): built from the old Cargo case study + resume (Dec 15 draft)
     aleem: { title: "Oki (Aleem)", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
@@ -181,11 +182,11 @@
       { t: `<h2>Joining before launch</h2><p>I joined Oki before launch as the first designer on a small startup team. I worked straight with the Founder and Co-Founder: I proposed directions, took their feedback, and changed things fast until we locked the character.</p>` },
       { items: [["assets/oki-compA.webp", 1174, 440.1, {}]] },
       { t: `<h2>Shipping it in the product</h2><p>The mascot grew into the app's whole visual system: UI elements, the lesson maps, an animated daily statistics screen and the app icon. I rebuilt him as vectors in Illustrator so he worked at every screen size.</p>` },
-      { mgap: 120, items: [["assets/oki-ph-map.png", 374.1, 820, {}], ["assets/oki-ph-daily.png", 390.8, 820, {}]] },
+      { mgap: 120, items: [["assets/oki-ph-map.webp", 374.1, 820, {}], ["assets/oki-ph-daily.webp", 390.8, 820, {}]] },
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
       { mgap: 10, items: [["assets/oki-poses60.webp", 728.4, 305.5, {}], ["assets/oki-bible.webp", 435.6, 305.5, {}]] },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
-      { items: [["assets/oki-quote.png", 1174, 266.4, {}]] },
+      { items: [["assets/oki-quote.webp", 1174, 266.4, {}]] },
       { t: `<p class="press">In the press: <a href="https://www.aa.com.tr/en/asia-pacific/kazakhstan-s-aleem-language-app-tops-duolingo-in-central-asia-days-after-launch/3741612" target="_blank" rel="noopener">Anadolu Agency</a>, <a href="https://kz.kursiv.media/en/2025-11-10/engk-nknk-kazakhstan-developed-language-learning-app-on-its-way-to-outrank-duolingo/" target="_blank" rel="noopener">Kursiv</a>, <a href="https://www.zakon.kz/stati/6497382-90-tysyach-polzovateley-za-tri-dnya-kak-kazakhstanskiy-startap-pokoryaet-EdTechindustriyu.html" target="_blank" rel="noopener">Zakon.kz</a>, <a href="https://digitalbusiness.kz/en/2025-12-17/kazakh-entrepreneurs-launch-aipowered-englishlearning-app-thats-hit-300-000-downloads/" target="_blank" rel="noopener">Digital Business</a></p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
@@ -316,7 +317,7 @@
   const ABOUT = `<main class="ab" data-page="about">${BACK}
     <div class="ab-top"></div>
     <div class="col">
-      <div class="ab-photo"><img src="assets/about.jpg" alt="Aiya Zhumagaliyeva"></div>
+      <div class="ab-photo"><img src="assets/about.webp" alt="Aiya Zhumagaliyeva"></div>
       <div class="txt">${BIO}</div>
       <section class="exp"><h2>Experience</h2><div class="exp-list">${JOBS}</div></section>
       <div class="txt">${ABOUT_LINKS}</div>

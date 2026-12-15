@@ -29,7 +29,9 @@
     L = 0; W = innerWidth; H = innerHeight; dpr = Math.min(1.5, devicePixelRatio || 1);
     cv.style.left = "0px"; cv.style.width = W + "px"; cv.style.height = H + "px";
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    R = Math.max(30, Math.min(50, W * 0.034));
+    // same on-screen size as the apples in the sky card (431-unit artwork in a 3620.6 / APPLE_SIZE-unit wide card)
+    const hero = document.querySelector(".hb-hero"), hw = hero ? hero.getBoundingClientRect().width : 0;
+    R = hw ? hw * (window.APPLE_SIZE || 1) / 3620.6 * 431 * BODY : Math.max(30, Math.min(50, W * 0.034));
     spr = null;
   }
   function sizedSprite() {
