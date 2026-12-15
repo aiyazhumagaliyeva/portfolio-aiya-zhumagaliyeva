@@ -1016,3 +1016,15 @@ main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { text-wrap: ba
   .hb .tile .hv-desc em { font-size: calc(18 * var(--tk)); margin-top: calc(4 * var(--k)); }
   .hb .tile:hover .m, .hb .tile:focus-visible .m { transform: var(--hv2); }
 }
+/* numbers row, tighter spacing (spec-sheet rhythm): number sits close to its line, label close under the line,
+   one size for every page, labels smaller so they stay on 1–2 lines */
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) ul { gap: calc(24 * var(--m)); }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { gap: calc(10 * var(--m)); }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { font-size: min(calc(40 * var(--tk, var(--m))), calc(24cqi / var(--n, 4))); line-height: 1; padding-bottom: calc(10 * var(--m)); }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: calc(15 * var(--tk, var(--m))); line-height: 1.35; white-space: normal; text-wrap: pretty; }
+@media (max-width: 760px) {
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) ul { gap: 20px 18px; }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { gap: 8px; }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { font-size: min(32px, 11cqi); padding-bottom: 8px; }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: 14px; }
+}
