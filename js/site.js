@@ -184,7 +184,7 @@
       { mgap: 120, items: [["assets/oki-ph-map.png", 374.1, 820, {}], ["assets/oki-ph-daily.png", 390.8, 820, {}]] },
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
       { mgap: 10, items: [["assets/oki-poses60.webp", 728.4, 305.5, {}], ["assets/oki-bible.webp", 435.6, 305.5, {}]] },
-      { items: [["assets/oki-appstore.webp", 1174, 630.1, { r: "20px" }]] },   // placeholder from the-tech.kz (App Store listing) — swap for her own #1 chart screenshot
+      { mgap: 24, items: [["assets/oki-as2.webp", 375.3, 812.3, { r: "20px" }], ["assets/oki-as5.webp", 375.3, 812.3, { r: "20px" }], ["assets/oki-as9.webp", 375.3, 812.3, { r: "20px" }]] },   // App Store listing screens (Oki, US store)
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
