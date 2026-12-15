@@ -1054,3 +1054,5 @@ html[data-site-theme="dark"] main .cs-panel.t-orderly { --acc: #8fa6d6; }
   .hb .tile .hv-desc em { font-size: calc(15 * var(--tk)); margin-top: calc(9 * var(--k)); color: #515154; }
   html[data-site-theme="dark"] .hb .tile .hv-desc em { color: rgba(255,255,255,.62); }
 }
+/* hover text: shorter lines (about 40 characters) */
+@media (min-width: 761px) { .hb .tile .hv-desc { max-width: 22em; } }
