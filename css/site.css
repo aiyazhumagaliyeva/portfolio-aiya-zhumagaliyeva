@@ -976,7 +976,7 @@ main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-th
 }
 .cs-statimg { max-width: 100%; } .cs-statimg img { cursor: default; }
 /* Oki quote picture: as wide as the other pictures, not the text */
-@media (min-width: 761px) { .mi:has(> img[src*="oki-quote"]) { width: calc(1174 * var(--m)) !important; height: calc(420.8 * var(--m)) !important; max-width: none; } }
+@media (min-width: 761px) { .mi:has(> img[src*="oki-quote"]) { width: calc(1174 * var(--m)) !important; height: calc(266.4 * var(--m)) !important; max-width: none; } }
 
 /* Common Ground numbers: same logic as Oki / Orderly. One accent from the product (the yellow "I wish I could..." note).
    Yellow text fails contrast on white, so the figure stays in the project's black ink and the line carries the accent. */
@@ -1028,3 +1028,23 @@ main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: ca
   main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { font-size: min(32px, 11cqi); padding-bottom: 8px; }
   main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: 14px; }
 }
+
+/* hover v3: main line = same font/size as the Role/Context/Tools text; second line = small Georgia */
+@media (min-width: 761px) {
+  .hb .tile .hv-desc { font-family: var(--helv); font-size: calc(16.56 * var(--tk)); line-height: 1.38; color: #1d1d1f; }
+  .hb .tile .hv-desc em { font-family: Georgia, "Times New Roman", serif; font-style: normal; font-size: calc(14 * var(--tk)); margin-top: calc(6 * var(--k)); color: #86868b; }
+  html[data-site-theme="dark"] .hb .tile .hv-desc { color: var(--fg); }
+}
+/* case study pictures: no zoom cursor (click-to-zoom removed) */
+.mi { cursor: default; }
+/* "Try it live" / "See Oki" link in the header: underlined, same size as the Role / Context / Tools captions */
+main .cs-head > .cs-link { font-size: calc(15.6 * var(--tu, var(--u))); text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
+@media (max-width: 760px) { main .ph-head > .cs-link { font-size: calc(12.2 * var(--p)); text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; } }
+/* numbers: ONE rule for every case study — figure in black ink, 2px line in that project's accent colour.
+   Oki = app orange, Orderly = app blue (brighter than the old navy, which read as black), Common Ground = note yellow */
+main .cs-panel.t-aleem { --acc: #f26b0f; }
+main .cs-panel.t-orderly { --acc: #4f6fc4; }
+main .cs-panel.t-commonground { --acc: #f5bf00; }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { color: #1d1d1f; border-bottom: 2px solid var(--acc); }
+html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { color: var(--fg); border-bottom: 2px solid var(--acc); }
+html[data-site-theme="dark"] main .cs-panel.t-orderly { --acc: #8fa6d6; }

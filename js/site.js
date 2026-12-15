@@ -185,7 +185,7 @@
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
       { mgap: 10, items: [["assets/oki-poses60.webp", 728.4, 305.5, {}], ["assets/oki-bible.webp", 435.6, 305.5, {}]] },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
-      { items: [["assets/oki-quote.png", 1174, 420.8, {}]] },
+      { items: [["assets/oki-quote.png", 1174, 266.4, {}]] },
       { t: `<p class="press">In the press: <a href="https://www.aa.com.tr/en/asia-pacific/kazakhstan-s-aleem-language-app-tops-duolingo-in-central-asia-days-after-launch/3741612" target="_blank" rel="noopener">Anadolu Agency</a>, <a href="https://kz.kursiv.media/en/2025-11-10/engk-nknk-kazakhstan-developed-language-learning-app-on-its-way-to-outrank-duolingo/" target="_blank" rel="noopener">Kursiv</a>, <a href="https://www.zakon.kz/stati/6497382-90-tysyach-polzovateley-za-tri-dnya-kak-kazakhstanskiy-startap-pokoryaet-EdTechindustriyu.html" target="_blank" rel="noopener">Zakon.kz</a>, <a href="https://digitalbusiness.kz/en/2025-12-17/kazakh-entrepreneurs-launch-aipowered-englishlearning-app-thats-hit-300-000-downloads/" target="_blank" rel="noopener">Digital Business</a></p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
@@ -426,7 +426,8 @@
     const tag = c.noLink ? "div" : "a";
     const href = c.noLink ? "" : c.href ? ` href="${c.href}" target="_blank" rel="noopener"` : ` href="#${c.id}"`;
     const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
-    return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}" aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
+    const fitData = ` data-rest="${c.rest.join(",")}" data-fit="${(c.fit || [0, c.rest[3]]).join(",")}"`;
+    return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}"${fitData} aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
       <div class="card stage"><span class="sh">${media}</span>${arrow}${c.hook ? `<span class="hv-desc">${c.hook}${c.hm ? `<em>${c.hm}</em>` : ""}</span>` : ""}</div>
       <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div></div></${tag}>`;
   }
@@ -606,8 +607,16 @@
   $("#zoom-close").addEventListener("click", closeZoom);
   addEventListener("resize", () => { if (!zoom.hidden) zFit(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !zoom.hidden) closeZoom(); });
-  app.addEventListener("click", (e) => {
-    const el = e.target.closest(".mi img, .mi video"); if (!el) return;
-    openZoom(el.currentSrc || el.src, el.tagName === "VIDEO");
-  });
+  // click-to-zoom on case study pictures removed (Dec 15)
+  // home cards: on hover, fit the picture fully in the space under the hover text (measured live, so it never overlaps at any width)
+  const fitHover = (t) => {
+    const card = t.querySelector(".card"), d = t.querySelector(".hv-desc"), m = t.querySelector(".m");
+    if (!card || !d || !m || !t.dataset.rest) return;
+    const [W, H] = BS, U = card.clientWidth / W, r = t.dataset.rest.split(",").map(Number), [ft, fb] = t.dataset.fit.split(",").map(Number);
+    const zt = (d.offsetTop + d.offsetHeight) / U + 16, zb = 18;
+    const sc = Math.max(0.2, Math.min(1, (H - zt - zb) / (fb - ft), (W - 40) / r[2]));
+    m.style.setProperty("--hv2", hv(r, [(W - r[2] * sc) / 2, zt + (H - zt - zb - (fb - ft) * sc) / 2 - ft * sc, r[2] * sc]));
+  };
+  app.addEventListener("pointerover", (e) => { const t = e.target.closest(".hb .tile"); if (t) fitHover(t); });
+  app.addEventListener("focusin", (e) => { const t = e.target.closest(".hb .tile"); if (t) fitHover(t); });
 })();
