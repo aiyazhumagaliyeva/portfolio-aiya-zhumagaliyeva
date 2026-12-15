@@ -206,6 +206,7 @@
   const TD = (s) => `<span class="todo">${s}</span>`;
   const INTROS = {
     commonground: {
+      hook: `Most people carry the same worries, but don’t share them.`,
       lead: `Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around the prompt “I wish I could…”.`,
       problem: `Most people carry the same worries but don't share them, even with loved ones, so each person ends up feeling alone.`,
       meta: [["Role", `Research, design and code ${TD("(solo?)")}`], ["Context", "Senior thesis, Parsons"], ["Tools", `${TD("Figma, JavaScript,")} Google Sheets, Microsoft Clarity`]],
@@ -213,37 +214,42 @@
       cta: ["Try it live", "https://aiyazhumagaliyeva.github.io/common-ground/"]
     },
     orderly: {
+      hook: `Time zones decide when international students can call home.`,
       lead: `Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.`,
       problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
       meta: [["Role", `UX research and design ${TD("(solo?)")}`], ["Context", "UX class, Parsons"], ["Tools", TD("Figma")]],
-      stats: [["4", "student interviews"], ["13–14h", "time difference to call home"], ["3", "things that kept coming up"]],
+      stats: [["4", "student interviews"], ["13–14h", "time difference to home"], ["3", "key insights"]],
       cta: [TD("Add the Figma prototype link"), null]
     },
     aleem: {
+      hook: `One mascot, kept consistent across a fast-growing app.`,
       lead: `Oki (formerly Aleem) is a Kazakh AI app for learning English. I joined before launch to design its mascot, and the job grew into the app's whole illustration and visual system.`,
       label: "Challenge",
       problem: `Keeping the mascot consistent as the app grew, and more screens, features and people started using him.`,
       meta: [["Role", "First designer on the team: mascot, illustration system, UI elements, app icon"], ["Team", "Worked directly with the Founder and Co-Founder, the UI team and developers"], ["Tools", `Paper, Procreate, Adobe Illustrator, Figma ${TD("+ After Effects?")}`]],
-      stats: [["#1", "App Store Education, 5 Central Asian countries"], ["300K+", "downloads by Dec 2025"], ["150+", "graphic elements in the system"], ["4M", "views on one reel"]],
+      stats: [["#1", "App Store Education in 5 countries"], ["300K+", "downloads by Dec 2025"], ["150+", "graphic elements in the system"], ["4M", "views on one reel"]],
       cta: ["See Oki", "https://oki.team"]
     },
     lovesigns: {
+      hook: `Sole designer, from concept to developer handoff.`,
       lead: `LoveSigns is an astrology site about love and relationships. I was the only designer at Maxworld Inc. and took it from concept to developer handoff.`,
       label: "Under NDA",
       problem: `I can't share the process or files, so this page only shows what's public on the live site.`,
-      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc."], ["What I did", "Wireframes, user research, visual system, all site imagery, developer handoff"]],
+      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc."], ["Note", "Under NDA, so only public work is shown"], ["What I did", "Wireframes, user research, visual system, all site imagery, developer handoff"]],
       stats: [],
       cta: ["Visit lovesigns.com", "https://lovesigns.com"]
     }
   };
   const EXT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  function introHTML(id) {   // quiet facts list: grey label on the left, text on the right, all one size
+  function introHTML(id) {   // v3: big hook line → short lead → big numbers → small facts line → link
     const c = INTROS[id]; if (!c) return "";
-    const rows = [[c.label || "Problem", c.problem], ...c.meta];
-    if (c.stats && c.stats.length) rows.push(["Numbers", c.stats.map(([n, l]) => `${n} ${l}`).join(" · ")]);
-    if (c.cta) rows.push(["Link", c.cta[1] ? `<a href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]}</a> ↗` : c.cta[0]]);
-    return `<section class="cs-intro"><p>${c.lead}</p>
-      <dl class="cs-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
+    const link = c.cta ? (c.cta[1] ? `<a class="cs-link" href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]} ↗</a>` : `<span class="cs-link">${c.cta[0]}</span>`) : "";
+    return `<section class="cs-intro">
+      <p class="cs-hook">${c.hook || c.problem}</p>
+      <p class="cs-lead">${c.lead}</p>
+      ${c.stats && c.stats.length ? `<ul class="cs-stats">${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : ""}
+      <p class="cs-facts">${c.meta.map(([k, v]) => `<span><i>${k}</i>${v}</span>`).join("")}</p>
+      ${link}</section>`;
   }
   window.CS_INTRO = introHTML;
   // phone: build a page from the desktop blocks (used for the new pages that have no phone version yet)

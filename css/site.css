@@ -819,3 +819,20 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
   .cs-facts > div { grid-template-columns: 1fr; gap: .1em; }
 }
 .cs-facts { line-height: 1.42; gap: .35em; } @media (max-width: 760px) { .cs-facts { gap: .8em; } }
+/* first screen, v3: one big line to grab attention, big numbers to skim, small facts underneath */
+.cs-intro { display: flex; flex-direction: column; gap: 0; font-family: var(--helv); }
+.cs-intro .cs-hook { margin: 0 0 .5em !important; font-size: 1.75em; line-height: 1.15; font-weight: 500; letter-spacing: -.015em; color: #1d1d1f; text-wrap: balance; }
+.cs-intro .cs-lead { margin: 0 !important; font-size: 1em; line-height: 1.42; color: #1d1d1f; }
+.cs-intro .cs-stats { list-style: none; margin: 1.9em 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; }
+.cs-intro .cs-stats:has(li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cs-intro .cs-stats li { display: flex; flex-direction: column; gap: .35em; }
+.cs-intro .cs-stats b { font-size: 2.4em; font-weight: 500; line-height: 1; letter-spacing: -.02em; color: #1d1d1f; white-space: nowrap; }
+.cs-intro .cs-stats span { font-size: .8em; line-height: 1.3; color: #6e6e73; }
+.cs-intro .cs-facts { margin: 1.9em 0 0 !important; display: flex; flex-wrap: wrap; gap: .35em 1.6em; font-size: .8em; line-height: 1.4; color: #1d1d1f; }
+.cs-intro .cs-facts i { font-style: normal; color: #6e6e73; margin-right: .5em; }
+.cs-intro .cs-link { align-self: flex-start; margin-top: 1.2em; font-size: 1em; text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
+@media (max-width: 760px) {
+  .cs-intro .cs-hook { font-size: 1.6em; }
+  .cs-intro .cs-stats, .cs-intro .cs-stats:has(li:nth-child(3):last-child) { grid-template-columns: 1fr 1fr; row-gap: 1.3em; }
+  .cs-intro .cs-facts { flex-direction: column; gap: .4em; }
+}
