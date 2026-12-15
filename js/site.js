@@ -176,33 +176,20 @@
     // Oki (Aleem): built from the old Cargo case study + resume (Dec 15 draft)
     aleem: { title: "Oki (Aleem)", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
       { items: [["assets/oki-hero.webp", 1174, 509.2, {}]] },
-      { t: `<h2>The brief</h2><p>The personality brief described him as “rebellious, headstrong, not one that performs for you.” I looked at how other learning apps and digital products use characters, then proposed a visual direction to the founders.</p>` },
-      { items: [["assets/oki-sketch-a.webp", 1174, 509.2, {}]] },
-      { t: `<h2>Iterating with the founders</h2><p>I tested proportions, expressions, colors and styles on paper and in Procreate, and refined the character with feedback from the Founder and Co-Founder. Once they approved a direction, I rebuilt him as a vector system in Adobe Illustrator, so he could work in any pose, expression and screen size.</p>` },
-      { mgap: 10, items: [["assets/oki-sketch-b.webp", 582, 401, {}], ["assets/oki-color-b.webp", 582, 401, {}]] },
-      { items: [["assets/oki-color.webp", 1174, 635.9, {}]] },
-      { t: `<h2>From mascot to system</h2><p>As the app grew, the mascot grew into a library of 150+ graphic elements. I organized them on a shared Figma page with 60 selected poses, so the UI team and developers could find the right one fast.</p>` },
-      { items: [["assets/oki-poses.webp", 1174, 650.8, {}]] },
-      { items: [["assets/oki-poses60.webp", 1174, 492.3, { r: "20px" }]] },
-      { t: `<h2>In the product</h2><p>I also designed UI elements in the same visual language, an animated element for the daily statistics screen, and the app icon, simplified so he stays recognizable at small sizes.</p>` },
-      { items: [["assets/oki-screens.webp", 1174, 538.1, { r: "20px" }]] },
-      { mgap: 10, items: [["assets/oki-map.webp", 575.2, 395.9, { r: "20px" }], ["assets/oki-daily.webp", 588.8, 395.9, { r: "20px" }]] },
-      { mgap: 10, items: [["assets/oki-icons.webp", 516.3, 359, {}], ["assets/oki-icon.webp", 647.7, 359, {}]] },
-      { t: `<h2>Character bible</h2><p>As more screens used him, his look and behavior started to drift. So I wrote a character bible: how he looks, behaves and talks, as a reference for designers, content creators and developers.</p>` },
-      { items: [["assets/oki-bible.webp", 1174, 823.2, {}]] },
-      { t: `<h2>Social reels</h2><p>He was also the face of our social media. The reels averaged 20–40K views, and one reached 4M.</p>` },
-      { ph: "Placeholder: the 4M reel (muted loop) next to 2 other reel stills" },
+      { t: `<h2>Joining before launch</h2><p>I joined Oki before launch as the first designer on a small startup team. I worked straight with the Founder and Co-Founder: I proposed directions, took their feedback, and changed things fast until we locked the character.</p>` },
+      { items: [["assets/oki-compA.webp", 1174, 316, { r: "20px" }]] },
+      { t: `<h2>Shipping it in the product</h2><p>The mascot grew into the app's whole visual system: UI elements, the lesson maps, an animated daily statistics screen and the app icon. I rebuilt him as vectors in Illustrator so he worked at every screen size.</p>` },
+      { items: [["assets/oki-compB.webp", 1174, 456.9, { r: "20px" }]] },
+      { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
+      { items: [["assets/oki-compC.webp", 1174, 374.7, { r: "20px" }]] },
       { ph: "Placeholder: App Store Education top chart screenshot with Oki at #1, above Duolingo" },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
-    // LoveSigns: under NDA, no files — only what's public
     lovesigns: { title: "LoveSigns", when: "February - August 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
-      { items: [["assets/ls-home.webp", 1174, 730.4, {}]] },
+      { items: [["assets/ls-comp1.webp", 1174, 684.8, { r: "20px" }]] },
       { t: `<h2>What I owned</h2><p>I led wireframing, visual direction and user research, designed the full visual system and every image on the site, and handed it off to the developers. I also ran extended research with AI agents to inform product decisions.</p>` },
-      { mgap: 24, items: [["assets/ls-ph1.webp", 260, 535.6, {}], ["assets/ls-ph2.webp", 260, 535.6, {}], ["assets/ls-ph3.webp", 260, 535.6, {}]] },
-      { items: [["assets/ls-natal.webp", 1174, 730.4, {}]] },
-      { items: [["assets/ls-practices.webp", 1174, 730.4, {}]] },
+      { items: [["assets/ls-comp2.webp", 1174, 508.7, { r: "20px" }]] },
       { t: `<h2>What I learned</h2><p>I learned to work fast, iterate fast, and pivot to a new direction when something doesn't work instead of holding on to the old one. I worked straight with the founder and the developer and communicated across different teams. I also learned a lot about AI research and how to use it at work, and got comfortable with the many different tools we used.</p>` }
     ]}
   };
@@ -228,12 +215,10 @@
       cta: null
     },
     aleem: {
-      hook: `One mascot, kept consistent across a fast-growing app.`,
-      lead: `Oki (formerly Aleem) is a Kazakh AI app for learning English. I joined before launch to design its mascot, and the job grew into the app's whole illustration and visual system.`,
-      label: "Challenge",
-      problem: `Keeping the mascot consistent as the app grew, and more screens, features and people started using him.`,
-      meta: [["Role", "First designer on the team: mascot, illustration system, UI elements, app icon"], ["Team", "Worked directly with the Founder and Co-Founder, the UI team and developers"], ["Tools", `Paper, Procreate, Adobe Illustrator, Figma ${TD("+ After Effects?")}`]],
-      stats: [["#1", "App Store Education in 5 countries"], ["300K+", "downloads by Dec 2025"], ["150+", "graphic elements in the system"], ["4M", "views on one reel"]],
+      hook: ``,
+      lead: `Oki is a Kazakh AI app for learning English. I was the first designer on a small startup team before launch, working straight with the two founders, the UI team and developers.`,
+      meta: [["Role", "First designer: mascot, illustration system, UI elements, app icon"], ["Team", "2 founders, the UI team and developers"], ["Tools", "Procreate, Adobe Illustrator, Figma"]],
+      stats: [["#1", "App Store Education in 5 countries"], ["3 days", "to rank above Duolingo"], ["300K+", "downloads by Dec 2025"], ["150+", "assets shipped"]],
       cta: ["See Oki", "https://oki.team"]
     },
     lovesigns: {
@@ -247,14 +232,14 @@
     }
   };
   const EXT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  // v5: short intro, then one themed picture: big numbers on top, role / context / tools along the bottom
+  // v6: short intro → themed number picture → role / context / tools in 3 columns underneath
   function introParts(id) {
     const c = INTROS[id]; if (!c) return null;
     const link = c.cta && c.cta[1] ? `<a class="cs-link" href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]} ↗</a>` : "";
     const nums = c.stats && c.stats.length ? `<ul>${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : "";
-    const meta = `<dl class="cs-pmeta">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-    const panel = `<figure class="cs-panel t-${id}${nums ? "" : " only-meta"}" style="--n:${(c.stats || []).length || 1};--m3:${c.meta.length}">${nums}${meta}</figure>`;
-    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: link };
+    const panel = nums ? `<figure class="cs-panel t-${id}" style="--n:${c.stats.length}">${nums}</figure>` : "";
+    const meta = `<dl class="cs-meta3">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: meta + link };
   }
   function introHTML(id) {   // phone: everything in one column
     const p = introParts(id); if (!p) return "";
@@ -294,7 +279,7 @@
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
     return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p></header>
-      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div><div class="show">${p.panel}</div>${p.cap ? `<div class="txt cs-intro">${p.cap}</div>` : ""}`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
+      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
       ${footHTML()}</main>`;
   }
 
@@ -413,7 +398,7 @@
       rest: [38.25, 106.3, 480, 290.4], hover: [23.85, 97.6, 508.8, 307.8] },
     { id: "orderly", title: "Orderly", scope: "2025", hook: "An app that helps international students keep in touch across time zones. Research and UX.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
       rest: [69.9, -51.5, 416.7, 605.3], hover: [57.4, -69.7, 441.7, 641.6] },
-    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", src: "assets/aleem-card.webp", hook: "First designer at an AI English app that hit #1 in Central Asia. Character system, UI, app icon.",
+    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", src: "assets/aleem-card.webp", hook: "First designer at a startup whose AI English app hit #1 in Central Asia. Worked with founders and developers.",
       rest: [76.5, 65.3, 403.5, 372.4], hover: [66.4, 56, 423.7, 391] },
     { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site. UX research, wireframes, visual system.",
       rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] }
@@ -428,8 +413,8 @@
     const href = c.noLink ? "" : c.href ? ` href="${c.href}" target="_blank" rel="noopener"` : ` href="#${c.id}"`;
     const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
     return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}" aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
-      <div class="card stage"><span class="sh">${media}</span>${arrow}</div>
-      <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div>${c.hook ? `<span class="cap-h">${c.hook}</span>` : ""}</div></${tag}>`;
+      <div class="card stage"><span class="sh">${media}</span>${arrow}${c.hook ? `<span class="hv-desc">${c.hook}</span>` : ""}</div>
+      <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div></div></${tag}>`;
   }
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
