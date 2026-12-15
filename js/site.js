@@ -179,11 +179,11 @@
     aleem: { title: "Oki (Aleem)", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
       { items: [["assets/oki-hero.webp", 1174, 509.2, {}]] },
       { t: `<h2>Joining before launch</h2><p>I joined Oki before launch as the first designer on a small startup team. I worked straight with the Founder and Co-Founder: I proposed directions, took their feedback, and changed things fast until we locked the character.</p>` },
-      { items: [["assets/oki-compA.webp", 1174, 1059.5, { r: "20px" }]] },
+      { items: [["assets/oki-compA.webp", 1174, 422.1, {}]] },
       { t: `<h2>Shipping it in the product</h2><p>The mascot grew into the app's whole visual system: UI elements, the lesson maps, an animated daily statistics screen and the app icon. I rebuilt him as vectors in Illustrator so he worked at every screen size.</p>` },
-      { items: [["assets/oki-compB.webp", 1174, 456.9, { r: "20px" }]] },
+      { mgap: 10, items: [["assets/oki-map.webp", 575.2, 395.9, {}], ["assets/oki-daily.webp", 588.8, 395.9, {}]] },
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
-      { items: [["assets/oki-compC.webp", 1174, 374.7, { r: "20px" }]] },
+      { mgap: 10, items: [["assets/oki-poses60.webp", 728.4, 305.5, {}], ["assets/oki-bible.webp", 435.6, 305.5, {}]] },
       { ph: "Placeholder: App Store Education top chart screenshot with Oki at #1, above Duolingo" },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }

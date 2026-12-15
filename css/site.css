@@ -731,7 +731,13 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
 .cs-head, .ph-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.5em; align-items: center; }
 .cs-head > h1, .ph-head > h1 { grid-column: 1; grid-row: 1; }
 .cs-head > p, .ph-head > p { grid-column: 1; grid-row: 2; }
-.cs-head .cs-link, .ph-head .cs-link { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; width: fit-content; margin: 0; white-space: nowrap; }
+.cs-head .cs-link, .ph-head .cs-link { grid-column: 2; grid-row: 2; align-self: baseline; justify-self: end; width: fit-content; margin: 0; white-space: nowrap; }
+main .cs-head > .cs-link { font-family: var(--helv); font-size: calc(20 * var(--tu, var(--u))); line-height: normal; font-weight: 400; }
+.cs-head > p, .ph-head > p { align-self: baseline; }
+@media (max-width: 760px) { main .ph-head > .cs-link { font-family: var(--helv); font-size: calc(12 * var(--p)); line-height: normal; font-weight: 400; } }
+/* Oki "Handing off" picture: show it whole, at its own shape (no crop) */
+.mi:has(> img[src*="oki-compC"]) { height: auto !important; }
+.mi > img[src*="oki-compC"] { position: static; width: 100%; height: auto; object-fit: initial; }
 /* About: links under the bio */
 .ab-links { display: flex; flex-wrap: wrap; gap: 0 1.2em; margin-top: 1em !important; }
 .ab-links a { text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
@@ -900,6 +906,32 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
   .t-lovesigns dt { font-size: 11px; }
   .cs-pmeta dd { font-size: 15px; }
 }
+/* Oki + Orderly numbers: no box inside the box — numbers sit straight on the picture, split by thin lines */
+:is(.t-aleem, .t-orderly) { padding: calc(64 * var(--m)) calc(56 * var(--m)); }
+:is(.t-aleem, .t-orderly) li { background: none; border-radius: 0; min-height: 0; padding: 0 0 0 calc(28 * var(--m)); justify-content: flex-start; border-left: 1px solid var(--pl); }
+:is(.t-aleem, .t-orderly) li:first-child { padding-left: 0; border-left: 0; }
+:is(.t-aleem, .t-orderly) b { font-size: calc(72 * var(--m)); }
+.t-orderly li { color: #2b3a5c; }
+.t-orderly span { color: rgba(43,58,92,.7); }
+@media (max-width: 760px) {
+  :is(.t-aleem, .t-orderly) { padding: 24px 20px; }
+  :is(.t-aleem, .t-orderly) ul { row-gap: 22px; }
+  :is(.t-aleem, .t-orderly) li { padding: 0 0 0 14px; }
+  :is(.t-aleem, .t-orderly) li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  :is(.t-aleem, .t-orderly) b { font-size: 34px; }
+  .t-orderly ul:has(li:nth-child(3):last-child) li:last-child { padding-left: 0; border-left: 0; }
+}
+/* Oki + Orderly numbers: plain text in the page's own type, no coloured panel — sits in the text column between two thin lines */
+.cs-panel:is(.t-aleem, .t-orderly) { background: none; width: calc(762 * var(--m)); border-radius: 0; padding: calc(28 * var(--m)) 0; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); }
+:is(.t-aleem, .t-orderly) li, :is(.t-aleem, .t-orderly) li:first-child { padding: 0; border-left: 0; gap: calc(6 * var(--m)); color: #1d1d1f; }
+.cs-panel:is(.t-aleem, .t-orderly) b, .t-aleem li:nth-child(even) b { font-size: calc(32 * var(--tk, var(--m))); font-weight: 400; letter-spacing: 0; line-height: 1.1; color: #1d1d1f; }
+.cs-panel:is(.t-aleem, .t-orderly) span { font-size: calc(15 * var(--tk, var(--m))); color: #6e6e73; }
+@media (max-width: 760px) {
+  .cs-panel:is(.t-aleem, .t-orderly) { width: 100%; padding: 18px 0; }
+  .cs-panel:is(.t-aleem, .t-orderly) b, .t-aleem li:nth-child(even) b { font-size: 26px; }
+  .cs-panel:is(.t-aleem, .t-orderly) span { font-size: 13px; }
+}
+html[data-site-theme="dark"] .cs-panel:is(.t-aleem, .t-orderly) { border-color: rgba(255,255,255,.14); }
 /* ===== v6: role / context / tools under the number picture, 3 easy columns ===== */
 .cs-intro .cs-meta3 { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4em; }
 .cs-meta3 dt { font-size: .78em; color: #6e6e73; margin-bottom: .3em; }
