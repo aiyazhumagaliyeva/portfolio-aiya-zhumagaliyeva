@@ -978,12 +978,9 @@ main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-th
 /* Oki quote picture: as wide as the other pictures, not the text */
 @media (min-width: 761px) { .mi:has(> img[src*="oki-quote"]) { width: calc(1174 * var(--m)) !important; height: calc(420.8 * var(--m)) !important; max-width: none; } }
 
-/* Common Ground numbers: same layout as Oki / Orderly, underline in the sticky-note colors */
-main .cs-panel.t-commonground { background: none; border-radius: 0; }
+/* Common Ground numbers: same logic as Oki / Orderly. One accent from the product (the yellow "I wish I could..." note).
+   Yellow text fails contrast on white, so the figure stays in the project's black ink and the line carries the accent. */
+main .cs-panel.t-commonground { background: none; border-radius: 0; --acc: #f5bf00; }
 main .cs-panel.t-commonground li { aspect-ratio: auto; box-shadow: none; transform: none; background: none !important; }
-main .cs-panel.t-commonground li b, html[data-site-theme="dark"] main .cs-panel.t-commonground li b { color: #1d1d1f; border-bottom: 4px solid var(--acc); }
+main .cs-panel.t-commonground li b, html[data-site-theme="dark"] main .cs-panel.t-commonground li b { color: #1d1d1f; border-bottom: 2px solid var(--acc); }
 html[data-site-theme="dark"] main .cs-panel.t-commonground li b { color: var(--fg); }
-main .cs-panel.t-commonground li:nth-child(1) { --acc: #f5c518; }
-main .cs-panel.t-commonground li:nth-child(2) { --acc: #f28bb0; }
-main .cs-panel.t-commonground li:nth-child(3) { --acc: #7fcf73; }
-main .cs-panel.t-commonground li:nth-child(4) { --acc: #8c9eff; }

@@ -205,7 +205,7 @@
       hook: `Most people carry the same worries, but don’t share them.`,
       lead: `Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around the prompt “I wish I could…”.`,
       problem: `Most people carry the same worries but don't share them, even with loved ones, so each person ends up feeling alone.`,
-      meta: [["Role", `Research, design and code ${TD("(solo?)")}`], ["Context", "Senior thesis, Parsons"], ["Tools", `${TD("Figma, JavaScript,")} Google Sheets, Microsoft Clarity`]],
+      meta: [["Role", "Solo: research, design and code"], ["Context", "Senior thesis, Parsons"], ["Tools", "Figma, Google Sheets, Microsoft Clarity"]],
       stats: [["37", "survey responses"], ["10", "people tested"], ["3", "problems fixed"], ["96", "notes on the map"]],
       cta: ["Try it live", "https://aiyazhumagaliyeva.github.io/common-ground/"]
     },
