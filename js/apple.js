@@ -112,7 +112,13 @@
         if (d >= min) continue;
         const nx = dx / d, ny = dy / d, push = min - d;
         // resting on top of another apple → roll off sideways (no towers in the corners)
-        if (ny < -0.55 && !st.held && !os.held) st.vx += (nx >= 0 ? 1 : -1) * Math.max(60, 400 * (1 + ny)) + (nx === 0 ? (Math.random() - 0.5) * 200 : 0);
+        // (against a wall it rolls away from the wall, otherwise it would sit on top forever)
+        if (ny < -0.55 && !st.held && !os.held) {
+          const wall = st.x > o.maxX - R ? -1 : st.x < o.minX + R ? 1 : 0;
+          const dir = wall || (nx > 0 ? 1 : nx < 0 ? -1 : (Math.random() < 0.5 ? -1 : 1));
+          st.vx += dir * Math.max(160, 500 * (1 + ny));
+          if (wall) { os.vx -= dir * 120; }   // and nudges the bottom apple out of the way
+        }
         if (os.held) { st.x += nx * push; st.y += ny * push; }
         else { st.x += nx * push / 2; st.y += ny * push / 2; os.x -= nx * push / 2; os.y = Math.min(other.floor, os.y - ny * push / 2); }
         const rv = (st.vx - os.vx) * nx + (st.vy - os.vy) * ny;
@@ -151,7 +157,7 @@
           // when the cursor has left them alone for a while, they slowly wander back to their spot
           if (this.landed && performance.now() - (o.group.lastFlee || 0) > 2500) {
             const off = o.x - st.x;
-            if (Math.abs(off) > 60) st.vx += Math.sign(off) * Math.min(Math.abs(off), 900) * 1.6 * dt;
+            if (Math.abs(off) > 60) st.vx += Math.sign(off) * Math.min(Math.abs(off), 900) * 5 * dt;
           }
           // a few passes so piles settle without apples sinking into each other or the walls
           for (let pass = 0; pass < 3; pass++) {
@@ -178,7 +184,7 @@
     if (o.flee) {
       let lastHop = 0, scaredT = 0;
       addEventListener("pointermove", (e) => {
-        if (!started || e.pointerType === "touch" || !el.isConnected) return;
+        if (!started || e.pointerType === "touch" || !el.isConnected || document.documentElement.classList.contains("apples-on")) return;   // not while the apple rain covers the page
         const f = frame.getBoundingClientRect(), k = unit();
         const px = (e.clientX - f.left) / k, py = (e.clientY - f.top) / k;
         const dx = st.x - px, dy = st.y - py, d = Math.hypot(dx, dy), R = o.fleeR || 330;
