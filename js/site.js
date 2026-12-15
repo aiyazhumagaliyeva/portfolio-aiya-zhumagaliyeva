@@ -94,12 +94,11 @@
       { items: [["assets/or-wire.webp", 1174, 509.7, {}]] },
       { t: "<p>A few things kept coming up across the interviews:</p><p>Staying close takes a lot of effort. In New York you don’t see the same people every day, so friendships only last if you actively keep them going.<br>Time zones restrict when international students can call home. One student calls her family only in a small window because of a 13–14 hour difference, another said her mom’s most common text is “Are you asleep?”</p><p>The tools they use right now don’t help much. Notion feels too complex to set up, and Apple Calendar shows too little to connect with someone. As one student put it, there should be a “golden middle.”</p>" },
       { items: [["assets/or-affinity.webp", 1174, 815.5, { r: "20px" }]] },
-      { mgap: 0, items: [["assets/or-old1.webp", 603.3, 474, {}], ["assets/or-old2.webp", 624.8, 474, { ml: -54.1 }]] },
       { t: "<h2>The shift</h2><p>The interviews showed the bigger problem wasn’t time management, it was staying in touch with friends nearby and family far away.</p>" },
       { caps: ["Solo event creation", "Group event creation"], gap: 321, items: [
         ["assets/orderly-weekly.mp4", 486, 709, { v: 1, c: PH_C, r: TOP20 }], ["assets/orderly-group-event.mp4", 454, 709, { v: 1, c: [140.39, 131.2, -22.63, -15.6], r: TOP20 }]] },
-      { t: "<h2>Testing</h2><p><span class=\"todo\">[Test the prototype with about 5 people from your target group. Give each one a task, like “find when you can call your mom this week” or “plan coffee with a friend”, and watch without helping. Write what confused them, what you changed, and show before → after. Same format as the 3 fixes in Common Ground.]</span></p>" },
-      { ph: "Placeholder: before → after screens for the 1–3 biggest changes from testing" },
+      { t: "<h2>Testing</h2><p>In user testing, the old blocky layout was confusing. People had a hard time with the hierarchy of the today schedule and said it was a lot. So I reduced the amount of info on sight.</p>" },
+      { mgap: 0, items: [["assets/or-old1.webp", 603.3, 474, {}], ["assets/or-old2.webp", 624.8, 474, { ml: -54.1 }]] },
       { t: "<h2>What I learned</h2><p>This project was my first end-to-end app design. I learned how much real users shape the product. My first idea seemed more like time management, but talking to the target audience turned it into an app about staying connected.</p>" }
     ]},
     // Common Ground (Figma "common ground open"): same layout as Orderly — 762 text column, wide pictures
@@ -128,14 +127,14 @@
       { t: "<p>My hypothesis was that most people have thoughts and worries they don't feel comfortable sharing, even with loved ones. To test it, I ran a survey and got 37 responses.</p>" },
       { items: [["assets/cg-survey.webp", 1173, 565, {}]] },
       { t: "<p>After the survey, I concluded that people carry the same worries but don't share them, so each person ends up feeling alone.</p>" },
-      { t: "<h2>Testing</h2><p>I watched 10 people add a note without any help from me, and used Clarity heatmaps to see where they got stuck. Three problems came up again and again.</p>" },
-      { t: "<h3>1. Taking a photo of the note</h3><p>I added a frame on the camera screen to show where the note should go. It made things more confusing, so I removed it and only kept the pre-filled “I wish I could…”. The website also rejects photos that aren’t notes.</p>" },
+      { t: "<h2>Testing</h2><p>I watched 10 people add a note on their own and used Clarity heatmaps to see where they got stuck. 3 problems kept coming up.</p>" },
+      { t: "<h3>1. Taking a photo of the note</h3><p>A frame on the camera made it more confusing. I removed it and kept only the pre-filled “I wish I could…”.</p>" },
       { items: [["assets/cg-test-camera.webp", 1174, 650, { r: "20px" }]] },
-      { t: "<h3>2. Nothing happened after scanning</h3><p>After scanning the QR code, the instructions page stayed open until you closed it yourself, so people didn’t know if it worked. Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>" },
+      { t: "<h3>2. Nothing happened after scanning</h3><p>Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>" },
       { items: [["assets/cg-test-scan.mp4", 1174, 430, { v: 1, poster: "assets/cg-test-scan-poster.webp", r: "20px" }]] },
-      { t: "<h3>3. Getting lost on the map</h3><p>Dragging moved the map 5 times faster than people’s hands, so it slid away from the notes. Now the map follows your hand and only turns around its center.</p>" },
+      { t: "<h3>3. Getting lost on the map</h3><p>The map moved 5 times faster than your hand. Now it follows your hand.</p>" },
       { items: [["assets/cg-test-map.mp4", 1174, 430, { v: 1, poster: "assets/cg-test-map-poster.webp", r: "20px" }]] },
-      { t: "<p>Most testers were people I know. Next I want to test with strangers through a poster and social campaign.</p>" },
+      { t: "<p>Next: testing with strangers through a poster and social campaign.</p>" },
       { items: [["assets/cg-stats.webp", 1221, 357, {}]] },
       { t: "<h2>Results</h2><p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>" },
       { items: [["assets/cg-opening.mp4", 1253, 704.8, { v: 1, poster: "assets/cg-opening-poster.webp" }]] },
@@ -176,28 +175,35 @@
     ]},
     // Oki (Aleem): built from the old Cargo case study + resume (Dec 15 draft)
     aleem: { title: "Oki (Aleem)", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
-      { items: [["assets/pg-oki.webp", 820, 756.8, {}]] },
+      { items: [["assets/oki-hero.webp", 1174, 509.2, {}]] },
       { t: `<h2>The brief</h2><p>The personality brief described him as “rebellious, headstrong, not one that performs for you.” I looked at how other learning apps and digital products use characters, then proposed a visual direction to the founders.</p>` },
-      { ph: "Placeholder: the references board + the visual direction you proposed" },
+      { items: [["assets/oki-sketch-a.webp", 1174, 509.2, {}]] },
       { t: `<h2>Iterating with the founders</h2><p>I tested proportions, expressions, colors and styles on paper and in Procreate, and refined the character with feedback from the Founder and Co-Founder. Once they approved a direction, I rebuilt him as a vector system in Adobe Illustrator, so he could work in any pose, expression and screen size.</p>` },
-      { ph: "Placeholder: paper sketches → Procreate explorations → final vector (one row, left to right)" },
+      { mgap: 10, items: [["assets/oki-sketch-b.webp", 582, 401, {}], ["assets/oki-color-b.webp", 582, 401, {}]] },
+      { items: [["assets/oki-color.webp", 1174, 635.9, {}]] },
       { t: `<h2>From mascot to system</h2><p>As the app grew, the mascot grew into a library of 150+ graphic elements. I organized them on a shared Figma page with 60 selected poses, so the UI team and developers could find the right one fast.</p>` },
-      { ph: "Placeholder: screenshot of the shared Figma page with the 60 poses" },
+      { items: [["assets/oki-poses.webp", 1174, 650.8, {}]] },
+      { items: [["assets/oki-poses60.webp", 1174, 492.3, { r: "20px" }]] },
       { t: `<h2>In the product</h2><p>I also designed UI elements in the same visual language, an animated element for the daily statistics screen, and the app icon, simplified so he stays recognizable at small sizes.</p>` },
-      { ph: "Placeholder: the app icon at 3 sizes + the daily statistics animation (short loop)" },
+      { items: [["assets/oki-screens.webp", 1174, 538.1, { r: "20px" }]] },
+      { mgap: 10, items: [["assets/oki-map.webp", 575.2, 395.9, { r: "20px" }], ["assets/oki-daily.webp", 588.8, 395.9, { r: "20px" }]] },
+      { mgap: 10, items: [["assets/oki-icons.webp", 516.3, 359, {}], ["assets/oki-icon.webp", 647.7, 359, {}]] },
       { t: `<h2>Character bible</h2><p>As more screens used him, his look and behavior started to drift. So I wrote a character bible: how he looks, behaves and talks, as a reference for designers, content creators and developers.</p>` },
-      { ph: "Placeholder: 2–3 pages of the character bible (expressions, do's and don'ts, tone of voice)" },
+      { items: [["assets/oki-bible.webp", 1174, 823.2, {}]] },
       { t: `<h2>Social reels</h2><p>He was also the face of our social media. The reels averaged 20–40K views, and one reached 4M.</p>` },
       { ph: "Placeholder: the 4M reel (muted loop) next to 2 other reel stills" },
+      { ph: "Placeholder: App Store Education top chart screenshot with Oki at #1, above Duolingo" },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
     // LoveSigns: under NDA, no files — only what's public
     lovesigns: { title: "LoveSigns", when: "February - August 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
-      { items: [["assets/lovesigns-card.webp", 1174, 730.4, {}]] },
+      { items: [["assets/ls-home.webp", 1174, 730.4, {}]] },
       { t: `<h2>What I owned</h2><p>I led wireframing, visual direction and user research, designed the full visual system and every image on the site, and handed it off to the developers. I also ran extended research with AI agents to inform product decisions.</p>` },
-      { ph: "Placeholder: 3 screenshots of the live site — home, a report page, and the phone version (public pages only)" },
-      { t: `<h2>What I learned</h2><p><span class="todo">[One or two lines: being the only designer, working straight with the founder and developers. What would you do differently?]</span></p>` }
+      { mgap: 24, items: [["assets/ls-ph1.webp", 260, 535.6, {}], ["assets/ls-ph2.webp", 260, 535.6, {}], ["assets/ls-ph3.webp", 260, 535.6, {}]] },
+      { items: [["assets/ls-natal.webp", 1174, 730.4, {}]] },
+      { items: [["assets/ls-practices.webp", 1174, 730.4, {}]] },
+      { t: `<h2>What I learned</h2><p>I learned to work fast, iterate fast, and pivot to a new direction when something doesn't work instead of holding on to the old one. I worked straight with the founder and the developer and communicated across different teams. I also learned a lot about AI research and how to use it at work, and got comfortable with the many different tools we used.</p>` }
     ]}
   };
 
@@ -219,7 +225,7 @@
       problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
       meta: [["Role", `UX research and design ${TD("(solo?)")}`], ["Context", "UX class, Parsons"], ["Tools", TD("Figma")]],
       stats: [["4", "student interviews"], ["13–14h", "time difference to home"], ["3", "key insights"]],
-      cta: [TD("Add the Figma prototype link"), null]
+      cta: null
     },
     aleem: {
       hook: `One mascot, kept consistent across a fast-growing app.`,
@@ -235,20 +241,20 @@
       lead: `LoveSigns is an astrology site about love and relationships. I was the only designer at Maxworld Inc. and took it from concept to developer handoff.`,
       label: "Under NDA",
       problem: `I can't share the process or files, so this page only shows what's public on the live site.`,
-      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc."], ["Note", "Under NDA, so only public work is shown"], ["What I did", "Wireframes, user research, visual system, all site imagery, developer handoff"]],
+      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc. (under NDA)"], ["What I did", "Wireframes, user research, visual system, all site imagery, developer handoff"]],
       stats: [],
       cta: ["Visit lovesigns.com", "https://lovesigns.com"]
     }
   };
   const EXT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  // v4: short intro, then the numbers as a picture themed like the project, captioned with role / context / tools
+  // v5: short intro, then one themed picture: big numbers on top, role / context / tools along the bottom
   function introParts(id) {
     const c = INTROS[id]; if (!c) return null;
-    const link = c.cta ? (c.cta[1] ? `<a class="cs-link" href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]} ↗</a>` : `<span class="cs-link">${c.cta[0]}</span>`) : "";
-    const cap = `<p class="cs-cap">${c.meta.map(([k, v]) => `<span><i>${k}</i> ${v}</span>`).join("")}</p>`;
-    const panel = c.stats && c.stats.length
-      ? `<figure class="cs-panel t-${id}" style="--n:${c.stats.length}"><ul>${c.stats.map(([n, l], i) => `<li style="--i:${i}"><b>${n}</b><span>${l}</span></li>`).join("")}</ul></figure>` : "";
-    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: cap + link };
+    const link = c.cta && c.cta[1] ? `<a class="cs-link" href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]} ↗</a>` : "";
+    const nums = c.stats && c.stats.length ? `<ul>${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : "";
+    const meta = `<dl class="cs-pmeta">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+    const panel = `<figure class="cs-panel t-${id}${nums ? "" : " only-meta"}" style="--n:${(c.stats || []).length || 1};--m3:${c.meta.length}">${nums}${meta}</figure>`;
+    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: link };
   }
   function introHTML(id) {   // phone: everything in one column
     const p = introParts(id); if (!p) return "";
@@ -259,7 +265,9 @@
   window.PH_FROM_DESK = (id) => {
     const c = CASES[id]; if (!c) return null;
     const parts = c.blocks.map((b) => b.ph ? `<div class="ph-box">${b.ph}</div>` : b.t ? `<div class="ph-txt">${b.t}</div>`
-      : b.items ? b.items.map(([src, w, h, o]) => window.PH_ITEM([src, 354, h * 354 / w, o])).join("") : "");
+      : b.items ? (b.items.length > 1 ? (() => { const g = b.mgap ?? 10, k = 354 / (b.items.reduce((t, x) => t + x[1], 0) + g * (b.items.length - 1));
+        return `<div class="mrow" style="gap:calc(${g * k} * var(--p))">${b.items.map(([src, w, h, o]) => window.PH_ITEM([src, w * k, h * k, o])).join("")}</div>`; })()
+        : b.items.map(([src, w, h, o]) => window.PH_ITEM([src, 354, h * 354 / w, o])).join("")) : "");
     return { title: c.title, when: c.when, body: [`<div class="ph-stack" style="gap:calc(40 * var(--p))">${parts.join("")}</div>`] };
   };
 
@@ -286,7 +294,7 @@
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
     return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p></header>
-      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
+      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div><div class="show">${p.panel}</div>${p.cap ? `<div class="txt cs-intro">${p.cap}</div>` : ""}`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
       ${footHTML()}</main>`;
   }
 
@@ -332,11 +340,10 @@
     ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
     ["assets/arch-apples.mp4", 370.6, 1, "Apples are from Almaty, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/", "assets/arch-apples.jpg"],
     ["assets/arch-change.mp4", 305, 2, "Change, Parsons, Spring 2024", "https://aiyazhumagaliyeva.github.io/change/index.html", "assets/arch-change.jpg"],
-    ["assets/arch-oki.webp", 522, 0, "Mascot design, Oki (Aleem), 2026", "#aleem"],
+    ["assets/pp-card.png", 502.5, 0, "PowerPoints, Parsons, Spring 2025"],
     ["assets/arch-teatime.mp4", 533, 1, "Tea Time, Parsons, Fall 2026", null, "assets/arch-teatime.webp"],
     ["assets/open-book.mp4", 404, 2, "Open 10AM-8PM, Parsons, Fall 2026", null, "assets/open-book-poster.webp"],
-    ["assets/arch-jalgas.webp", 400, 0, "Jalgas, Parsons, Fall 2026"],
-    ["assets/pp-card.png", 502.5, 2, "PowerPoints, Parsons, Spring 2025", "#powerpoints"]
+    ["assets/arch-jalgas.webp", 400, 0, "Jalgas, Parsons, Fall 2026"]
   ];
   function playItem([src, h, , cap, href, poster]) {
     const video = /\.mp4$/.test(src);
