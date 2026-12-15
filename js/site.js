@@ -214,7 +214,7 @@
       problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
       meta: [["Role", `UX research and design ${TD("(solo?)")}`], ["Context", "UX class, Parsons"], ["Tools", TD("Figma")]],
       stats: [["4", "student interviews"], ["13–14h", "time difference to home"], ["3", "key insights"]],
-      statsImg: ["assets/or-stats.png", 1174, 159],
+      statsImg: ["assets/or-stats.png", 1174, 162.5],
       cta: null
     },
     aleem: {
@@ -222,7 +222,7 @@
       lead: `Oki is a Kazakh AI app for learning English. I was the first designer on a small startup team before launch, working straight with the two founders, the UI team and developers.`,
       meta: [["Role", "Founding designer: mascot, illustration system, UI elements, app icon"], ["Team", "2 founders, the UI team and developers"], ["Tools", "Procreate, Adobe Illustrator, Figma"]],
       stats: [["#1", "App Store Education in 5 countries"], ["3 days", "to rank above Duolingo"], ["300K+", "downloads by Dec 2025"], ["150+", "assets shipped"]],
-      statsImg: ["assets/oki-stats.png", 1174, 185],
+      statsImg: ["assets/oki-stats.png", 1174, 195],
       cta: ["See Oki", "https://oki.team"]
     },
     lovesigns: {
