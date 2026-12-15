@@ -978,5 +978,5 @@ main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main 
 }
 .cs-statimg { max-width: 100%; } .cs-statimg img { cursor: default; }
 /* Oki quote picture: as wide as the other pictures, not the text */
-@media (min-width: 761px) { .mi:has(> img[src*="oki-quote"]) { width: calc(1174 * var(--m)) !important; height: calc(266.4 * var(--m)) !important; max-width: none; } }
+@media (min-width: 761px) { .mi:has(> img[src*="oki-quote"]) { width: calc(1174 * var(--m)) !important; height: calc(420.8 * var(--m)) !important; max-width: none; } }
 

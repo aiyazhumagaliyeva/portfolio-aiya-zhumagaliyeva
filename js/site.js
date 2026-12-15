@@ -185,7 +185,7 @@
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
       { mgap: 10, items: [["assets/oki-poses60.webp", 728.4, 305.5, {}], ["assets/oki-bible.webp", 435.6, 305.5, {}]] },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
-      { items: [["assets/oki-quote.png", 1174, 266.4, {}]] },
+      { items: [["assets/oki-quote.png", 1174, 420.8, {}]] },
       { t: `<p class="press">In the press: <a href="https://www.aa.com.tr/en/asia-pacific/kazakhstan-s-aleem-language-app-tops-duolingo-in-central-asia-days-after-launch/3741612" target="_blank" rel="noopener">Anadolu Agency</a>, <a href="https://kz.kursiv.media/en/2025-11-10/engk-nknk-kazakhstan-developed-language-learning-app-on-its-way-to-outrank-duolingo/" target="_blank" rel="noopener">Kursiv</a>, <a href="https://www.zakon.kz/stati/6497382-90-tysyach-polzovateley-za-tri-dnya-kak-kazakhstanskiy-startap-pokoryaet-EdTechindustriyu.html" target="_blank" rel="noopener">Zakon.kz</a>, <a href="https://digitalbusiness.kz/en/2025-12-17/kazakh-entrepreneurs-launch-aipowered-englishlearning-app-thats-hit-300-000-downloads/" target="_blank" rel="noopener">Digital Business</a></p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
@@ -288,7 +288,7 @@
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
     return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK(id)}</header>
-      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.img ? `<div class="show">${p.img}</div>` : p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
+      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
       ${footHTML()}</main>`;
   }
 
