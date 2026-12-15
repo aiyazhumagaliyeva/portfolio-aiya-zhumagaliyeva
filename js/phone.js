@@ -146,7 +146,7 @@
   const BCARDS = [   // [id, title, src, poster, video, card w, h, media x, y, w, h, year, link (0 = case study, 1 = none, URL = outside), mask]
     ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 330, 16.5, 65, 328, 200, "2026", 0, "assets/cg-card-mask.png", "A live map of anonymous “I wish I could…” notes. Research, design and code."],
     ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 330, 35.5, -45.8, 289.9, 421.2, "2025", 0, "assets/orderly-card-mask.png", "An app that helps international students keep in touch across time zones. Research and UX."],
-    ["aleem", "Aleem", "assets/aleem-card.webp", "", 0, 361, 330, 34.3, 30, 292.5, 270, "2025–26", 0, "", "The mascot of an AI English app that hit #1 in Central Asia. Illustration."],
+    ["aleem", "Oki (Aleem)", "assets/aleem-card.webp", "", 0, 361, 330, 34.3, 30, 292.5, 270, "2025–26", 0, "", "First designer at an AI English app that hit #1 in Central Asia. Character system, UI, app icon."],
     ["lovesigns", "LoveSigns", "assets/lovesigns-card.webp", "", 0, 361, 330, 16.5, 63, 328, 204, "2026", 0, "", "Sole designer on a live astrology site. UX research, wireframes, visual system."]
   ];
   // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath

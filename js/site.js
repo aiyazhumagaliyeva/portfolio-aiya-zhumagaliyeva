@@ -20,7 +20,7 @@
   setUnits();
   const px = (n) => `calc(${n} * var(--u))`, mx = (n) => `calc(${n} * var(--m))`;
 
-  const RESUME = null;   // TODO: put the PDF in assets/ and write "assets/resume.pdf" here
+  const RESUME = "https://drive.google.com/file/d/1MWNHI_hF2iFlGssFl_Fzegf-QyAklVxn/view?usp=sharing";
   const LINKS = {
     linkedin: "https://www.linkedin.com/in/aiya-zhumagaliyeva",
     github: "https://github.com/aiyazhumagaliyeva",
@@ -174,32 +174,30 @@
         [["assets/open-backspread.jpg", 474.5, 332.32, { r: "30px" }], ["assets/open-spiral.jpg", 474.5, 332.32, { r: "30px" }]],
         [["assets/open-canned.jpg", 474.5, 332.32, { c: [102.17, 109.65, -1.18, -3.63], r: "30px" }], ["assets/open-bag.jpg", 474.5, 332.32, { r: "30px" }]]] }
     ]},
-    // NEW (draft): short Aleem page — placeholders show what to add
-    aleem: { title: "Aleem", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
+    // Oki (Aleem): built from the old Cargo case study + resume (Dec 15 draft)
+    aleem: { title: "Oki (Aleem)", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
       { items: [["assets/pg-oki.webp", 820, 756.8, {}]] },
-      { t: `<h2>Designing Aleem</h2><p>${"<span class=\"todo\">[Why a cat? What did the team ask for? Show 2–3 early directions you tried and say in one line why you picked this one.]</span>"}</p>` },
-      { ph: "Placeholder: early sketches → final Aleem (3–4 sketches in a row, final on the right)" },
-      { t: `<h2>How he reacts</h2><p><span class="todo">[Aleem changes his face when you get an answer right, get it wrong, keep a streak, or come back after a break. One sentence on why the reactions matter for learning.]</span></p>` },
-      { ph: "Placeholder: expression sheet — right answer, wrong answer, streak, waiting, sleeping (one row of 5)" },
-      { t: `<h2>Illustration system</h2><p><span class="todo">[The avatar outfits, the map, the streets and objects: what rules did you set (line, color, shapes) so anyone on the team could add new ones?]</span></p>` },
-      { ph: "Placeholder: illustration rules — color palette, line weight, 4–6 example objects from the map" },
-      { t: `<h2>Social reels</h2><p><span class="todo">[What were the reels for, how many did you make, and how did they do? A view count or follower number helps here.]</span></p>` },
-      { ph: "Placeholder: 2–3 reel stills or a short reel video (muted, loops)" },
+      { t: `<h2>The brief</h2><p>The personality brief described him as “rebellious, headstrong, not one that performs for you.” I looked at how other learning apps and digital products use characters, then proposed a visual direction to the founders.</p>` },
+      { ph: "Placeholder: the references board + the visual direction you proposed" },
+      { t: `<h2>Iterating with the founders</h2><p>I tested proportions, expressions, colors and styles on paper and in Procreate, and refined the character with feedback from the Founder and Co-Founder. Once they approved a direction, I rebuilt him as a vector system in Adobe Illustrator, so he could work in any pose, expression and screen size.</p>` },
+      { ph: "Placeholder: paper sketches → Procreate explorations → final vector (one row, left to right)" },
+      { t: `<h2>From mascot to system</h2><p>As the app grew, the mascot grew into a library of 150+ graphic elements. I organized them on a shared Figma page with 60 selected poses, so the UI team and developers could find the right one fast.</p>` },
+      { ph: "Placeholder: screenshot of the shared Figma page with the 60 poses" },
+      { t: `<h2>In the product</h2><p>I also designed UI elements in the same visual language, an animated element for the daily statistics screen, and the app icon, simplified so he stays recognizable at small sizes.</p>` },
+      { ph: "Placeholder: the app icon at 3 sizes + the daily statistics animation (short loop)" },
+      { t: `<h2>Character bible</h2><p>As more screens used him, his look and behavior started to drift. So I wrote a character bible: how he looks, behaves and talks, as a reference for designers, content creators and developers.</p>` },
+      { ph: "Placeholder: 2–3 pages of the character bible (expressions, do's and don'ts, tone of voice)" },
+      { t: `<h2>Social reels</h2><p>He was also the face of our social media. The reels averaged 20–40K views, and one reached 4M.</p>` },
+      { ph: "Placeholder: the 4M reel (muted loop) next to 2 other reel stills" },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
-      { t: `<h2>What I learned</h2><p><span class="todo">[It was your first job, on a small team, working mostly on your own. What did that teach you?]</span></p>` }
+      { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
-    // NEW (draft): short LoveSigns page — only use screenshots of the public site
+    // LoveSigns: under NDA, no files — only what's public
     lovesigns: { title: "LoveSigns", when: "February - August 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
       { items: [["assets/lovesigns-card.webp", 1174, 730.4, {}]] },
-      { t: `<h2>Research</h2><p>I used AI agents to run extended research that informed product decisions. <span class="todo">[What did you look into, what did you find, and what did it change in the design? 2–3 findings.]</span></p>` },
-      { ph: "Placeholder: research board or 2–3 key findings as simple cards" },
-      { t: `<h2>Wireframes</h2><p><span class="todo">[How is the site structured? Which page was the hardest to figure out and why?]</span></p>` },
-      { ph: "Placeholder: wireframes of the home page and one report page, side by side" },
-      { t: `<h2>Visual system</h2><p>I designed the full visual system and all the imagery on the site. <span class="todo">[One line on the idea behind the look: why black, pink and the planet imagery?]</span></p>` },
-      { ph: "Placeholder: colors, type, and 4–6 pieces of site imagery" },
-      { t: `<h2>Final site</h2><p><span class="todo">[One line on what's live now.]</span></p>` },
-      { ph: "Placeholder: 3 screenshots of the live site — home, a report page, and the phone version" },
-      { t: `<h2>What I learned</h2><p><span class="todo">[Being the only designer, handing off to developers: what would you do differently?]</span></p>` }
+      { t: `<h2>What I owned</h2><p>I led wireframing, visual direction and user research, designed the full visual system and every image on the site, and handed it off to the developers. I also ran extended research with AI agents to inform product decisions.</p>` },
+      { ph: "Placeholder: 3 screenshots of the live site — home, a report page, and the phone version (public pages only)" },
+      { t: `<h2>What I learned</h2><p><span class="todo">[One or two lines: being the only designer, working straight with the founder and developers. What would you do differently?]</span></p>` }
     ]}
   };
 
@@ -222,19 +220,19 @@
       cta: [TD("Add the Figma prototype link"), null]
     },
     aleem: {
-      lead: `Aleem is the mascot of Oki, an AI app that helps people in Central Asia learn English. I designed him, the illustration system around him, and the app's social reels.`,
-      label: "The goal",
-      problem: TD(`[What was the goal? For example: make practicing English feel friendly, so people come back every day.]`),
-      meta: [["Role", "Illustrator, mascot design"], ["Team", `Small startup team ${TD("[how many people?]")}`], ["Tools", TD("[Procreate? Illustrator? After Effects?]")]],
-      stats: [["#1", "App Store Education, 5 countries"], ["3 days", "to rank above Duolingo"], ["300K+", "downloads by Dec 2025"]],
+      lead: `Oki (formerly Aleem) is a Kazakh AI app for learning English. I joined before launch to design its mascot, and the job grew into the app's whole illustration and visual system.`,
+      label: "The challenge",
+      problem: `Keeping the mascot consistent as the app grew, and more screens, features and people started using him.`,
+      meta: [["Role", "First designer on the team: mascot, illustration system, UI elements, app icon"], ["Team", "Worked directly with the Founder and Co-Founder, the UI team and developers"], ["Tools", `Paper, Procreate, Adobe Illustrator, Figma ${TD("+ After Effects?")}`]],
+      stats: [["#1", "App Store Education, 5 Central Asian countries"], ["300K+", "downloads by Dec 2025"], ["150+", "graphic elements in the system"], ["4M", "views on one reel"]],
       cta: ["See Oki", "https://oki.team"]
     },
     lovesigns: {
       lead: `LoveSigns is an astrology site about love and relationships. I was the only designer at Maxworld Inc. and took it from concept to developer handoff.`,
-      label: "The brief",
-      problem: TD(`[What was the brief? Who is the site for, and what did the old version / the client get wrong?]`),
-      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc."], ["Tools", TD("[Figma? AI tools you used for research and imagery?]")]],
-      stats: [["1", "designer (me)"], ["Concept → handoff", "wireframes, UX research, visual system"], ["Live", "lovesigns.com"]],
+      label: "Under NDA",
+      problem: `I can't share the process or files, so this page only shows what's public on the live site.`,
+      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc."], ["What I did", "Wireframes, user research, visual system, all site imagery, developer handoff"]],
+      stats: [],
       cta: ["Visit lovesigns.com", "https://lovesigns.com"]
     }
   };
@@ -246,7 +244,7 @@
       <p class="cs-lead">${c.lead}</p>
       <p class="cs-problem"><b>${c.label || "The problem"}</b>${c.problem}</p>
       <dl class="cs-meta">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-      <ul class="cs-stats">${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>
+      ${c.stats && c.stats.length ? `<ul class="cs-stats">${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : ""}
       ${cta}</section>`;
   }
   window.CS_INTRO = introHTML;
@@ -289,7 +287,7 @@
         <p>When I came to <a href="https://www.newschool.edu/parsons/" target="_blank" rel="noopener">Parsons</a>, design changed the way I think about creativity and became my way to contribute to the world around me. I've painted for loved ones, designed brand assets for local companies, and worked on UX projects. Now I start with research, build what I design, and focus on how people interact with each other and AI.</p>`;
   const JOBS = [
     ["Product Design Intern at Maxworld Inc.", "February - August 2026", `At Maxworld Inc., I was the sole designer on a web project. I led wireframing, visual direction, and user research for <a href="#lovesigns">Lovesigns.com</a>, from concept to developer handoff, and designed the full visual system and all site imagery. While working, I conducted extended research using AI agents to inform product decisions.`],
-    ["Illustrator at Oki (Aleem)", "August 2025 - May 2026", `I designed <a href="#aleem">“Aleem,”</a> the mascot of an AI English-learning app that hit #1 in the App Store Education category across five Central Asian countries, surpassing Duolingo in ranking within three days; 300,000+ downloads by December 2025.`],
+    ["Illustrator & Brand Designer at Oki (Aleem)", "August 2025 - May 2026", `I designed <a href="#aleem">“Aleem,”</a> the mascot of an AI English-learning app that hit #1 in the App Store Education category across five Central Asian countries, surpassing Duolingo in ranking within three days; 300,000+ downloads by December 2025.`],
     ["Brand Designer at Energo University", "December 2024", "I designed a merchandise collection for a 5,000+ student campus, drawing on Kazakh ornamental patterns, nomadic architecture, and traditional musical instruments. The collection now regularly appears in student-generated social media content and is worn by students on campus."]
   ].map(([t, d, x]) => `<div class="job"><div class="jh"><h3>${t}</h3><p class="when">${d}</p></div><p>${x}</p></div>`).join("");
   // TRY: "Outside of work" — Aiya fills these in (gray = placeholder)
@@ -401,7 +399,7 @@
       rest: [38.25, 106.3, 480, 290.4], hover: [23.85, 97.6, 508.8, 307.8] },
     { id: "orderly", title: "Orderly", scope: "2025", hook: "An app that helps international students keep in touch across time zones. Research and UX.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
       rest: [69.9, -51.5, 416.7, 605.3], hover: [57.4, -69.7, 441.7, 641.6] },
-    { id: "aleem", title: "Aleem", scope: "2025–26", src: "assets/aleem-card.webp", hook: "The mascot of an AI English app that hit #1 in Central Asia. Illustration.",
+    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", src: "assets/aleem-card.webp", hook: "First designer at an AI English app that hit #1 in Central Asia. Character system, UI, app icon.",
       rest: [76.5, 65.3, 403.5, 372.4], hover: [66.4, 56, 423.7, 391] },
     { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site. UX research, wireframes, visual system.",
       rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] }
@@ -424,7 +422,7 @@
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
-      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a><span class="hb-mail">reachaiya@gmail.com</span></nav>
+      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a></nav>
     </aside>
     <div class="hb-col">
       <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">
