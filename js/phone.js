@@ -44,13 +44,15 @@
       item(["assets/cg-survey.webp", 354, 170.5, {}]),
       text("<p>After the survey, I concluded that people carry the same worries but don't share them, so each person ends up feeling alone.</p>"),
       text("<h2>Testing</h2><p>I watched 10 people add a note on their own and used Clarity heatmaps to see where they got stuck. 3 problems kept coming up.</p>"),
-      text("<h3>1. Taking a photo of the note</h3><p>A frame on the camera made it more confusing. I removed it and kept only the pre-filled “I wish I could…”.</p>"),
       item(["assets/cg-test-camera.webp", 354, 196, { r: 10 }]),
-      text("<h3>2. Nothing happened after scanning</h3><p>Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>"),
+      text("<h3>1. Taking a photo of the note</h3><p>A frame on the camera made it more confusing. I removed it and kept only the pre-filled “I wish I could…”.</p>"),
+      
       item(["assets/cg-test-scan.mp4", 354, 129.7, { v: 1, poster: "assets/cg-test-scan-poster.webp", r: 10 }]),
-      text("<h3>3. Getting lost on the map</h3><p>The map moved 5 times faster than your hand. Now it follows your hand.</p>"),
+      text("<h3>2. Nothing happened after scanning</h3><p>Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>"),
+      
       item(["assets/cg-test-map.mp4", 354, 129.7, { v: 1, poster: "assets/cg-test-map-poster.webp", r: 10 }]),
-      text("<p>Next: testing with strangers through a poster and social campaign.</p>"),
+      text("<h3>3. Getting lost on the map</h3><p>The map moved 5 times faster than your hand. Now it follows your hand.</p>"),
+      
       item(["assets/cg-stats.webp", 354, 103.5, {}]),
       text("<h2>Results</h2><p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>"),
       item(["assets/cg-opening.mp4", 354, 199.1, { v: 1, poster: "assets/cg-opening-poster.webp" }]),
