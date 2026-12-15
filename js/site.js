@@ -230,7 +230,7 @@
       lead: `LoveSigns is an astrology site about love and relationships. I was the only designer at Maxworld Inc. and took it from concept to developer handoff.`,
       label: "Under NDA",
       problem: `I can't share the process or files, so this page only shows what's public on the live site.`,
-      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc. (under NDA)"], ["What I did", "Wireframes, user research, visual system, all site imagery, developer handoff"]],
+      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc. (under NDA)"], ["What I did", "Wireframes, user research, visual system, imagery, developer handoff"]],
       stats: [],
       cta: ["Visit lovesigns.com", "https://lovesigns.com"]
     }
@@ -427,8 +427,8 @@
     const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
     const fitData = ` data-rest="${c.rest.join(",")}" data-fit="${(c.fit || [0, c.rest[3]]).join(",")}"`;
     return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}"${fitData} aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
-      <div class="card stage"><span class="sh">${media}</span>${arrow}${c.hook ? `<span class="hv-desc">${c.hook}${c.hm ? `<em>${c.hm}</em>` : ""}</span>` : ""}</div>
-      <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div></div></${tag}>`;
+      <div class="card stage"><span class="sh">${media}</span>${arrow}</div>
+      <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div>${c.hook ? `<span class="cap-h">${c.hook}</span>` : ""}</div></${tag}>`;
   }
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">

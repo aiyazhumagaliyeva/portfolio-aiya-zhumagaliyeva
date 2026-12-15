@@ -1060,3 +1060,12 @@ html[data-site-theme="dark"] main .cs-panel.t-orderly { --acc: #8fa6d6; }
 @media (min-width: 761px) { .hb .tile .hv-desc { top: calc(42 * var(--k)); left: calc(42 * var(--k)); right: auto; width: 70%; max-width: none; } }
 /* hover text: in between (32 from the edges), full width of the card */
 @media (min-width: 761px) { .hb .tile .hv-desc { top: calc(32 * var(--k)); left: calc(32 * var(--k)); right: calc(32 * var(--k)); width: auto; max-width: none; } }
+/* home cards: hover text removed again (Dec 15) — the one-liner sits under the title, always visible; hover = the original zoom */
+.hb .tile .hv-desc { display: none !important; }
+@media (min-width: 761px) {
+  .hb .tile:hover .m, .hb .tile:focus-visible .m { transform: var(--hv); }
+  .hb .cap { flex-direction: column; align-items: stretch; gap: calc(6 * var(--k)); }
+  .hb .cap-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .hb .cap-h { font-family: var(--helv); font-size: calc(16.56 * var(--tk)); line-height: 1.38; color: #6e6e73; max-width: none; }
+  html[data-site-theme="dark"] .hb .cap-h { color: rgba(255,255,255,.6); }
+}
