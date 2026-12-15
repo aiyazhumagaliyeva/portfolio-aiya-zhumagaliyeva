@@ -185,7 +185,7 @@
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
       { mgap: 10, items: [["assets/oki-poses60.webp", 728.4, 305.5, {}], ["assets/oki-bible.webp", 435.6, 305.5, {}]] },
       { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
-      { items: [["assets/oki-quote.png", 1174, 306, {}]] },
+      { items: [["assets/oki-quote.png", 1174, 360, {}]] },
       { t: `<p class="press">In the press: <a href="https://www.aa.com.tr/en/asia-pacific/kazakhstan-s-aleem-language-app-tops-duolingo-in-central-asia-days-after-launch/3741612" target="_blank" rel="noopener">Anadolu Agency</a>, <a href="https://kz.kursiv.media/en/2025-11-10/engk-nknk-kazakhstan-developed-language-learning-app-on-its-way-to-outrank-duolingo/" target="_blank" rel="noopener">Kursiv</a>, <a href="https://www.zakon.kz/stati/6497382-90-tysyach-polzovateley-za-tri-dnya-kak-kazakhstanskiy-startap-pokoryaet-EdTechindustriyu.html" target="_blank" rel="noopener">Zakon.kz</a>, <a href="https://digitalbusiness.kz/en/2025-12-17/kazakh-entrepreneurs-launch-aipowered-englishlearning-app-thats-hit-300-000-downloads/" target="_blank" rel="noopener">Digital Business</a></p>` },
       { t: `<h2>What I learned</h2><p>It was my first job, on a small startup team. I learned to work on my own, find problems and fix them without waiting to be asked, and move through feedback fast. Next time I would set up the brand guide much earlier.</p>` }
     ]},
@@ -245,7 +245,7 @@
     const panel = nums ? `<figure class="cs-panel t-${id}" style="--n:${c.stats.length}">${nums}</figure>` : "";
     const meta = `<dl class="cs-meta3">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
     // desktop: the numbers as a picture, as wide as the other pictures (phone keeps the 2 × 2 numbers)
-    const img = c.statsImg ? `<div class="mi cs-statimg" style="width:calc(${c.statsImg[1]} * var(--m));height:calc(${c.statsImg[2]} * var(--m))"><img class="fill" src="${c.statsImg[0]}" alt="${c.stats.map(([n, l]) => n + " " + l).join(", ")}"></div>` : "";
+    const img = c.statsImg ? `<div class="mi cs-statimg" style="width:calc(762 * var(--m));height:calc(${(c.statsImg[2] * 762 / c.statsImg[1]).toFixed(1)} * var(--m))"><img class="fill" src="${c.statsImg[0]}" alt="${c.stats.map(([n, l]) => n + " " + l).join(", ")}"></div>` : "";
     return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, img, cap: meta, link };
   }
   function introHTML(id) {   // phone: everything in one column
