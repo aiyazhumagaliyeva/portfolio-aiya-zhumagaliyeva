@@ -1069,3 +1069,59 @@ html[data-site-theme="dark"] main .cs-panel.t-orderly { --acc: #8fa6d6; }
   .hb .cap-h { font-family: var(--helv); font-size: calc(16.56 * var(--tk)); line-height: 1.38; color: #6e6e73; max-width: none; }
   html[data-site-theme="dark"] .hb .cap-h { color: rgba(255,255,255,.6); }
 }
+
+/* ===== ONE TYPE SYSTEM (Dec 15 audit) — every page uses the same 6 steps, Helvetica Neue only =====
+   desktop (--tk): title 26.8 bold · h2 20.2 bold · h3 18 bold · body 18 · small 16.56 · label 14.04
+   phone (--q):    title 22.5 bold · h2 18 bold   · h3 16 bold · body 16 · small 14.7  · label 12.5
+   colours: text #1d1d1f · secondary #6e6e73 (labels, captions, dates on the About list) — nothing else */
+@media (min-width: 761px) {
+  main .cs-head > h1 { font-family: var(--helv); font-weight: 700; font-size: calc(26.8 * var(--tk)); line-height: 1.2; }
+  main .cs-head > p { font-family: var(--helv); font-size: calc(18 * var(--tk)); }
+  main .cs-head > .cs-link { font-size: calc(14.04 * var(--tk)); }
+  .exp h2, .more h2 { font-size: calc(20.2 * var(--tk)); font-weight: 700; }
+  .job .jh h3 { font-size: calc(18 * var(--tk)); font-weight: 700; }
+  .job p:not(.when) { font-size: calc(18 * var(--tk)); line-height: 1.42; }
+  .job .when { font-size: calc(16.56 * var(--tk)); }
+  .show .caps span { font-size: calc(16.56 * var(--tk)); }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: calc(14.04 * var(--tk)); }
+  .pg-cap { font-size: calc(14.04 * var(--tk)); }
+}
+@media (max-width: 760px) {
+  .ph-head h1 { font-family: var(--helv); font-weight: 700; font-size: calc(22.5 * var(--q)); }
+  .ph-head p { font-family: var(--helv); font-size: calc(16 * var(--q)); }
+  .ph-exp h2, .more h2 { font-size: calc(18 * var(--q)); font-weight: 700; }
+  .ph-jobs .job h3 { font-size: calc(16 * var(--q)); font-weight: 700; }
+  .ph-jobs .job p:not(.when) { font-size: calc(16 * var(--q)); line-height: 1.42; }
+  .ph-jobs .job .when { font-size: calc(14.7 * var(--q)); }
+  .ph-txt p { font-size: calc(16 * var(--q)); }
+  .phb-intro, .phb-now { font-size: calc(16 * var(--q)); }
+  .phb-links a { font-size: calc(16 * var(--q)); }
+  .ph-cap { font-size: calc(14.7 * var(--q)); }
+  .phb-cap-h { font-size: calc(14.7 * var(--q)); }
+  .pg-cap { font-size: calc(12.5 * var(--q)); }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: calc(12.5 * var(--q)); }
+}
+html:not([data-site-theme="dark"]) :is(.cs-head > p, .ph-head p, .hb-intro a, .phb-intro a, .phb-links a, .txt a, .job a) { color: #1d1d1f; }
+html:not([data-site-theme="dark"]) :is(.job .when, .ph-jobs .job .when, .show .caps span, .ph-cap, .phb-cap-h, .pg-cap, main .cs-panel li span) { color: #6e6e73; }
+html[data-site-theme="dark"] :is(.job .when, .ph-jobs .job .when, .show .caps span, .ph-cap, .phb-cap-h, main .cs-panel li span) { color: rgba(255,255,255,.6); }
+/* type system: beat older, more specific rules */
+@media (min-width: 761px) {
+  html main.cs .cs-head > h1 { font-family: var(--helv); font-weight: 700; font-size: calc(26.8 * var(--tk)); }
+}
+@media (max-width: 760px) {
+  html main .phb-intro, html main .phb-now { font-size: calc(16 * var(--q)); }
+}
+html:not([data-site-theme="dark"]) main.cs .cs-head > p, html:not([data-site-theme="dark"]) .hb-intro a { color: #1d1d1f; }
+
+/* Experiments: arrow in the corner of items that are links; non-links open bigger on click (no hint text) */
+.pg-m { position: relative; }
+.pg-arrow { position: absolute; z-index: 2; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #1d1d1f;
+  display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.15); transition: transform .3s var(--ease); pointer-events: none; }
+.pg-arrow svg { width: 16px; height: 16px; }
+a.pg-item:hover .pg-arrow { transform: translate(2px, -2px); }
+.pg-zoom { cursor: zoom-in; }
+.zoom-hint { display: none !important; }
+@media (max-width: 760px) { .pg-arrow { top: 8px; right: 8px; width: 26px; height: 26px; } .pg-arrow svg { width: 14px; height: 14px; } }
+@media (min-width: 761px) { html main.cs .cs-head > h1 { font-size: calc(30 * var(--tu, var(--u))); } }
+@media (max-width: 760px) { html main .phb-cap-t, html main .phb-cap-s { font-size: calc(16 * var(--q)); } }
+html:not([data-site-theme="dark"]) :is(main.cs .cs-head > p, .hb-intro a, .phb-intro a, .phb-cap-t, .phb-links a) { color: #1d1d1f !important; }

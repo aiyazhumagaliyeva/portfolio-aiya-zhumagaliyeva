@@ -342,7 +342,9 @@
     const video = /\.mp4$/.test(src);
     const m = video ? `<video class="fill" src="${src}"poster="${poster || src.replace(/\.mp4$/, "-p.jpg")}" muted loop playsinline preload="none" data-auto></video>`
                     : `<img class="fill" src="${src}" alt="${cap}" loading="lazy">`;
-    const box = href ? `<div class="pg-m" style="aspect-ratio:533.3 / ${h}">${m}</div>` : `<div class="mi pg-m" style="aspect-ratio:533.3 / ${h}">${m}</div>`;
+    const arrow = `<span class="pg-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+    // links get an arrow in the corner; everything else opens bigger on click
+    const box = href ? `<div class="pg-m" style="aspect-ratio:533.3 / ${h}">${m}${arrow}</div>` : `<div class="mi pg-m pg-zoom" style="aspect-ratio:533.3 / ${h}">${m}</div>`;
     const inner = `${box}<span class="pg-cap">${cap}</span>`;
     const ext = href && href[0] !== "#" ? ' target="_blank" rel="noopener"' : "";   // case studies open here, other sites in a new tab
     return href ? `<a class="pg-item" href="${href}"${ext}>${inner}</a>` : `<div class="pg-item">${inner}</div>`;
@@ -606,7 +608,11 @@
   $("#zoom-close").addEventListener("click", closeZoom);
   addEventListener("resize", () => { if (!zoom.hidden) zFit(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !zoom.hidden) closeZoom(); });
-  // click-to-zoom on case study pictures removed (Dec 15)
+  // click-to-zoom: only on Experiments items that are not links (case study pictures don't zoom)
+  app.addEventListener("click", (e) => {
+    const el = e.target.closest(".pg-zoom img, .pg-zoom video"); if (!el) return;
+    openZoom(el.currentSrc || el.src, el.tagName === "VIDEO");
+  });
   // home cards: on hover, fit the picture fully in the space under the hover text (measured live, so it never overlaps at any width)
   const fitHover = (t) => {
     const card = t.querySelector(".card"), d = t.querySelector(".hv-desc"), m = t.querySelector(".m");
