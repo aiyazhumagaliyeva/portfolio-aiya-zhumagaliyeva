@@ -100,13 +100,6 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
         ["assets/orderly-weekly.mp4", 486, 709, { v: 1, c: PH_C, r: TOP20 }], ["assets/orderly-group-event.mp4", 454, 709, { v: 1, c: [140.39, 131.2, -22.63, -15.6], r: TOP20 }]] },
       { t: "<h2>Testing</h2><p>In user testing, the old blocky layout was confusing. People had a hard time with the hierarchy of the today schedule and said it was a lot. So I reduced the amount of info on sight.</p>" },
       { mgap: 0, items: [["assets/or-old1.webp", 603.3, 474, {}], ["assets/or-old2.webp", 624.8, 474, { ml: -54.1 }]] },
-      // TO DO (Dec 15): second round of testing — Aiya runs it with ~5 people, then fills in the yellow parts and swaps the placeholders
-      { t: "<h2>Testing the new design</h2><p>I tested the new version with <span class=\"todo\">5 international students</span>. Each person did 3 tasks: <span class=\"todo\">find a free time with a friend, send an invite, change the theme</span>. <span class=\"todo\">4 of 5</span> finished everything without help.</p>" },
-      { ph: "Placeholder: photo or screen recording of one test session" },
-      { t: "<h3><span class=\"todo\">1. People missed the “Suggested for you” card</span></h3><p><span class=\"todo\">What I changed, in one sentence.</span></p>" },
-      { ph: "Placeholder: before / after of fix 1" },
-      { t: "<h3><span class=\"todo\">2. Second problem people had</span></h3><p><span class=\"todo\">What I changed, in one sentence.</span></p>" },
-      { ph: "Placeholder: before / after of fix 2" },
       { t: "<h2>What I learned</h2><p>This project was my first end-to-end app design. I learned how much real users shape the product. My first idea seemed more like time management, but talking to the target audience turned it into an app about staying connected.</p>" }
     ]},
     // Common Ground (Figma "common ground open"): same layout as Orderly — 762 text column, wide pictures
@@ -443,8 +436,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
-      <p class="hb-pos">Product designer. I start with research and build what I design.</p>
-      <p class="hb-intro">From <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC.</p>
+      <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
       <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a></nav>
     </aside>

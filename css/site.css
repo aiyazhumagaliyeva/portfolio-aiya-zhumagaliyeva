@@ -1151,18 +1151,3 @@ a.pg-item[href*="all-water-llc"] .pg-arrow { color: #fff; }
   .cs-intro .cs-meta3 > div { flex: 0 1 auto; min-width: 0; }
 }
 @media (min-width: 761px) { .cs-intro .cs-meta3 { gap: 1.2em; } }
-/* home positioning line (Dec 15 try): one big sentence first, then where she's from, then what she's exploring */
-.hb-pos, .phb-pos { margin: 0; font-family: var(--helv); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: #1d1d1f; text-wrap: balance; }
-html[data-site-theme="dark"] :is(.hb-pos, .phb-pos) { color: var(--fg); }
-@media (min-width: 761px) {
-  .hb-side > .hb-pos { position: static; flex: none; margin: calc(27 * var(--tk)) 0 0 1px; font-size: calc(24 * var(--tk)); width: 100%; }
-  .hb-side > .hb-intro { margin-top: calc(14 * var(--tk)); }
-  .hb .hb-side > .hb-now { margin-top: calc(14 * var(--tk)); }
-}
-@media (max-width: 760px) {
-  .phb-pos { margin-top: calc(35 * var(--q)); font-size: calc(24 * var(--q)); width: calc(338 * var(--q)); }
-  html main .phb-intro { margin-top: calc(12 * var(--q)); }
-}
-/* positioning line uses the "title" step of the type system (same as case study titles) */
-@media (min-width: 761px) { .hb-side > .hb-pos { font-size: calc(26.8 * var(--tk)); font-weight: 700; } }
-@media (max-width: 760px) { .phb-pos { font-size: calc(22.5 * var(--q)); font-weight: 700; } }
