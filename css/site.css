@@ -1056,3 +1056,5 @@ html[data-site-theme="dark"] main .cs-panel.t-orderly { --acc: #8fa6d6; }
 }
 /* hover text: shorter lines (about 40 characters) */
 @media (min-width: 761px) { .hb .tile .hv-desc { max-width: 22em; } }
+/* hover text: sits deeper in the card, lines run 70% of the card width */
+@media (min-width: 761px) { .hb .tile .hv-desc { top: calc(42 * var(--k)); left: calc(42 * var(--k)); right: auto; width: 70%; max-width: none; } }
