@@ -907,51 +907,51 @@ main .cs-head > .cs-link { font-family: var(--helv); font-size: calc(20 * var(--
   .cs-pmeta dd { font-size: 15px; }
 }
 /* Oki + Orderly numbers: no box inside the box — numbers sit straight on the picture, split by thin lines */
-:is(.t-aleem, .t-orderly) { padding: calc(64 * var(--m)) calc(56 * var(--m)); }
-:is(.t-aleem, .t-orderly) li { background: none; border-radius: 0; min-height: 0; padding: 0 0 0 calc(28 * var(--m)); justify-content: flex-start; border-left: 1px solid var(--pl); }
-:is(.t-aleem, .t-orderly) li:first-child { padding-left: 0; border-left: 0; }
-:is(.t-aleem, .t-orderly) b { font-size: calc(72 * var(--m)); }
+:is(.t-aleem, .t-orderly, .t-commonground) { padding: calc(64 * var(--m)) calc(56 * var(--m)); }
+:is(.t-aleem, .t-orderly, .t-commonground) li { background: none; border-radius: 0; min-height: 0; padding: 0 0 0 calc(28 * var(--m)); justify-content: flex-start; border-left: 1px solid var(--pl); }
+:is(.t-aleem, .t-orderly, .t-commonground) li:first-child { padding-left: 0; border-left: 0; }
+:is(.t-aleem, .t-orderly, .t-commonground) b { font-size: calc(72 * var(--m)); }
 .t-orderly li { color: #2b3a5c; }
 .t-orderly span { color: rgba(43,58,92,.7); }
 @media (max-width: 760px) {
-  :is(.t-aleem, .t-orderly) { padding: 24px 20px; }
-  :is(.t-aleem, .t-orderly) ul { row-gap: 22px; }
-  :is(.t-aleem, .t-orderly) li { padding: 0 0 0 14px; }
-  :is(.t-aleem, .t-orderly) li:nth-child(odd) { padding-left: 0; border-left: 0; }
-  :is(.t-aleem, .t-orderly) b { font-size: 34px; }
+  :is(.t-aleem, .t-orderly, .t-commonground) { padding: 24px 20px; }
+  :is(.t-aleem, .t-orderly, .t-commonground) ul { row-gap: 22px; }
+  :is(.t-aleem, .t-orderly, .t-commonground) li { padding: 0 0 0 14px; }
+  :is(.t-aleem, .t-orderly, .t-commonground) li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  :is(.t-aleem, .t-orderly, .t-commonground) b { font-size: 34px; }
   .t-orderly ul:has(li:nth-child(3):last-child) li:last-child { padding-left: 0; border-left: 0; }
 }
 /* Oki + Orderly numbers: plain text in the page's own type, no coloured panel — sits in the text column between two thin lines */
-.cs-panel:is(.t-aleem, .t-orderly) { background: none; width: calc(762 * var(--m)); border-radius: 0; padding: calc(28 * var(--m)) 0; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); }
-:is(.t-aleem, .t-orderly) li, :is(.t-aleem, .t-orderly) li:first-child { padding: 0; border-left: 0; gap: calc(6 * var(--m)); color: #1d1d1f; }
-.cs-panel:is(.t-aleem, .t-orderly) b, .t-aleem li:nth-child(even) b { font-size: calc(32 * var(--tk, var(--m))); font-weight: 400; letter-spacing: 0; line-height: 1.1; color: #1d1d1f; }
-.cs-panel:is(.t-aleem, .t-orderly) span { font-size: calc(15 * var(--tk, var(--m))); color: #6e6e73; }
+.cs-panel:is(.t-aleem, .t-orderly, .t-commonground) { background: none; width: calc(762 * var(--m)); border-radius: 0; padding: calc(28 * var(--m)) 0; border-top: 1px solid rgba(0,0,0,.12); border-bottom: 1px solid rgba(0,0,0,.12); }
+:is(.t-aleem, .t-orderly, .t-commonground) li, :is(.t-aleem, .t-orderly, .t-commonground) li:first-child { padding: 0; border-left: 0; gap: calc(6 * var(--m)); color: #1d1d1f; }
+.cs-panel:is(.t-aleem, .t-orderly, .t-commonground) b, .t-aleem li:nth-child(even) b { font-size: calc(32 * var(--tk, var(--m))); font-weight: 400; letter-spacing: 0; line-height: 1.1; color: #1d1d1f; }
+.cs-panel:is(.t-aleem, .t-orderly, .t-commonground) span { font-size: calc(15 * var(--tk, var(--m))); color: #6e6e73; }
 @media (max-width: 760px) {
-  .cs-panel:is(.t-aleem, .t-orderly) { width: 100%; padding: 18px 0; }
-  .cs-panel:is(.t-aleem, .t-orderly) b, .t-aleem li:nth-child(even) b { font-size: 26px; }
-  .cs-panel:is(.t-aleem, .t-orderly) span { font-size: 13px; }
+  .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) { width: 100%; padding: 18px 0; }
+  .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) b, .t-aleem li:nth-child(even) b { font-size: 26px; }
+  .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) span { font-size: 13px; }
 }
-html[data-site-theme="dark"] .cs-panel:is(.t-aleem, .t-orderly) { border-color: rgba(255,255,255,.14); }
+html[data-site-theme="dark"] .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) { border-color: rgba(255,255,255,.14); }
 /* Oki + Orderly numbers, spec-sheet style: big plain figures, each under its own thin dark rule, small grey label */
-main .cs-panel:is(.t-aleem, .t-orderly) { border: 0; padding: 0; }
-main .cs-panel:is(.t-aleem, .t-orderly) ul { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: calc(28 * var(--m)); margin: 0; padding: 0; list-style: none; }
-main .cs-panel:is(.t-aleem, .t-orderly) li { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: calc(10 * var(--m)); padding: calc(16 * var(--m)) 0 0; border: 0; border-top: 1px solid #1d1d1f; background: none; min-height: 0; }
-main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: calc(52 * var(--tk, var(--m))); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: #1d1d1f; white-space: nowrap; }
-main .cs-panel:is(.t-aleem, .t-orderly) li span { font-size: calc(15 * var(--tk, var(--m))); line-height: 1.35; color: #6e6e73; }
-html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li { border-top-color: rgba(255,255,255,.6); }
-html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { color: var(--fg); }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) { border: 0; padding: 0; }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) ul { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: calc(28 * var(--m)); margin: 0; padding: 0; list-style: none; }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: calc(10 * var(--m)); padding: calc(16 * var(--m)) 0 0; border: 0; border-top: 1px solid #1d1d1f; background: none; min-height: 0; }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { font-size: calc(52 * var(--tk, var(--m))); font-weight: 500; letter-spacing: -0.03em; line-height: 1; color: #1d1d1f; white-space: nowrap; }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: calc(15 * var(--tk, var(--m))); line-height: 1.35; color: #6e6e73; }
+html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { border-top-color: rgba(255,255,255,.6); }
+html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { color: var(--fg); }
 @media (max-width: 760px) {
-  main .cs-panel:is(.t-aleem, .t-orderly) ul { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
-  main .cs-panel:is(.t-aleem, .t-orderly) li { padding: 12px 0 0; border-top: 1px solid #1d1d1f; gap: 6px; }
-  main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: 34px; }
-  main .cs-panel:is(.t-aleem, .t-orderly) li span { font-size: 13px; }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) ul { grid-template-columns: 1fr 1fr; gap: 24px 20px; }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { padding: 12px 0 0; border-top: 1px solid #1d1d1f; gap: 6px; }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { font-size: 34px; }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: 13px; }
 }
 /* Oki + Orderly numbers: figure on top, a coloured rule under it, grey label below; numbers in the app's own colour */
 .t-aleem { --acc: #ff7a1a; } .t-orderly { --acc: #2b3a5c; }
-main .cs-panel:is(.t-aleem, .t-orderly) li, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li { padding: 0; border-top: 0; }
-main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { align-self: stretch; color: var(--acc); padding-bottom: calc(16 * var(--m)); border-bottom: 2px solid var(--acc); }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { padding: 0; border-top: 0; }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { align-self: stretch; color: var(--acc); padding-bottom: calc(16 * var(--m)); border-bottom: 2px solid var(--acc); }
 html[data-site-theme="dark"] main .cs-panel.t-orderly li b { color: #8fa6d6; border-bottom-color: #8fa6d6; }
-@media (max-width: 760px) { main .cs-panel:is(.t-aleem, .t-orderly) li { padding: 0; border-top: 0; } main .cs-panel:is(.t-aleem, .t-orderly) li b { padding-bottom: 10px; } }
+@media (max-width: 760px) { main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { padding: 0; border-top: 0; } main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { padding-bottom: 10px; } }
 /* ===== v6: role / context / tools under the number picture, 3 easy columns ===== */
 .cs-intro .cs-meta3 { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4em; }
 .cs-meta3 dt { font-size: .78em; color: #6e6e73; margin-bottom: .3em; }
@@ -970,13 +970,20 @@ html[data-site-theme="dark"] main .cs-panel.t-orderly li b { color: #8fa6d6; bor
 /* numbers always fit their column: size follows the row width (never wider than its column) */
 .cs-panel ul { container-type: inline-size; }
 .cs-panel li { min-width: 0; }
-main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: min(calc(52 * var(--tk, var(--m))), calc(26cqi / var(--n, 4))); }
-.cs-panel.t-commonground b { font-size: min(calc(76 * var(--m)), calc(26cqi / var(--n, 4))); }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { font-size: min(calc(52 * var(--tk, var(--m))), calc(26cqi / var(--n, 4))); }
 @media (max-width: 760px) {
-  main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: min(34px, 12cqi); }
-  .cs-panel.t-commonground b { font-size: min(40px, 12cqi); }
+  main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li b { font-size: min(34px, 12cqi); }
 }
 .cs-statimg { max-width: 100%; } .cs-statimg img { cursor: default; }
 /* Oki quote picture: as wide as the other pictures, not the text */
 @media (min-width: 761px) { .mi:has(> img[src*="oki-quote"]) { width: calc(1174 * var(--m)) !important; height: calc(420.8 * var(--m)) !important; max-width: none; } }
 
+/* Common Ground numbers: same layout as Oki / Orderly, underline in the sticky-note colors */
+main .cs-panel.t-commonground { background: none; border-radius: 0; }
+main .cs-panel.t-commonground li { aspect-ratio: auto; box-shadow: none; transform: none; background: none !important; }
+main .cs-panel.t-commonground li b, html[data-site-theme="dark"] main .cs-panel.t-commonground li b { color: #1d1d1f; border-bottom: 4px solid var(--acc); }
+html[data-site-theme="dark"] main .cs-panel.t-commonground li b { color: var(--fg); }
+main .cs-panel.t-commonground li:nth-child(1) { --acc: #f5c518; }
+main .cs-panel.t-commonground li:nth-child(2) { --acc: #f28bb0; }
+main .cs-panel.t-commonground li:nth-child(3) { --acc: #7fcf73; }
+main .cs-panel.t-commonground li:nth-child(4) { --acc: #8c9eff; }
