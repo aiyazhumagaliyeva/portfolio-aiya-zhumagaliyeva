@@ -976,3 +976,4 @@ main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main 
   main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: min(34px, 12cqi); }
   .cs-panel.t-commonground b { font-size: min(40px, 12cqi); }
 }
+.cs-statimg { max-width: 100%; } .cs-statimg img { cursor: default; }

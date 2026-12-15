@@ -181,7 +181,7 @@
       { t: `<h2>Joining before launch</h2><p>I joined Oki before launch as the first designer on a small startup team. I worked straight with the Founder and Co-Founder: I proposed directions, took their feedback, and changed things fast until we locked the character.</p>` },
       { items: [["assets/oki-compA.webp", 1174, 471.8, {}]] },
       { t: `<h2>Shipping it in the product</h2><p>The mascot grew into the app's whole visual system: UI elements, the lesson maps, an animated daily statistics screen and the app icon. I rebuilt him as vectors in Illustrator so he worked at every screen size.</p>` },
-      { mgap: 10, items: [["assets/oki-map.webp", 575.2, 395.9, {}], ["assets/oki-daily.webp", 588.8, 395.9, {}]] },
+      { mgap: 120, items: [["assets/oki-ph-map.png", 374.1, 820, {}], ["assets/oki-ph-daily.png", 390.8, 820, {}]] },
       { t: `<h2>Handing off to developers</h2><p>I organized 150+ elements and 60 poses on a shared Figma page and wrote a character bible, so the UI team and developers could extend assets on their own.</p>` },
       { mgap: 10, items: [["assets/oki-poses60.webp", 728.4, 305.5, {}], ["assets/oki-bible.webp", 435.6, 305.5, {}]] },
       { items: [["assets/oki-appstore.webp", 1174, 630.1, { r: "20px" }]] },   // placeholder from the-tech.kz (App Store listing) — swap for her own #1 chart screenshot
@@ -214,6 +214,7 @@
       problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
       meta: [["Role", `UX research and design ${TD("(solo?)")}`], ["Context", "UX class, Parsons"], ["Tools", TD("Figma")]],
       stats: [["4", "student interviews"], ["13–14h", "time difference to home"], ["3", "key insights"]],
+      statsImg: ["assets/or-stats.png", 1174, 159],
       cta: null
     },
     aleem: {
@@ -221,6 +222,7 @@
       lead: `Oki is a Kazakh AI app for learning English. I was the first designer on a small startup team before launch, working straight with the two founders, the UI team and developers.`,
       meta: [["Role", "First designer: mascot, illustration system, UI elements, app icon"], ["Team", "2 founders, the UI team and developers"], ["Tools", "Procreate, Adobe Illustrator, Figma"]],
       stats: [["#1", "App Store Education in 5 countries"], ["3 days", "to rank above Duolingo"], ["300K+", "downloads by Dec 2025"], ["150+", "assets shipped"]],
+      statsImg: ["assets/oki-stats.png", 1174, 185],
       cta: ["See Oki", "https://oki.team"]
     },
     lovesigns: {
@@ -241,7 +243,9 @@
     const nums = c.stats && c.stats.length ? `<ul>${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : "";
     const panel = nums ? `<figure class="cs-panel t-${id}" style="--n:${c.stats.length}">${nums}</figure>` : "";
     const meta = `<dl class="cs-meta3">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, cap: meta, link };
+    // desktop: the numbers as a picture, as wide as the other pictures (phone keeps the 2 × 2 numbers)
+    const img = c.statsImg ? `<div class="mi cs-statimg" style="width:calc(${c.statsImg[1]} * var(--m));height:calc(${c.statsImg[2]} * var(--m))"><img class="fill" src="${c.statsImg[0]}" alt="${c.stats.map(([n, l]) => n + " " + l).join(", ")}"></div>` : "";
+    return { lead: `<p class="cs-lead">${c.lead}</p>`, panel, img, cap: meta, link };
   }
   function introHTML(id) {   // phone: everything in one column
     const p = introParts(id); if (!p) return "";
@@ -283,7 +287,7 @@
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
     return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK(id)}</header>
-      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
+      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.img ? `<div class="show">${p.img}</div>` : p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
       ${footHTML()}</main>`;
   }
 
