@@ -154,11 +154,7 @@
           st.vx *= o.friction ?? 0.86;
         }
         if (o.group) {
-          // when the cursor has left them alone for a while, they slowly wander back to their spot
-          if (this.landed && performance.now() - (o.group.lastFlee || 0) > 2500) {
-            const off = o.x - st.x;
-            if (Math.abs(off) > 60) st.vx += Math.sign(off) * Math.min(Math.abs(off), 900) * 5 * dt;
-          }
+          // (no pull back to a spot: they stay where they land)
           // a few passes so piles settle without apples sinking into each other or the walls
           for (let pass = 0; pass < 3; pass++) {
             collide();

@@ -1151,3 +1151,7 @@ a.pg-item[href*="all-water-llc"] .pg-arrow { color: #fff; }
   .cs-intro .cs-meta3 > div { flex: 0 1 auto; min-width: 0; }
 }
 @media (min-width: 761px) { .cs-intro .cs-meta3 { gap: 1.2em; } }
+
+/* sky apples wiggle only as an idle hint at the start (JS adds .wiggle, removes it for good at the first touch) */
+.hb-hero .apple-face { animation: none; }
+.hb-hero.wiggle .apple-face { animation: appleWiggle 3s ease-in-out infinite; }

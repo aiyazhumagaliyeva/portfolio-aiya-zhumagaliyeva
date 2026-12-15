@@ -464,14 +464,23 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   }), { threshold: [0, 0.4] });
   /* Safari can refuse play() on page load (for example in Low Power Mode) or call it before the video is ready.
      So: retry when the video can play, and again on the first tap / key / scroll-wheel on the page. */
+  /* Pictures first, videos after: a video only starts once the pictures on screen have loaded (or after 2.5 s),
+     so on a slow connection the page doesn't sit empty while videos download. */
+  let vidGate = Promise.resolve();
+  const makeGate = (root) => {
+    const vis = [...root.querySelectorAll("img")].filter((i) => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight * 1.2 && !i.complete; });
+    vidGate = Promise.race([Promise.all(vis.map((i) => new Promise((r) => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))),
+                            new Promise((r) => setTimeout(r, 2500))]);
+  };
   function tryPlay(v) {
+    if (!v.dataset.gated) { v.dataset.gated = 1; vidGate.then(() => v.dataset.want && tryPlay(v)); return; }
     v.muted = true;
     const p = v.play();
     if (p) p.catch(() => { if (v.readyState < 3) v.addEventListener("canplay", () => v.dataset.want && v.play().catch(() => {}), { once: true }); });
   }
   const kick = () => document.querySelectorAll("video[data-want]").forEach((v) => { if (v.paused) tryPlay(v); });
   ["pointerdown", "keydown", "touchstart", "wheel"].forEach((t) => addEventListener(t, kick, { passive: true }));
-  const watchVideos = (root) => root.querySelectorAll("video[data-auto]").forEach((v) => { v.muted = true; vidIO.observe(v); });
+  const watchVideos = (root) => { makeGate(root); root.querySelectorAll("video[data-auto]").forEach((v) => { v.muted = true; vidIO.observe(v); }); };
 
   /* ---------- Frame units + skies + apples ---------- */
   function setFrameUnits(root) {
