@@ -967,3 +967,12 @@ html[data-site-theme="dark"] main .cs-panel.t-orderly li b { color: #8fa6d6; bor
     opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease), transform .3s var(--ease); pointer-events: none; }
   .hb .tile:hover .hv-desc, .hb .tile:focus-visible .hv-desc { opacity: 1; transform: none; }
 }
+/* numbers always fit their column: size follows the row width (never wider than its column) */
+.cs-panel ul { container-type: inline-size; }
+.cs-panel li { min-width: 0; }
+main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: min(calc(52 * var(--tk, var(--m))), calc(26cqi / var(--n, 4))); }
+.cs-panel.t-commonground b { font-size: min(calc(76 * var(--m)), calc(26cqi / var(--n, 4))); }
+@media (max-width: 760px) {
+  main .cs-panel:is(.t-aleem, .t-orderly) li b, html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly) li b { font-size: min(34px, 12cqi); }
+  .cs-panel.t-commonground b { font-size: min(40px, 12cqi); }
+}
