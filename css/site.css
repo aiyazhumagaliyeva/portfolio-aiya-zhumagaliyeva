@@ -984,3 +984,28 @@ main .cs-panel.t-commonground { background: none; border-radius: 0; --acc: #f5bf
 main .cs-panel.t-commonground li { aspect-ratio: auto; box-shadow: none; transform: none; background: none !important; }
 main .cs-panel.t-commonground li b, html[data-site-theme="dark"] main .cs-panel.t-commonground li b { color: #1d1d1f; border-bottom: 2px solid var(--acc); }
 html[data-site-theme="dark"] main .cs-panel.t-commonground li b { color: var(--fg); }
+
+/* home cards, hover v2 (after danielamuntyan.com): plain text at the top of the card, the picture slides down to make room.
+   No box, no blur, no shadow. Line 1 = what it is (grey sans), line 2 = role (small italic serif). */
+@media (min-width: 761px) {
+  .hb .tile .hv-desc { top: calc(26 * var(--k)); bottom: auto; left: calc(28 * var(--k)); right: calc(28 * var(--k));
+    padding: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+    font-size: calc(15 * var(--tk)); line-height: 1.4; color: #6e6e73; text-wrap: pretty;
+    transform: translateY(calc(-6 * var(--k))); transition: opacity .35s var(--ease) .05s, transform .45s var(--ease); }
+  .hb .tile .hv-desc em { display: block; margin-top: calc(6 * var(--k)); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: calc(14 * var(--tk)); color: #a1a1a6; }
+  .hb .tile:hover .m, .hb .tile:focus-visible .m { transform: translateY(calc(70 * var(--k))); }
+  html[data-site-theme="dark"] .hb .tile .hv-desc { color: rgba(255,255,255,.62); }
+  html[data-site-theme="dark"] .hb .tile .hv-desc em { color: rgba(255,255,255,.4); }
+}
+/* Orderly numbers: same logic as Common Ground — figure in black ink, the app's navy only on the line, same figure size as the other pages */
+main .cs-panel.t-orderly li b { color: #1d1d1f; border-bottom: 2px solid var(--acc); font-size: min(calc(38 * var(--tk, var(--m))), calc(26cqi / 4)); }
+@media (min-width: 761px) { main .cs-panel.t-orderly li span { white-space: nowrap; font-size: calc(16 * var(--tk, var(--m))); } }
+html[data-site-theme="dark"] main .cs-panel.t-orderly li b { color: var(--fg); border-bottom-color: #8fa6d6; }
+@media (max-width: 760px) { main .cs-panel.t-orderly li b { font-size: min(34px, 12cqi); } }
+/* number labels easier to read (Apple spec-sheet style): bigger, darker grey, more space under the line */
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li { gap: calc(14 * var(--m)); }
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: calc(17 * var(--tk, var(--m))); line-height: 1.4; color: #424245; }
+html[data-site-theme="dark"] main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { color: rgba(255,255,255,.72); }
+@media (max-width: 760px) { main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { font-size: 15px; } }
+/* labels: no single word left alone on the last line */
+main .cs-panel:is(.t-aleem, .t-orderly, .t-commonground) li span { text-wrap: balance; }

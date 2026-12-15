@@ -213,8 +213,8 @@
       hook: `Time zones decide when international students can call home.`,
       lead: `Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.`,
       problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
-      meta: [["Role", `UX research and design ${TD("(solo?)")}`], ["Context", "UX class, Parsons"], ["Tools", TD("Figma")]],
-      stats: [["4", "student interviews"], ["13–14h", "time difference to home"], ["3", "key insights"]],
+      meta: [["Role", "Solo: UX research and design"], ["Context", "UX class, Parsons"], ["Tools", "Figma, Google Docs, Granola AI"]],
+      stats: [["4", "students interviewed"], ["14 hrs", "time difference with home"], ["3", "key insights"]],
       statsImg: ["assets/or-stats.png", 1174, 162.5],
       cta: null
     },
@@ -403,13 +403,13 @@
      behind them and the screens stay untouched. */
   const BS = [556.5, 503];
   const B_CARDS = [
-    { id: "commonground", title: "Common Ground", scope: "2026", hook: "A live map of anonymous “I wish I could…” notes. Research, design and code.", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", mask: "assets/cg-card-mask.png", video: true,
+    { id: "commonground", title: "Common Ground", scope: "2026", hm: "Senior thesis · Parsons", hook: "A live map of anonymous “I wish I could…” notes. Research, design and code.", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", mask: "assets/cg-card-mask.png", video: true,
       rest: [38.25, 106.3, 480, 290.4], hover: [23.85, 97.6, 508.8, 307.8] },
-    { id: "orderly", title: "Orderly", scope: "2025", hook: "An app that helps international students keep in touch across time zones. Research and UX.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
+    { id: "orderly", title: "Orderly", scope: "2025", hm: "UX class · Parsons", hook: "An app that helps international students keep in touch across time zones. Research and UX.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
       rest: [69.9, -51.5, 416.7, 605.3], hover: [57.4, -69.7, 441.7, 641.6] },
-    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", src: "assets/aleem-card.webp", hook: "First designer at a startup whose AI English app hit #1 in Central Asia. Worked with founders and developers.",
+    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", hm: "Founding designer · Oki", src: "assets/aleem-card.webp", hook: "First designer at a startup whose AI English app hit #1 in Central Asia. Worked with founders and developers.",
       rest: [76.5, 65.3, 403.5, 372.4], hover: [66.4, 56, 423.7, 391] },
-    { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site. UX research, wireframes, visual system.",
+    { id: "lovesigns", title: "LoveSigns", scope: "2026", hm: "Product design intern · Maxworld", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site. UX research, wireframes, visual system.",
       rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] }
   ];
   function bCardHTML(c) {
@@ -422,7 +422,7 @@
     const href = c.noLink ? "" : c.href ? ` href="${c.href}" target="_blank" rel="noopener"` : ` href="#${c.id}"`;
     const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
     return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}" aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
-      <div class="card stage"><span class="sh">${media}</span>${arrow}${c.hook ? `<span class="hv-desc">${c.hook}</span>` : ""}</div>
+      <div class="card stage"><span class="sh">${media}</span>${arrow}${c.hook ? `<span class="hv-desc">${c.hook}${c.hm ? `<em>${c.hm}</em>` : ""}</span>` : ""}</div>
       <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div></div></${tag}>`;
   }
   const HOME_B = `<main data-page="home" class="home hb">
