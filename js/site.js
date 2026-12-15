@@ -20,6 +20,7 @@
   setUnits();
   const px = (n) => `calc(${n} * var(--u))`, mx = (n) => `calc(${n} * var(--m))`;
 
+  const RESUME = null;   // TODO: put the PDF in assets/ and write "assets/resume.pdf" here
   const LINKS = {
     linkedin: "https://www.linkedin.com/in/aiya-zhumagaliyeva",
     github: "https://github.com/aiyazhumagaliyeva",
@@ -78,9 +79,8 @@
   const CASES = {
     // new layout (Figma "new" page): 762 text column, wide 1174 media, Helvetica
     orderly: { title: "Orderly", when: "September - December 2025", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
-      { t: "<p>Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.</p>" },
       { items: [["assets/or-quotes.webp", 1174, 574, {}]] },
-      { t: "<p>Orderly lets you change the theme and set your first language, so the app feels more personal. It was made to test the hypothesis that apps feel unfriendly because of visual complexity and language barriers.</p>" },
+      { t: "<h2>The app</h2><p>Orderly lets you change the theme and set your first language, so the app feels more personal. It was made to test the hypothesis that apps feel unfriendly because of visual complexity and language barriers.</p>" },
       { items: [["assets/or-themes.webp", 1174, 734, {}]] },
       { t: "<p>The app allows you to put in multiple time zones, so you can at a glance see when to call your loved ones.</p>" },
       { items: [["assets/or-zones.mp4", 1174, 530, { v: 1, poster: "assets/or-zones-poster.webp", fit: "fill" }]] },
@@ -88,23 +88,24 @@
       { items: [["assets/or-gcal.webp", 1174, 871, {}]] },
       { t: "<p>Orderly also suggests when to meet up. Because it can see your and your friend’s calendars, it knows when you’re both free and where your events are. When you’re both free and nearby, the app suggests a time and place to meet, and writes the message for you.</p>" },
       { items: [["assets/or-suggest.mp4", 1174, 871, { v: 1, poster: "assets/or-suggest-poster.webp", fit: "fill" }]] },
-      { t: "<p>Process</p><p>I started with time management: how might we help students organize their time and manage personal and school life in one place?</p>" },
+      { t: "<h2>Process</h2><p>I started with time management: how might we help students organize their time and manage personal and school life in one place?</p>" },
       { items: [["assets/or-motion.mp4", 1174, 465.2, { v: 1, poster: "assets/or-motion-poster.webp" }]] },
-      { t: "<p>Research<br>I interviewed 4 international students studying in New York, ages 18–21, about daily life, family back home, and the tools they use to stay in touch with family and friends.</p>" },
+      { t: "<h2>Research</h2><p>I interviewed 4 international students studying in New York, ages 18–21, about daily life, family back home, and the tools they use to stay in touch with family and friends.</p>" },
       { items: [["assets/or-wire.webp", 1174, 509.7, {}]] },
       { t: "<p>A few things kept coming up across the interviews:</p><p>Staying close takes a lot of effort. In New York you don’t see the same people every day, so friendships only last if you actively keep them going.<br>Time zones restrict when international students can call home. One student calls her family only in a small window because of a 13–14 hour difference, another said her mom’s most common text is “Are you asleep?”</p><p>The tools they use right now don’t help much. Notion feels too complex to set up, and Apple Calendar shows too little to connect with someone. As one student put it, there should be a “golden middle.”</p>" },
       { items: [["assets/or-affinity.webp", 1174, 815.5, { r: "20px" }]] },
       { mgap: 0, items: [["assets/or-old1.webp", 603.3, 474, {}], ["assets/or-old2.webp", 624.8, 474, { ml: -54.1 }]] },
-      { t: "<p>The shift<br>The interviews showed the bigger problem wasn’t time management, it was staying in touch with friends nearby and family far away.</p>" },
+      { t: "<h2>The shift</h2><p>The interviews showed the bigger problem wasn’t time management, it was staying in touch with friends nearby and family far away.</p>" },
       { caps: ["Solo event creation", "Group event creation"], gap: 321, items: [
         ["assets/orderly-weekly.mp4", 486, 709, { v: 1, c: PH_C, r: TOP20 }], ["assets/orderly-group-event.mp4", 454, 709, { v: 1, c: [140.39, 131.2, -22.63, -15.6], r: TOP20 }]] },
-      { t: "<p>This project was my first end-to-end app design. I learned how much real users shape the product. My first idea seemed more like time management, but talking to the target audience turned it into an app about staying connected.</p>" }
+      { t: "<h2>Testing</h2><p><span class=\"todo\">[Test the prototype with about 5 people from your target group. Give each one a task, like “find when you can call your mom this week” or “plan coffee with a friend”, and watch without helping. Write what confused them, what you changed, and show before → after. Same format as the 3 fixes in Common Ground.]</span></p>" },
+      { ph: "Placeholder: before → after screens for the 1–3 biggest changes from testing" },
+      { t: "<h2>What I learned</h2><p>This project was my first end-to-end app design. I learned how much real users shape the product. My first idea seemed more like time management, but talking to the target audience turned it into an app about staying connected.</p>" }
     ]},
     // Common Ground (Figma "common ground open"): same layout as Orderly — 762 text column, wide pictures
     commonground: { title: "Common Ground", when: "November 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
-      { t: "<p><a href=\"https://aiyazhumagaliyeva.github.io/common-ground/\" target=\"_blank\" rel=\"noopener\">Common Ground</a> is a digital participatory project that connects people who are going through complicated periods of life. It is built around the prompt “I wish I could…”.</p>" },
       { items: [["assets/cg-hero.mp4", 1218, 666.9, { v: 1, poster: "assets/cg-hero-poster.webp", ml: -36 }]] },
-      { t: "<p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>" },
+      { t: "<h2>How it works</h2><p>In Common Ground, people can leave a note, respond to a note, or browse through the submitted responses and maybe relate to them.</p>" },
       { items: [["assets/cg-notes.mp4", 1236, 437.2, { v: 1, poster: "assets/cg-notes-poster.webp" }]] },
       { t: "<p>“I wish I could” is a prompt that is simple enough to have something to say but also relatable enough for very different people to find something for themselves there.</p>" },
       { items: [["assets/cg-bag.mp4", 1256, 635.9, { v: 1, poster: "assets/cg-bag-poster.webp" }]] },
@@ -120,25 +121,25 @@
       { items: [["assets/cg-responses.mp4", 1276, 789.5, { v: 1, poster: "assets/cg-responses-poster.webp" }]] },
       { t: "<p>You can also respond to a note through a QR code. The responses appear on the edge of the note you responded to, and you can click between them or move around to clearly see each one.</p>" },
       { items: [["assets/cg-scan.mp4", 1256, 632.7, { v: 1, poster: "assets/cg-scan-poster.webp" }]] },
-      { t: "<p>Process</p><p>I started this project curious about how people interact with digital media. After a lot of ideation, my question went from how people interact with the web to how they interact with each other through it. Could I build a platform that doesn't just study people, but also gives them a space to express themselves?</p>" },
+      { t: "<h2>Process</h2><p>I started this project curious about how people interact with digital media. After a lot of ideation, my question went from how people interact with the web to how they interact with each other through it. Could I build a platform that doesn't just study people, but also gives them a space to express themselves?</p>" },
       { items: [["assets/cg-process.webp", 1256, 647, {}]] },
       { t: "<p>I decided that writing notes on physical paper would bring back the human aspect to the digital. I bought 2,400 sticky notes and asked people around me to finish the sentence “I wish I could…”. After writing, they were asked to flip the note over and put it in a closed bag, so the answers were anonymous. These notes became the first ones on the map.</p>" },
       { items: [["assets/cg-paper.webp", 1256, 647, {}]] },
       { t: "<p>My hypothesis was that most people have thoughts and worries they don't feel comfortable sharing, even with loved ones. To test it, I ran a survey and got 37 responses.</p>" },
       { items: [["assets/cg-survey.webp", 1173, 565, {}]] },
       { t: "<p>After the survey, I concluded that people carry the same worries but don't share them, so each person ends up feeling alone.</p>" },
-      { t: "<p>Testing</p><p>I watched 10 people add a note without any help from me, and used Clarity heatmaps to see where they got stuck. Three problems came up again and again.</p>" },
-      { t: "<p>1. Taking a photo of the note<br>I added a frame on the camera screen to show where the note should go. It made things more confusing, so I removed it and only kept the pre-filled “I wish I could…”. The website also rejects photos that aren’t notes.</p>" },
+      { t: "<h2>Testing</h2><p>I watched 10 people add a note without any help from me, and used Clarity heatmaps to see where they got stuck. Three problems came up again and again.</p>" },
+      { t: "<h3>1. Taking a photo of the note</h3><p>I added a frame on the camera screen to show where the note should go. It made things more confusing, so I removed it and only kept the pre-filled “I wish I could…”. The website also rejects photos that aren’t notes.</p>" },
       { items: [["assets/cg-test-camera.webp", 1174, 650, { r: "20px" }]] },
-      { t: "<p>2. Nothing happened after scanning<br>After scanning the QR code, the instructions page stayed open until you closed it yourself, so people didn’t know if it worked. Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>" },
+      { t: "<h3>2. Nothing happened after scanning</h3><p>After scanning the QR code, the instructions page stayed open until you closed it yourself, so people didn’t know if it worked. Now the page closes on its own, says “Phone connected”, and you watch your note fly in.</p>" },
       { items: [["assets/cg-test-scan.mp4", 1174, 430, { v: 1, poster: "assets/cg-test-scan-poster.webp", r: "20px" }]] },
-      { t: "<p>3. Getting lost on the map<br>Dragging moved the map 5 times faster than people’s hands, so it slid away from the notes. Now the map follows your hand and only turns around its center.</p>" },
+      { t: "<h3>3. Getting lost on the map</h3><p>Dragging moved the map 5 times faster than people’s hands, so it slid away from the notes. Now the map follows your hand and only turns around its center.</p>" },
       { items: [["assets/cg-test-map.mp4", 1174, 430, { v: 1, poster: "assets/cg-test-map-poster.webp", r: "20px" }]] },
       { t: "<p>Most testers were people I know. Next I want to test with strangers through a poster and social campaign.</p>" },
       { items: [["assets/cg-stats.webp", 1221, 357, {}]] },
-      { t: "<p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>" },
+      { t: "<h2>Results</h2><p>So far there are 96 notes on the map. 81 of them I collected around school, and 15 were sent online through the website. 11 groups formed on their own, and 61 of the 96 notes (64%) are in a group.</p>" },
       { items: [["assets/cg-opening.mp4", 1253, 704.8, { v: 1, poster: "assets/cg-opening-poster.webp" }]] },
-      { t: "<p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear to someone seeing it for the first time.</p>" }
+      { t: "<h2>What I learned</h2><p>I learned a lot about working with people and code. It was very interesting to understand how things are built and how all the parts connect, from the phone to the map. I also learned to look closely at how people read and understand things. What I thought was clear, like taking a photo of a note, was not clear to someone seeing it for the first time.</p>" }
     ]},
     powerpoints: { title: "PowerPoints", when: "April 2025", v2: { head: 872, col: 872, gap: 53, cls: "pp" }, blocks: [
       { t: "<p>Long hours of studying and working can leave students physically exhausted and mentally drained. Between all-nighters, demanding deadlines, and hours spent at a desk, pain and fatigue often build up in different parts of the body. But what if we could move that discomfort somewhere else, or share it with someone else? PowerPoints explores this possibility through a speculative app that allows users to track, redistribute, and transfer physical energy and pain within their bodies and between other people.</p>" },
@@ -172,7 +173,89 @@
       { grid: 30, rows: [   // 2 × 2, the same 30 px gap across and down
         [["assets/open-backspread.jpg", 474.5, 332.32, { r: "30px" }], ["assets/open-spiral.jpg", 474.5, 332.32, { r: "30px" }]],
         [["assets/open-canned.jpg", 474.5, 332.32, { c: [102.17, 109.65, -1.18, -3.63], r: "30px" }], ["assets/open-bag.jpg", 474.5, 332.32, { r: "30px" }]]] }
+    ]},
+    // NEW (draft): short Aleem page — placeholders show what to add
+    aleem: { title: "Aleem", when: "August 2025 - May 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
+      { items: [["assets/pg-oki.webp", 820, 756.8, {}]] },
+      { t: `<h2>Designing Aleem</h2><p>${"<span class=\"todo\">[Why a cat? What did the team ask for? Show 2–3 early directions you tried and say in one line why you picked this one.]</span>"}</p>` },
+      { ph: "Placeholder: early sketches → final Aleem (3–4 sketches in a row, final on the right)" },
+      { t: `<h2>How he reacts</h2><p><span class="todo">[Aleem changes his face when you get an answer right, get it wrong, keep a streak, or come back after a break. One sentence on why the reactions matter for learning.]</span></p>` },
+      { ph: "Placeholder: expression sheet — right answer, wrong answer, streak, waiting, sleeping (one row of 5)" },
+      { t: `<h2>Illustration system</h2><p><span class="todo">[The avatar outfits, the map, the streets and objects: what rules did you set (line, color, shapes) so anyone on the team could add new ones?]</span></p>` },
+      { ph: "Placeholder: illustration rules — color palette, line weight, 4–6 example objects from the map" },
+      { t: `<h2>Social reels</h2><p><span class="todo">[What were the reels for, how many did you make, and how did they do? A view count or follower number helps here.]</span></p>` },
+      { ph: "Placeholder: 2–3 reel stills or a short reel video (muted, loops)" },
+      { t: `<h2>Results</h2><p>The app hit #1 in the App Store Education category across five Central Asian countries and ranked above Duolingo within three days. It had 300,000+ downloads by December 2025.</p>` },
+      { t: `<h2>What I learned</h2><p><span class="todo">[It was your first job, on a small team, working mostly on your own. What did that teach you?]</span></p>` }
+    ]},
+    // NEW (draft): short LoveSigns page — only use screenshots of the public site
+    lovesigns: { title: "LoveSigns", when: "February - August 2026", v2: { head: 762, col: 762, gap: 40, cls: "or" }, end: false, blocks: [
+      { items: [["assets/lovesigns-card.webp", 1174, 730.4, {}]] },
+      { t: `<h2>Research</h2><p>I used AI agents to run extended research that informed product decisions. <span class="todo">[What did you look into, what did you find, and what did it change in the design? 2–3 findings.]</span></p>` },
+      { ph: "Placeholder: research board or 2–3 key findings as simple cards" },
+      { t: `<h2>Wireframes</h2><p><span class="todo">[How is the site structured? Which page was the hardest to figure out and why?]</span></p>` },
+      { ph: "Placeholder: wireframes of the home page and one report page, side by side" },
+      { t: `<h2>Visual system</h2><p>I designed the full visual system and all the imagery on the site. <span class="todo">[One line on the idea behind the look: why black, pink and the planet imagery?]</span></p>` },
+      { ph: "Placeholder: colors, type, and 4–6 pieces of site imagery" },
+      { t: `<h2>Final site</h2><p><span class="todo">[One line on what's live now.]</span></p>` },
+      { ph: "Placeholder: 3 screenshots of the live site — home, a report page, and the phone version" },
+      { t: `<h2>What I learned</h2><p><span class="todo">[Being the only designer, handing off to developers: what would you do differently?]</span></p>` }
     ]}
+  };
+
+  /* ---------- First screen of a case study: what it is, the problem, my role, key numbers, a link to try it.
+     <span class="todo">…</span> = a draft or a guess for Aiya to check / replace (yellow on the page). ---------- */
+  const TD = (s) => `<span class="todo">${s}</span>`;
+  const INTROS = {
+    commonground: {
+      lead: `Common Ground is a digital participatory project that connects people who are going through complicated periods of life. It is built around the prompt “I wish I could…”.`,
+      problem: `Most people carry the same worries but don't share them, even with loved ones, so each person ends up feeling alone.`,
+      meta: [["Role", `Research, design and code ${TD("(solo?)")}`], ["Context", "Senior thesis, Parsons"], ["Tools", `${TD("Figma, JavaScript,")} Google Sheets, Microsoft Clarity`]],
+      stats: [["37", "survey responses"], ["10", "people tested"], ["3", "problems fixed"], ["96", "notes on the map"]],
+      cta: ["Try it live", "https://aiyazhumagaliyeva.github.io/common-ground/"]
+    },
+    orderly: {
+      lead: `Orderly helps busy international students and young professionals stay in touch with loved ones across time zones.`,
+      problem: `Time zones and busy schedules make it hard to stay close to family far away and friends nearby.`,
+      meta: [["Role", `UX research and design ${TD("(solo?)")}`], ["Context", "UX class, Parsons"], ["Tools", TD("Figma")]],
+      stats: [["4", "student interviews"], ["13–14h", "time difference to call home"], ["3", "things that kept coming up"]],
+      cta: [TD("Add the Figma prototype link"), null]
+    },
+    aleem: {
+      lead: `Aleem is the mascot of Oki, an AI app that helps people in Central Asia learn English. I designed him, the illustration system around him, and the app's social reels.`,
+      label: "The goal",
+      problem: TD(`[What was the goal? For example: make practicing English feel friendly, so people come back every day.]`),
+      meta: [["Role", "Illustrator, mascot design"], ["Team", `Small startup team ${TD("[how many people?]")}`], ["Tools", TD("[Procreate? Illustrator? After Effects?]")]],
+      stats: [["#1", "App Store Education, 5 countries"], ["3 days", "to rank above Duolingo"], ["300K+", "downloads by Dec 2025"]],
+      cta: ["See Oki", "https://oki.team"]
+    },
+    lovesigns: {
+      lead: `LoveSigns is an astrology site about love and relationships. I was the only designer at Maxworld Inc. and took it from concept to developer handoff.`,
+      label: "The brief",
+      problem: TD(`[What was the brief? Who is the site for, and what did the old version / the client get wrong?]`),
+      meta: [["Role", "Product design intern, sole designer"], ["Company", "Maxworld Inc."], ["Tools", TD("[Figma? AI tools you used for research and imagery?]")]],
+      stats: [["1", "designer (me)"], ["Concept → handoff", "wireframes, UX research, visual system"], ["Live", "lovesigns.com"]],
+      cta: ["Visit lovesigns.com", "https://lovesigns.com"]
+    }
+  };
+  const EXT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function introHTML(id) {
+    const c = INTROS[id]; if (!c) return "";
+    const cta = c.cta ? (c.cta[1] ? `<a class="cs-cta" href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]}${EXT}</a>` : `<span class="cs-cta off">${c.cta[0]}</span>`) : "";
+    return `<section class="cs-intro">
+      <p class="cs-lead">${c.lead}</p>
+      <p class="cs-problem"><b>${c.label || "The problem"}</b>${c.problem}</p>
+      <dl class="cs-meta">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      <ul class="cs-stats">${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>
+      ${cta}</section>`;
+  }
+  window.CS_INTRO = introHTML;
+  // phone: build a page from the desktop blocks (used for the new pages that have no phone version yet)
+  window.PH_FROM_DESK = (id) => {
+    const c = CASES[id]; if (!c) return null;
+    const parts = c.blocks.map((b) => b.ph ? `<div class="ph-box">${b.ph}</div>` : b.t ? `<div class="ph-txt">${b.t}</div>`
+      : b.items ? b.items.map(([src, w, h, o]) => window.PH_ITEM([src, 354, h * 354 / w, o])).join("") : "");
+    return { title: c.title, when: c.when, body: [`<div class="ph-stack" style="gap:calc(40 * var(--p))">${parts.join("")}</div>`] };
   };
 
   function itemHTML([src, w, h, o]) {
@@ -198,15 +281,15 @@
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
     return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p></header>
-      <div class="col${c.start ? " start" : ""}">${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
+      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? `<div class="txt">${introHTML(id)}</div>` : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
       ${footHTML()}</main>`;
   }
 
   const BIO = `<p>My name is Aiya.<br>I'm a product designer and a senior at Parsons in NYC. I was born and raised in <a href="https://www.google.com/search?q=almaty%2C+kazakhstan" target="_blank" rel="noopener">Almaty, Kazakhstan,</a> where I grew up painting and exploring the world through art, from still lifes and portraits to sculptures and <a href="https://aiyapaints.cargo.site/" target="_blank" rel="noopener">human-size oil paintings</a>.</p>
         <p>When I came to <a href="https://www.newschool.edu/parsons/" target="_blank" rel="noopener">Parsons</a>, design changed the way I think about creativity and became my way to contribute to the world around me. I've painted for loved ones, designed brand assets for local companies, and worked on UX projects. Now I start with research, build what I design, and focus on how people interact with each other and AI.</p>`;
   const JOBS = [
-    ["Product Designer at Maxworld Inc.", "February - August 2026", `At Maxworld Inc., I was the sole designer on a web project. I led wireframing, visual direction, and user research for <a href="https://lovesigns.com" target="_blank" rel="noopener">Lovesigns.com</a>, from concept to developer handoff, and designed the full visual system and all site imagery. While working, I conducted extended research using AI agents to inform product decisions.`],
-    ["Product Designer at Oki (Aleem)", "August 2025 - May 2026", `I designed <a href="https://oki.team" target="_blank" rel="noopener">“Aleem,”</a> the mascot of an AI English-learning app that hit #1 in the App Store Education category across five Central Asian countries, surpassing Duolingo in ranking within three days; 300,000+ downloads by December 2025.`],
+    ["Product Design Intern at Maxworld Inc.", "February - August 2026", `At Maxworld Inc., I was the sole designer on a web project. I led wireframing, visual direction, and user research for <a href="#lovesigns">Lovesigns.com</a>, from concept to developer handoff, and designed the full visual system and all site imagery. While working, I conducted extended research using AI agents to inform product decisions.`],
+    ["Illustrator at Oki (Aleem)", "August 2025 - May 2026", `I designed <a href="#aleem">“Aleem,”</a> the mascot of an AI English-learning app that hit #1 in the App Store Education category across five Central Asian countries, surpassing Duolingo in ranking within three days; 300,000+ downloads by December 2025.`],
     ["Brand Designer at Energo University", "December 2024", "I designed a merchandise collection for a 5,000+ student campus, drawing on Kazakh ornamental patterns, nomadic architecture, and traditional musical instruments. The collection now regularly appears in student-generated social media content and is worn by students on campus."]
   ].map(([t, d, x]) => `<div class="job"><div class="jh"><h3>${t}</h3><p class="when">${d}</p></div><p>${x}</p></div>`).join("");
   // TRY: "Outside of work" — Aiya fills these in (gray = placeholder)
@@ -221,7 +304,8 @@
     `<div class="more-row"><h3>${t}</h3><ul>${xs.map((x) => `<li${x[0] === "[" ? ' class="todo"' : ""}>${x}</li>`).join("")}</ul></div>`).join("")}</div></section>`;
   const MORE_ON = false;   // "Outside of work" — hidden until it is filled in
   window.ABOUT_MORE = MORE_ON ? MORE_HTML : "";
-  const ABOUT_LINKS = `<p class="ab-links"><a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${LINKS.github}" target="_blank" rel="noopener">GitHub</a><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${LINKS.email}">Email</a></p>`;
+  const RESUME_LINK = RESUME ? `<a href="${RESUME}" target="_blank" rel="noopener">Resume</a>` : `<span class="todo">Resume (add the PDF)</span>`; window.RESUME_LINK = RESUME_LINK;
+  const ABOUT_LINKS = `<p class="ab-links"><a href="${LINKS.email}">reachaiya@gmail.com</a>${RESUME_LINK}<a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${LINKS.github}" target="_blank" rel="noopener">GitHub</a><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a></p>`;
   window.ABOUT_LINKS = ABOUT_LINKS;
   const ABOUT = `<main class="ab" data-page="about">${BACK}
     <div class="ab-top"></div>
@@ -243,10 +327,11 @@
     ["assets/ati-fade-2.mp4", 396.9, 1, "After the Image, Parsons, Fall 2025", null],
     ["assets/arch-apples.mp4", 370.6, 1, "Apples are from Almaty, Side Project, 2026", "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/", "assets/arch-apples.jpg"],
     ["assets/arch-change.mp4", 305, 2, "Change, Parsons, Spring 2024", "https://aiyazhumagaliyeva.github.io/change/index.html", "assets/arch-change.jpg"],
-    ["assets/arch-oki.webp", 522, 0, "Mascot design, Oki (Aleem), 2026"],
+    ["assets/arch-oki.webp", 522, 0, "Mascot design, Oki (Aleem), 2026", "#aleem"],
     ["assets/arch-teatime.mp4", 533, 1, "Tea Time, Parsons, Fall 2026", null, "assets/arch-teatime.webp"],
     ["assets/open-book.mp4", 404, 2, "Open 10AM-8PM, Parsons, Fall 2026", null, "assets/open-book-poster.webp"],
-    ["assets/arch-jalgas.webp", 400, 0, "Jalgas, Parsons, Fall 2026"]
+    ["assets/arch-jalgas.webp", 400, 0, "Jalgas, Parsons, Fall 2026"],
+    ["assets/pp-card.png", 502.5, 2, "PowerPoints, Parsons, Spring 2025", "#powerpoints"]
   ];
   function playItem([src, h, , cap, href, poster]) {
     const video = /\.mp4$/.test(src);
@@ -312,13 +397,13 @@
      behind them and the screens stay untouched. */
   const BS = [556.5, 503];
   const B_CARDS = [
-    { id: "commonground", title: "Common Ground", scope: "2026", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", mask: "assets/cg-card-mask.png", video: true,
+    { id: "commonground", title: "Common Ground", scope: "2026", hook: "A live map of anonymous “I wish I could…” notes. Research, design and code.", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", mask: "assets/cg-card-mask.png", video: true,
       rest: [38.25, 106.3, 480, 290.4], hover: [23.85, 97.6, 508.8, 307.8] },
-    { id: "orderly", title: "Orderly", scope: "2025", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
+    { id: "orderly", title: "Orderly", scope: "2025", hook: "An app that helps international students keep in touch across time zones. Research and UX.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
       rest: [69.9, -51.5, 416.7, 605.3], hover: [57.4, -69.7, 441.7, 641.6] },
-    { id: "powerpoints", title: "PowerPoints", scope: "2025", src: "assets/pp-card.png", mask: "assets/pp-card-mask.png",
-      rest: [15.9, 1.7, 530.2, 499.6], hover: [0.15, -13.3, 562, 529.6] },
-    { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", href: "https://lovesigns.com",
+    { id: "aleem", title: "Aleem", scope: "2025–26", src: "assets/aleem-card.webp", hook: "The mascot of an AI English app that hit #1 in Central Asia. Illustration.",
+      rest: [76.5, 65.3, 403.5, 372.4], hover: [66.4, 56, 423.7, 391] },
+    { id: "lovesigns", title: "LoveSigns", scope: "2026", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site. UX research, wireframes, visual system.",
       rest: [38.25, 104.2, 480, 298.5], hover: [23.85, 95.3, 508.8, 316.4] }
   ];
   function bCardHTML(c) {
@@ -332,14 +417,14 @@
     const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
     return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}" aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
       <div class="card stage"><span class="sh">${media}</span>${arrow}</div>
-      <div class="cap"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div></${tag}>`;
+      <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div>${c.hook ? `<span class="cap-h">${c.hook}</span>` : ""}</div></${tag}>`;
   }
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
-      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a></nav>
+      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a><span class="hb-mail">reachaiya@gmail.com</span></nav>
     </aside>
     <div class="hb-col">
       <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">

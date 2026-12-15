@@ -748,3 +748,61 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
   .phb-links { position: static !important; inset: auto !important; transform: none !important; width: calc(361 * var(--q)); max-width: 100%; margin: calc(48 * var(--q)) auto calc(32 * var(--q)); display: flex; flex-wrap: wrap; gap: calc(8 * var(--q)) calc(20 * var(--q)); font-family: var(--helv); font-size: calc(17 * var(--q)); }
   .phb-links a { color: #000; text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
 }
+
+/* ===== Dec 15 (draft): case study first screen, section headings, card one-liners, contact ===== */
+/* yellow = a draft or guess for Aiya to check / replace */
+.todo { background: #fff3b0; color: #5c4a00; border-radius: 3px; padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* first screen */
+.cs-intro { display: flex; flex-direction: column; gap: 1.1em; font-family: var(--helv); }
+.cs-intro p { margin: 0 !important; }
+.cs-lead { font-size: 1.22em; line-height: 1.3; color: #1d1d1f; }
+.cs-problem b { display: block; font-size: .78em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6e6e73; margin-bottom: .3em; }
+.cs-meta { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1em; padding: 1em 0; border-top: 1px solid rgba(0,0,0,.1); border-bottom: 1px solid rgba(0,0,0,.1); }
+.cs-meta div { min-width: 0; }
+.cs-meta dt { font-size: .78em; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6e6e73; margin-bottom: .3em; }
+.cs-meta dd { margin: 0; font-size: .9em; line-height: 1.35; }
+.cs-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 1em; }
+.cs-stats li { display: flex; flex-direction: column; gap: .2em; }
+.cs-stats b { font-size: 1.7em; font-weight: 500; line-height: 1.05; letter-spacing: -.01em; }
+.cs-stats span { font-size: .8em; line-height: 1.3; color: #6e6e73; }
+.cs-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: .4em; padding: .55em 1em; border-radius: 999px; background: #1d1d1f; color: #fff !important; text-decoration: none !important; font-size: .9em; transition: background .25s; }
+.cs-cta svg { width: 1em; height: 1em; }
+.cs-cta:hover { background: #ff0006; }
+.cs-cta.off { background: none; padding: 0; }
+/* section headings: easy to skim, same small size family */
+.txt h2, .ph-txt h2 { margin: 1.6em 0 .55em; font-size: 1.12em; font-weight: 700; line-height: 1.25; }
+.txt h3, .ph-txt h3 { margin: 1.2em 0 .35em; font-size: 1em; font-weight: 700; line-height: 1.3; }
+.txt > h2:first-child, .ph-txt > h2:first-child, .txt > h3:first-child, .ph-txt > h3:first-child { margin-top: 0; }
+.txt p, .ph-txt p { line-height: 1.42; }
+.cs .txt p + p { margin-top: .9em; }
+@media (max-width: 760px) {
+  .ph-intro { align-self: stretch; }
+  .ph-intro .cs-meta { grid-template-columns: 1fr; gap: .7em; }
+  .ph-intro .cs-stats { grid-template-columns: 1fr 1fr; }
+  .ph-cs .ph-txt { font-size: calc(16 * var(--q)); }
+}
+/* home cards: title + year, then one line on who it's for and what I did */
+@media (min-width: 761px) {
+  .hb .cap { flex-direction: column; align-items: stretch; gap: calc(4 * var(--k)); }
+  .hb .cap-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .hb .cap-h { font-family: var(--helv); font-size: calc(15 * var(--tk)); line-height: 1.35; color: #6e6e73; max-width: 44ch; }
+}
+@media (max-width: 760px) {
+  .phb-cap { flex-direction: column; align-items: stretch; }
+  .phb-cap-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .phb-cap-h { font-family: var(--helv); font-size: calc(15 * var(--q)); line-height: 1.35; color: #6e6e73; }
+}
+/* intro text readable: near-black, the "right now" line in dark gray (both pass 4.5:1) */
+@media (min-width: 761px) {
+  html:not([data-site-theme="dark"]) .hb .hb-intro { color: #1d1d1f; }
+  html:not([data-site-theme="dark"]) .hb .hb-now { color: #6e6e73; }
+}
+@media (max-width: 760px) {
+  html:not([data-site-theme="dark"]) .phb-intro { color: #1d1d1f; }
+  html:not([data-site-theme="dark"]) .phb-now { color: #6e6e73; }
+}
+/* contact: the email address is visible, not only a mailto link */
+.hb-mail { font-family: var(--helv); font-size: calc(14 * var(--tk, var(--k))); color: #6e6e73; user-select: all; margin-top: calc(-6 * var(--k)); }
+.ab-links .todo, .phb-links .todo { text-decoration: none; }
+.ph-box { aspect-ratio: 1174 / 380; }
+.cs-lead { font-size: 1.12em; }
