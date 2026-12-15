@@ -221,7 +221,7 @@
     },
     aleem: {
       lead: `Oki (formerly Aleem) is a Kazakh AI app for learning English. I joined before launch to design its mascot, and the job grew into the app's whole illustration and visual system.`,
-      label: "The challenge",
+      label: "Challenge",
       problem: `Keeping the mascot consistent as the app grew, and more screens, features and people started using him.`,
       meta: [["Role", "First designer on the team: mascot, illustration system, UI elements, app icon"], ["Team", "Worked directly with the Founder and Co-Founder, the UI team and developers"], ["Tools", `Paper, Procreate, Adobe Illustrator, Figma ${TD("+ After Effects?")}`]],
       stats: [["#1", "App Store Education, 5 Central Asian countries"], ["300K+", "downloads by Dec 2025"], ["150+", "graphic elements in the system"], ["4M", "views on one reel"]],
@@ -237,15 +237,13 @@
     }
   };
   const EXT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  function introHTML(id) {
+  function introHTML(id) {   // quiet facts list: grey label on the left, text on the right, all one size
     const c = INTROS[id]; if (!c) return "";
-    const cta = c.cta ? (c.cta[1] ? `<a class="cs-cta" href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]}${EXT}</a>` : `<span class="cs-cta off">${c.cta[0]}</span>`) : "";
-    return `<section class="cs-intro">
-      <p class="cs-lead">${c.lead}</p>
-      <p class="cs-problem"><b>${c.label || "The problem"}</b>${c.problem}</p>
-      <dl class="cs-meta">${c.meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-      ${c.stats && c.stats.length ? `<ul class="cs-stats">${c.stats.map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join("")}</ul>` : ""}
-      ${cta}</section>`;
+    const rows = [[c.label || "Problem", c.problem], ...c.meta];
+    if (c.stats && c.stats.length) rows.push(["Numbers", c.stats.map(([n, l]) => `${n} ${l}`).join(" · ")]);
+    if (c.cta) rows.push(["Link", c.cta[1] ? `<a href="${c.cta[1]}" target="_blank" rel="noopener">${c.cta[0]}</a> ↗` : c.cta[0]]);
+    return `<section class="cs-intro"><p>${c.lead}</p>
+      <dl class="cs-facts">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>`;
   }
   window.CS_INTRO = introHTML;
   // phone: build a page from the desktop blocks (used for the new pages that have no phone version yet)

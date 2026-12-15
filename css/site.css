@@ -806,3 +806,16 @@ html:not([data-site-theme="dark"]) a.pg-item:hover .pg-cap { color: #1d1d1f; }
 .ab-links .todo, .phb-links .todo { text-decoration: none; }
 .ph-box { aspect-ratio: 1174 / 380; }
 .cs-lead { font-size: 1.12em; }
+/* first screen, v2: one text size, label left / text right (like the "Outside of work" list), no big numbers, no boxes */
+.cs-intro { display: block; font-family: var(--helv); font-size: 1em; }
+.cs-intro > p { margin: 0 0 1.6em !important; }
+.cs-facts { margin: 0; display: flex; flex-direction: column; gap: .55em; }
+.cs-facts > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 1em; }
+.cs-facts dt { color: #6e6e73; }
+.cs-facts dd { margin: 0; }
+.cs-facts a { text-decoration: underline; text-decoration-thickness: from-font; text-underline-position: from-font; }
+@media (max-width: 760px) {
+  .cs-facts { gap: .9em; }
+  .cs-facts > div { grid-template-columns: 1fr; gap: .1em; }
+}
+.cs-facts { line-height: 1.42; gap: .35em; } @media (max-width: 760px) { .cs-facts { gap: .8em; } }
