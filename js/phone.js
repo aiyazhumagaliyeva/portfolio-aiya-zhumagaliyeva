@@ -173,7 +173,8 @@
   window.PHB_HEAD = PHB_HEAD;
   window.PHONE_HOME_B = (links) => `<main data-page="home" class="ph phb home">
     ${PHB_HEAD}
-    <p class="phb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
+    <p class="phb-pos">Product designer. I start with research and build what I design.</p>
+      <p class="phb-intro">From <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC.</p>
     <p class="phb-now">Right now exploring how people interact with each other and AI.</p>
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
       ${window.PHONE_FOOT_B(links)}</div></main>`;
