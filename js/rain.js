@@ -47,7 +47,14 @@
       cv = document.createElement("canvas"); cv.className = "apple-rain";
       ctx = cv.getContext("2d");
 
-      addEventListener("resize", () => { if (cv && !cv.hidden) size(); });
+      // window resized while apples are on: new apple size + keep the same "full screen" amount (no extra spawning)
+      let rsT = 0;
+      addEventListener("resize", () => {
+        if (!cv || cv.hidden) return;
+        size();
+        for (const p of apples) { p.x = Math.max(R, Math.min(W - R, p.x)); if (!p.out && p.y > H - R) p.y = H - R; }
+        clearTimeout(rsT); rsT = setTimeout(() => { if (on) fill(); }, 150);
+      });
     }
     const host = document.querySelector("main.hb") || document.body;
     host.appendChild(cv);   // apples cover the side menu too…
@@ -60,11 +67,20 @@
       host.appendChild(f);
     }
     cv.hidden = false; size(); document.documentElement.classList.add("apples-on");
-    // enough apples to fill the screen (packed circles cover ~85% of the area)
-    toSpawn = Math.ceil((W * H) / (Math.PI * R * R) * 0.8) - apples.length; spawnT = 0;
     apples.forEach((a) => (a.out = false));
+    fill();
     on = true; last = 0;
     if (!raf) raf = requestAnimationFrame(step);
+  }
+  // enough apples to fill the screen (packed circles cover ~85% of the area); too many (window got smaller) → the top ones go
+  function fill() {
+    const target = Math.ceil((W * H) / (Math.PI * R * R) * 0.8), live = apples.filter((p) => !p.out);
+    if (live.length > target) {
+      const extra = new Set(live.sort((p, q) => p.y - q.y).slice(0, live.length - target));
+      apples = apples.filter((p) => !extra.has(p));
+      toSpawn = 0;
+    } else toSpawn = target - live.length;
+    spawnT = 0;
   }
   function stop() { document.documentElement.classList.remove("apples-on"); document.querySelectorAll(".theme-tog.float").forEach((f) => f.remove()); on = false; toSpawn = 0; apples.forEach((a) => { a.out = true; a.vy -= 200 + Math.random() * 300; }); }
 
@@ -151,5 +167,5 @@
     else if (cv) cv.hidden = true;
   }
 
-  window.APPLE_RAIN = { toggle() { on ? stop() : start(); return on; }, get on() { return on; }, stop };
+  window.APPLE_RAIN = { toggle() { on ? stop() : start(); return on; }, get on() { return on; }, get count() { return apples.length; }, stop };
 })();
