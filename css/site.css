@@ -1391,3 +1391,8 @@ main.cs:not(.sheet) > .xs-bar { display: none; }
 @media (max-width: 760px) { .xs-max { display: none !important; } }
 main.cs.sheet { padding-top: 0; }
 main.cs.sheet > .xs-bar { margin-bottom: calc(60 * var(--u)); }
+/* fade only inside the video itself, so its edge is fully invisible and the laptop is untouched */
+.xstage .xm.inset { -webkit-mask-origin: content-box; mask-origin: content-box; -webkit-mask-clip: content-box; mask-clip: content-box;
+  -webkit-mask: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%) content-box, linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%) content-box;
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%) content-box, linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%) content-box; mask-composite: intersect; }
+html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #80b0e6 !important; }
