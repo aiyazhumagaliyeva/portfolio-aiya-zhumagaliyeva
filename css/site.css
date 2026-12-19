@@ -1369,3 +1369,10 @@ html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: 
 .xstage .xm.inset { -webkit-mask: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%);
   -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
 html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #7eade4 !important; }
+/* case studies open as the same floating window as the experiments */
+@media (min-width: 761px) {
+  main.cs.sheet { --sx: max(56px, calc((100vw - 1180px) / 2)); --sy: max(40px, calc((100vh - 900px) / 2));
+    top: var(--sy); bottom: var(--sy); left: var(--sx); right: var(--sx); border-radius: 28px; overflow-y: auto; overscroll-behavior: contain;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.25), 0 0 0 .5px rgba(0,0,0,.06), inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.95); }
+  main.cs.sheet .sheet-x { top: calc(var(--sy) + 16px); right: calc(var(--sx) + 16px); }
+}

@@ -14,6 +14,7 @@
   .island { position: absolute; z-index: 3; left: 50%; top: 1.6%; width: 31%; height: 3.6%; transform: translateX(-50%); border-radius: 99px; background: #000; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
   canvas:active { cursor: grabbing; }
+  #c { pointer-events: none; }   /* the body: frosted, its edge melts (the face sits crisp on top) */
   .readout { position: absolute; z-index: 2; left: 0; right: 0; top: 9%; text-align: center; font-size: clamp(11px, 2vh, 17px); line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
   .side { grid-column: 3; justify-self: start; margin-left: 48px; display: grid; gap: 18px; max-width: 230px; font-size: 13px; color: #6e6e73; }
   .side b { display: block; font-weight: 500; color: #1d1d1f; margin-bottom: 4px; }
@@ -31,7 +32,7 @@
     <div class="screen">
       <div class="island"></div>
       <div class="readout"><div id="rb">Brightness: 100%</div><div id="rt">Tilt: 0°</div></div>
-      <canvas id="c"></canvas>
+      <canvas id="c"></canvas><canvas id="f"></canvas>
     </div>
   </div>
   <div class="side">
@@ -47,10 +48,10 @@
   const MAX_STRETCH = 80, RATIO = 372 / 428, BLUSH = [244, 169, 159];
   const demo = /demo/.test(location.search); if (demo) document.documentElement.classList.add("demo");
 
-  const cv = document.getElementById("c"), ctx = cv.getContext("2d"), phone = document.getElementById("phone");
+  const body = document.getElementById("c"), cv = document.getElementById("f"), ctx = body.getContext("2d"), fctx = cv.getContext("2d"), phone = document.getElementById("phone");
   const rb = document.getElementById("rb"), rt = document.getElementById("rt"), slider = document.getElementById("light");
   let W = 0, H = 0, dpr = 1, S = 1;   // S = screen points → css px (phone is 390pt wide)
-  function size() { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; S = W / 390; cv.width = W * dpr; cv.height = H * dpr; }
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; S = W / 390; cv.width = body.width = W * dpr; cv.height = body.height = H * dpr; }
   addEventListener("resize", size); size();
 
   // ===== sensors =====
@@ -115,29 +116,31 @@
       sqv += ((sqT - squash) * w0 * w0 - sqv * c) * h; squash += sqv * h; }
     eyeT += ((pressed ? 1 : 0) - eyeT) * Math.min(1, dt * 22);
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    const b = box(), Lw = b.w / S, Lh = b.h / S;   // draw in jelly points, scaled
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); fctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.clearRect(0, 0, W, H);
+    const b = box(), Lw = b.w / S, Lh = b.h / S;
+    body.style.filter = `blur(${(b.w * 0.032).toFixed(1)}px) saturate(1.08)`;
     const blend = (d, br) => d + (br - d) * light, shade = (sh, s, v) => hsv(hue + sh / 360, s, v);
     const bodyTop = shade(0, blend(.85, sat * .55), blend(.78, 1)), bodyBot = shade(0, blend(1, sat * .85), blend(.58, .97));
     const belly = shade(INNER_SHIFT, blend(1, sat * .75 + .12), blend(.85, 1)), topL = shade(INNER_SHIFT * 1.5, blend(.5, .12), 1), rim = shade(0, blend(.45, .2), 1), rimS = blend(1, .7);
     const ch = BLUSH.map((v) => v + (255 - v) * .45 * (1 - light)), dr = { x: pull.x * .35, y: pull.y * .35 };
-    ctx.save(); ctx.translate(b.x, b.y + b.h); ctx.scale(S * (1 + squash), S * (1 - squash)); ctx.translate(0, -Lh);
-    const path = shapePath(Lw, Lh);
-    // glow underneath
-    ctx.save(); ctx.translate(0, 12); ctx.shadowColor = rgba(bodyBot, .6); ctx.shadowBlur = 28 * S; ctx.fillStyle = rgba(bodyBot, .6); ctx.fill(path); ctx.restore();
+    const place = (c) => { c.save(); c.translate(b.x, b.y + b.h); c.scale(S * (1 + squash), S * (1 - squash)); c.translate(0, -Lh); };
+    // BODY (blurred as a whole by CSS, like frosted glass)
+    place(ctx); const path = shapePath(Lw, Lh);
     ctx.save(); ctx.clip(path);
     const g = ctx.createLinearGradient(0, 0, 0, Lh); g.addColorStop(0, rgba(bodyTop)); g.addColorStop(1, rgba(bodyBot)); ctx.fillStyle = g; ctx.fillRect(-200, -200, Lw + 400, Lh + 400);
-    softEllipse(Lw * .5 + dr.x, Lh * .62 + dr.y, Lw * .42, Lh * .25, belly, .95);
-    softEllipse(Lw * .5 + dr.x, Lh * .28 + dr.y, Lw * .4, Lh * .22, topL, blend(.75, 1));
-    ctx.save(); ctx.strokeStyle = rgba(rim, rimS * .6); ctx.lineWidth = Lw * .14; ctx.shadowColor = rgba(rim, rimS * .6); ctx.shadowBlur = Lw * .1 * S; ctx.stroke(path); ctx.restore();
-    for (const [ux, uy] of [[.1, .1], [.9, .1], [.1, .9], [.9, .9]]) softEllipse(ux * Lw, uy * Lh, Lw * .2, Lw * .2, rim, rimS * .8);
-    const hl = ctx.createLinearGradient(0, 0, 0, Lh / 2); hl.addColorStop(0, "rgba(255,255,255,.8)"); hl.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.save(); ctx.globalAlpha = .6; ctx.strokeStyle = hl; ctx.lineWidth = Lw * .024; ctx.stroke(path); ctx.restore();
-    for (const sd of [-1, 1]) softEllipse(Lw * (.5 + .323 * sd) + dr.x, Lh * .57 + dr.y, Lw * .0875, Lw * .0375, ch, .9);
-    // eyes
-    const ew = Lw * (.108 - .011 * eyeT), eh = Lw * (.215 - .188 * eyeT), gap = Lw * .254, ey = Lh * .406 + dr.y;
-    ctx.fillStyle = "#fff"; for (const sd of [-1, 1]) { const cx = Lw / 2 + dr.x + sd * gap / 2; ctx.beginPath(); ctx.roundRect(cx - ew / 2, ey - eh / 2, ew, eh, ew / 2); ctx.fill(); }
+    softEllipse(Lw * .5 + dr.x, Lh * .64 + dr.y, Lw * .44, Lh * .27, belly, .95);
+    softEllipse(Lw * .5 + dr.x, Lh * .26 + dr.y, Lw * .42, Lh * .24, topL, blend(.75, 1));
+    // soft light glowing in from the edges (no outline: a wide, very soft band)
+    ctx.save(); ctx.globalAlpha = rimS * .45; ctx.strokeStyle = rgba(rim); ctx.lineWidth = Lw * .16; ctx.filter = "none"; ctx.stroke(path); ctx.restore();
+    for (const [ux, uy] of [[.1, .1], [.9, .1], [.1, .9], [.9, .9]]) softEllipse(ux * Lw, uy * Lh, Lw * .2, Lw * .2, rim, rimS * .55);
     ctx.restore(); ctx.restore();
+    // FACE (crisp)
+    place(fctx);
+    for (const sd of [-1, 1]) { fctx.save(); fctx.filter = `blur(${(Lw * .012 * S).toFixed(1)}px)`; fctx.fillStyle = rgba(ch, .95); fctx.beginPath();
+      const cx = Lw * (.5 + .323 * sd) + dr.x, cy = Lh * .57 + dr.y, cw = Lw * .175, chh = Lw * .075; fctx.roundRect(cx - cw / 2, cy - chh / 2, cw, chh, chh / 2); fctx.fill(); fctx.restore(); }
+    const ew = Lw * (.108 - .011 * eyeT), eh = Lw * (.215 - .188 * eyeT), gap = Lw * .254, ey = Lh * .406 + dr.y;
+    fctx.fillStyle = "#fff"; for (const sd of [-1, 1]) { const cx = Lw / 2 + dr.x + sd * gap / 2; fctx.beginPath(); fctx.roundRect(cx - ew / 2, ey - eh / 2, ew, eh, ew / 2); fctx.fill(); }
+    fctx.restore();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
