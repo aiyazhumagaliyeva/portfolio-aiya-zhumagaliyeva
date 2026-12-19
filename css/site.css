@@ -1309,3 +1309,11 @@ main.xs.sheet { display: flex; flex-direction: column; overflow: hidden; }
   .phb-cap-row { display: none; }
   .phb-cap-h { color: #a1a1aa; }
 }
+/* bubble text regular weight; the hover line sits in the gap under the window instead of taking its own space */
+.pill, .pill b { font-weight: 400; }
+@media (min-width: 761px) {
+  .hb .tile { position: relative; gap: 0; }
+  .hb .tile .cap { position: absolute; left: 0; right: 0; top: calc(100% + 8px); min-height: 0; }
+  .hb .cards { row-gap: calc(60 * var(--k)); }
+  .hb .exp-cards { margin-top: calc(60 * var(--k)); row-gap: calc(60 * var(--k)); }
+}
