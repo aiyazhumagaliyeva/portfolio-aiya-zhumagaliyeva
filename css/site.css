@@ -1396,3 +1396,4 @@ main.cs.sheet > .xs-bar { margin-bottom: calc(60 * var(--u)); }
   -webkit-mask: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%) content-box, linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%) content-box;
   -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%) content-box, linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%) content-box; mask-composite: intersect; }
 html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #80b0e6 !important; }
+[data-card="x-jello"] .xm { mix-blend-mode: normal; }
