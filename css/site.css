@@ -1360,3 +1360,8 @@ html:not([data-site-theme="dark"]) :is([data-card] .card, [data-card] .phb-card,
 }
 @media (min-width: 761px) { main.xs.sheet .xs-stage.live { position: relative; background: #f5f5f7; box-shadow: none; } }
 @media (min-width: 761px) { main.xs.sheet .xs-stage.live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); pointer-events: none; } }
+/* All Water + Pomme: whole laptop fits inside the window, same size; All Water's window takes the video's own blue */
+.xstage .xm.inset { padding: 4% 5%; }
+html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #80afe5 !important; }
+[data-card="x-allwater"] .xm { mix-blend-mode: normal; }
+[data-card="x-jello"] .xm { mix-blend-mode: normal; } html:not([data-site-theme="dark"]) [data-card="x-jello"] .card { background: #f2f1f6 !important; }

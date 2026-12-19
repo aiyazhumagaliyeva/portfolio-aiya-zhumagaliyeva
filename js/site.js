@@ -476,11 +476,11 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   // [id, title, year, tile media, poster, opens: {live: URL} | {video: src} | {img: src} | {case: id}, info (her words), tile fit]
   const EXPS = [
     ["x-allwater", "All Water LLC", "2026", "assets/arch-allwater.mp4", "assets/arch-allwater-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/all-water-llc/", out: true },
-      "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026.", "", "A satirical water shop: 22 brands, one ingredient. How branding makes meaning."],
+      "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026.", "inset", "A satirical water shop: 22 brands, one ingredient. How branding makes meaning."],
     ["x-pomme", "Pomme", "2026", "assets/exp-pomme.mp4", "assets/exp-pomme-poster.jpg", { live: "pomme/index.html", link: "https://aiyazhumagaliyeva.github.io/POMME/" },
-      "Pomme is a productivity buddy that sits on your screen while you work. Log your tasks, check them off, and get things done with the little pomme! Pomme is French for apple.", "", "A focus timer and to-do list with a little apple that keeps you company. Try it here."],
-    ["x-jello", "Jello", "2026", "assets/jello-card.mp4", "assets/jello-card-poster.webp", { video: "assets/jello-card.mp4", link: "https://github.com/aiyazhumagaliyeva/jello" },
-      "A frosted jello blob on your phone that reacts when you tilt it and to the light around you.", "", "A frosted jello blob on your phone that reacts to tilt and light. Built in Swift."],
+      "Pomme is a productivity buddy that sits on your screen while you work. Log your tasks, check them off, and get things done with the little pomme! Pomme is French for apple.", "inset", "A focus timer and to-do list with a little apple that keeps you company. Try it here."],
+    ["x-jello", "Jello", "2026", "assets/jello-sim.mp4", "assets/jello-sim-poster.jpg", { live: "jello/index.html", link: "https://github.com/aiyazhumagaliyeva/jello" },
+      "A frosted jello blob on your phone that reacts when you tilt it and to the light around you.", "", "A jelly on your phone that stretches, and changes with tilt and light. Built in Swift. Try it here."],
     ["x-apples", "Apples are from Almaty", "2026", "assets/arch-apples.mp4", "assets/arch-apples.jpg", { live: "apples/index.html", link: "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/" },
       "A self-initiated project made to explore 3D media and creative coding. You can bounce the apple around the screen and read the phrase “Central Asia is considered the center of origin for apples due to the genetic variability in specimens there.”", "", "A 3D apple you can throw around the screen. Apples come from Central Asia. Try it here."]
     // kept out of the home page (Dec 19): PowerPoints (case study, page still exists), After the Image, Open 10AM-8PM, Change, Tea Time, Jalgas
@@ -514,17 +514,13 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       <div class="xs-stage${o.live ? " live" : ""}">${stage}</div></main>`;
   };
   // the live app is drawn at a laptop size (1280×800) and scaled down to fit the window, so it is never cut off
-  // the live app is drawn at laptop size (1280×800) and scaled to fit; the window shrinks around it so the margins stay even
+  // every live window is the same size (the full window); the app inside is scaled so at least 1280×780 of it shows, never cut off
   window.FIT_FRAMES = () => {
     document.querySelectorAll(".xs-stage.live").forEach((st) => {
-      const f = st.querySelector("iframe"), m = st.closest("main"); if (!f || !m) return;
-      if (innerWidth <= 760) { f.style.cssText = ""; m.style.cssText = ""; return; }
-      const W = 1280, H = 800, side = 14, bar = st.offsetTop || 64;
-      const sx = Math.max(56, (innerWidth - 1180) / 2), sy = Math.max(32, (innerHeight - 900) / 2);
-      const k = Math.min(1, (innerWidth - 2 * sx - 2 * side) / W, (innerHeight - 2 * sy - bar - side) / H);
-      const w = W * k + 2 * side, h = H * k + bar + side;
-      m.style.cssText = `left:${(innerWidth - w) / 2}px;right:auto;width:${w}px;top:${(innerHeight - h) / 2}px;bottom:auto;height:${h}px`;
-      f.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform:scale(${k});transform-origin:0 0`;
+      const f = st.querySelector("iframe"); if (!f) return;
+      if (innerWidth <= 760) { f.style.cssText = ""; return; }
+      const r = st.getBoundingClientRect(), k = Math.min(1, r.width / 1280, r.height / 780);
+      f.style.cssText = `position:absolute;left:0;top:0;width:${r.width / k}px;height:${r.height / k}px;transform:scale(${k});transform-origin:0 0`;
     });
   };
   addEventListener("resize", () => window.FIT_FRAMES());

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jello</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { margin: 0; height: 100%; background: #f2f1f6; font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; color: #1d1d1f; overflow: hidden; }
+  .stage { position: fixed; inset: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; perspective: 1400px; }
+  .phone { grid-column: 2; position: relative; height: min(88vh, 860px); aspect-ratio: 390 / 844; border-radius: 13.5% / 6.2%; background: #1b1b1d; padding: 2.6%;
+    box-shadow: 0 0 0 1.5px #3a3a3c inset, 0 40px 80px -30px rgba(40,30,80,.35), 0 12px 24px -12px rgba(0,0,0,.25); transition: transform .5s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 11.5% / 5.3%; background: #fff; overflow: hidden; }
+  .island { position: absolute; z-index: 3; left: 50%; top: 1.6%; width: 31%; height: 3.6%; transform: translateX(-50%); border-radius: 99px; background: #000; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .readout { position: absolute; z-index: 2; left: 0; right: 0; top: 9%; text-align: center; font-size: clamp(11px, 2vh, 17px); line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .side { grid-column: 3; justify-self: start; margin-left: 48px; display: grid; gap: 18px; max-width: 230px; font-size: 13px; color: #6e6e73; }
+  .side b { display: block; font-weight: 500; color: #1d1d1f; margin-bottom: 4px; }
+  input[type=range] { width: 100%; accent-color: #4d9bf6; }
+  .left { grid-column: 1; justify-self: end; margin-right: 48px; max-width: 220px; font-size: 13px; color: #6e6e73; }
+  .left h1 { font-size: 18px; font-weight: 600; color: #1d1d1f; margin: 0 0 6px; }
+  @media (max-width: 900px) { .side, .left { display: none; } }
+  .demo .side, .demo .left { display: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="left"><h1>Jello</h1>A jelly on your phone. Built in Swift for iPhone; this is a web copy of the same code so you can try it here.</div>
+  <div class="phone" id="phone">
+    <div class="screen">
+      <div class="island"></div>
+      <div class="readout"><div id="rb">Brightness: 100%</div><div id="rt">Tilt: 0°</div></div>
+      <canvas id="c"></canvas>
+    </div>
+  </div>
+  <div class="side">
+    <div><b>Pull it</b>Grab the jelly anywhere and drag. Tap it to see it smile.</div>
+    <div><b>Tilt it</b>Move your cursor around the phone. On iPhone it reads the tilt sensor.</div>
+    <div><b>Room light</b>On iPhone the front camera measures the room. Here, use the slider.<input id="light" type="range" min="0" max="100" value="100" aria-label="Room light"></div>
+  </div>
+</div>
+<script>
+(() => {
+  // ===== same numbers as the Swift app =====
+  const BASE_H = 0.589, BASE_S = 0.69, FULL_TILT = 0.45, COLOR_SMOOTH = 0.06, LIGHT_SMOOTH = 0.25, INNER_SHIFT = 40;
+  const MAX_STRETCH = 80, RATIO = 372 / 428, BLUSH = [244, 169, 159];
+  const demo = /demo/.test(location.search); if (demo) document.documentElement.classList.add("demo");
+
+  const cv = document.getElementById("c"), ctx = cv.getContext("2d"), phone = document.getElementById("phone");
+  const rb = document.getElementById("rb"), rt = document.getElementById("rt"), slider = document.getElementById("light");
+  let W = 0, H = 0, dpr = 1, S = 1;   // S = screen points → css px (phone is 390pt wide)
+  function size() { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; S = W / 390; cv.width = W * dpr; cv.height = H * dpr; }
+  addEventListener("resize", size); size();
+
+  // ===== sensors =====
+  let hue = BASE_H, sat = BASE_S, light = 1, lightTarget = 1, sx = 0, sy = 0, tx = 0, ty = 0, tiltDeg = 0;
+  slider.oninput = () => lightTarget = slider.value / 100;
+  addEventListener("pointermove", (e) => { if (drag) return; const r = phone.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 1.4))) * 0.6;
+    ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * .9))) * 0.6; });
+  document.addEventListener("pointerleave", () => { tx = ty = 0; });
+  if (window.DeviceOrientationEvent) addEventListener("deviceorientation", (e) => { if (e.gamma == null) return; tx = Math.sin(e.gamma * Math.PI / 180) * .9; ty = Math.sin((e.beta - 40) * Math.PI / 180) * .9; });
+  function tiltColor(th, amt) { let d = th - BASE_H; d -= Math.round(d); let h = BASE_H + d * amt; h -= Math.floor(h); return [h, BASE_S + (0.8 - BASE_S) * amt]; }
+  const hsv = (h, s, v) => { h = ((h % 1) + 1) % 1; s = Math.min(1, Math.max(0, s)); v = Math.min(1, Math.max(0, v));
+    const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+    const [r, g, b] = [[v, t, p], [q, v, p], [p, v, t], [p, q, v], [t, p, v], [v, p, q]][i % 6]; return [r * 255, g * 255, b * 255]; };
+  const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+
+  // ===== jelly state: pull is a spring =====
+  let grab = { x: 0, y: 0 }, pull = { x: 0, y: 0 }, pv = { x: 0, y: 0 }, target = { x: 0, y: 0 }, squash = 0, sqv = 0, sqT = 0, pressed = false, drag = null, k = 170, damp = 0.4;
+  const rubber = (v) => MAX_STRETCH * Math.tanh(v / (MAX_STRETCH * 2));
+  function box() { const w = Math.min(290, 390 - 112) * S, h = w / RATIO; return { x: (W - w) / 2, y: H * 0.42 - h / 2, w, h }; }
+  cv.addEventListener("pointerdown", (e) => { const b = box(), r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (px < b.x - 20 || px > b.x + b.w + 20 || py < b.y - 20 || py > b.y + b.h + 20) return;
+    cv.setPointerCapture(e.pointerId); drag = { x0: e.clientX, y0: e.clientY, moved: 0 }; pressed = true; grab = { x: (px - b.x) / S, y: (py - b.y) / S }; sqT = 0.02; damp = 0.7; });
+  cv.addEventListener("pointermove", (e) => { if (!drag) return; const dx = (e.clientX - drag.x0) / S, dy = (e.clientY - drag.y0) / S; drag.moved = Math.max(drag.moved, Math.hypot(dx, dy)); target = { x: rubber(dx), y: rubber(dy) }; });
+  const up = () => { if (!drag) return; const tap = drag.moved < 6; drag = null; target = { x: 0, y: 0 }; damp = 0.4;
+    if (tap) { sqT = 0.05; setTimeout(() => sqT = 0, 80); setTimeout(() => pressed = false, 400); } else { pressed = false; sqT = 0; } };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+
+  // ===== shape (same as JellyShape) =====
+  function outline(w, h, R) { const sp = 10, pts = [], ed = Math.max(1, ((w - 2 * R) / sp) | 0), sd = Math.max(1, ((h - 2 * R) / sp) | 0), cd = Math.max(2, ((Math.PI / 2 * R) / sp) | 0);
+    const edge = (ax, ay, bx, by, n) => { for (let i = 0; i < n; i++) { const t = i / n; pts.push([ax + (bx - ax) * t, ay + (by - ay) * t]); } };
+    const corner = (cx, cy, a0) => { for (let i = 0; i < cd; i++) { const a = a0 + Math.PI / 2 * i / cd; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); } };
+    const l = R, t = R, r = w - R, b = h - R;
+    corner(l, t, Math.PI); edge(l, 0, r, 0, ed); corner(r, t, -Math.PI / 2); edge(w, t, w, b, sd); corner(r, b, 0); edge(r, h, l, h, ed); corner(l, b, Math.PI / 2); edge(0, b, 0, t, sd); return pts; }
+  function shapePath(w, h) { const size = Math.min(w, h), reach = size * 0.45, st = Math.hypot(pull.x, pull.y);
+    const dir = st > 0 ? [pull.x / st, pull.y / st] : [0, 0], side = [-dir[1], dir[0]], thin = Math.min(0.3, st / size * 0.35);
+    const P = outline(w, h, Math.min(k, size * 0.45)).map(([x, y]) => { const dx = x - grab.x, dy = y - grab.y, wt = Math.exp(-(dx * dx + dy * dy) / (2 * reach * reach)), pin = (dx * side[0] + dy * side[1]) * thin * wt;
+      return [x + pull.x * wt - side[0] * pin, y + pull.y * wt - side[1] * pin]; });
+    const p = new Path2D(), n = P.length; p.moveTo(...P[0]);
+    for (let i = 0; i < n; i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+      p.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]); }
+    p.closePath(); return p; }
+  function softEllipse(cx, cy, rx, ry, c, a = 1) { ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx * 1.25);
+    g.addColorStop(0, rgba(c, a)); g.addColorStop(0.55, rgba(c, a * 0.85)); g.addColorStop(1, rgba(c, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx * 1.25, 0, 7); ctx.fill(); ctx.restore(); }
+
+  // ===== draw (same layers as JelloBlob) =====
+  let t0 = performance.now(), eyeT = 0, last = t0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (demo) { const t = now / 1000; tx = Math.sin(t * 0.5) * 0.5; ty = Math.cos(t * 0.37) * 0.35; lightTarget = 0.55 + 0.45 * Math.sin(t * 0.23);
+      const ph = t % 4.2; if (!drag) { if (ph < 1.1) { grab = { x: 300, y: 70 }; target = { x: rubber(70 * Math.sin(ph / 1.1 * Math.PI / 2)), y: rubber(-90 * Math.sin(ph / 1.1 * Math.PI / 2)) }; pressed = true; damp = .7; }
+        else if (ph < 1.2) { target = { x: 0, y: 0 }; damp = .4; pressed = false; } } }
+    // sensors
+    sx += (tx - sx) * COLOR_SMOOTH; sy += (ty - sy) * COLOR_SMOOTH; const amt = Math.min(1, Math.hypot(sx, sy) / FULL_TILT);
+    [hue, sat] = tiltColor((Math.atan2(sy, sx) + Math.PI) / (2 * Math.PI), amt); tiltDeg = Math.asin(Math.min(1, Math.hypot(sx, sy))) * 180 / Math.PI;
+    light += (lightTarget - light) * LIGHT_SMOOTH * 0.5;
+    phone.style.transform = `rotateY(${sx * 14}deg) rotateX(${-sy * 10}deg)`;
+    rb.textContent = `Brightness: ${Math.round(light * 100)}%`; rt.textContent = `Tilt: ${Math.round(tiltDeg)}°`;
+    // springs (response ≈ .25s while dragging, .55s with jiggle after)
+    const resp = drag || demo && pressed ? 0.25 : 0.55, w0 = 2 * Math.PI / resp, c = 2 * damp * w0;
+    for (let i = 0; i < 4; i++) { const h = dt / 4; pv.x += ((target.x - pull.x) * w0 * w0 - pv.x * c) * h; pv.y += ((target.y - pull.y) * w0 * w0 - pv.y * c) * h; pull.x += pv.x * h; pull.y += pv.y * h;
+      sqv += ((sqT - squash) * w0 * w0 - sqv * c) * h; squash += sqv * h; }
+    eyeT += ((pressed ? 1 : 0) - eyeT) * Math.min(1, dt * 22);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const b = box(), Lw = b.w / S, Lh = b.h / S;   // draw in jelly points, scaled
+    const blend = (d, br) => d + (br - d) * light, shade = (sh, s, v) => hsv(hue + sh / 360, s, v);
+    const bodyTop = shade(0, blend(.85, sat * .55), blend(.78, 1)), bodyBot = shade(0, blend(1, sat * .85), blend(.58, .97));
+    const belly = shade(INNER_SHIFT, blend(1, sat * .75 + .12), blend(.85, 1)), topL = shade(INNER_SHIFT * 1.5, blend(.5, .12), 1), rim = shade(0, blend(.45, .2), 1), rimS = blend(1, .7);
+    const ch = BLUSH.map((v) => v + (255 - v) * .45 * (1 - light)), dr = { x: pull.x * .35, y: pull.y * .35 };
+    ctx.save(); ctx.translate(b.x, b.y + b.h); ctx.scale(S * (1 + squash), S * (1 - squash)); ctx.translate(0, -Lh);
+    const path = shapePath(Lw, Lh);
+    // glow underneath
+    ctx.save(); ctx.translate(0, 12); ctx.shadowColor = rgba(bodyBot, .6); ctx.shadowBlur = 28 * S; ctx.fillStyle = rgba(bodyBot, .6); ctx.fill(path); ctx.restore();
+    ctx.save(); ctx.clip(path);
+    const g = ctx.createLinearGradient(0, 0, 0, Lh); g.addColorStop(0, rgba(bodyTop)); g.addColorStop(1, rgba(bodyBot)); ctx.fillStyle = g; ctx.fillRect(-200, -200, Lw + 400, Lh + 400);
+    softEllipse(Lw * .5 + dr.x, Lh * .62 + dr.y, Lw * .42, Lh * .25, belly, .95);
+    softEllipse(Lw * .5 + dr.x, Lh * .28 + dr.y, Lw * .4, Lh * .22, topL, blend(.75, 1));
+    ctx.save(); ctx.strokeStyle = rgba(rim, rimS * .6); ctx.lineWidth = Lw * .14; ctx.shadowColor = rgba(rim, rimS * .6); ctx.shadowBlur = Lw * .1 * S; ctx.stroke(path); ctx.restore();
+    for (const [ux, uy] of [[.1, .1], [.9, .1], [.1, .9], [.9, .9]]) softEllipse(ux * Lw, uy * Lh, Lw * .2, Lw * .2, rim, rimS * .8);
+    const hl = ctx.createLinearGradient(0, 0, 0, Lh / 2); hl.addColorStop(0, "rgba(255,255,255,.8)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.save(); ctx.globalAlpha = .6; ctx.strokeStyle = hl; ctx.lineWidth = Lw * .024; ctx.stroke(path); ctx.restore();
+    for (const sd of [-1, 1]) softEllipse(Lw * (.5 + .323 * sd) + dr.x, Lh * .57 + dr.y, Lw * .0875, Lw * .0375, ch, .9);
+    // eyes
+    const ew = Lw * (.108 - .011 * eyeT), eh = Lw * (.215 - .188 * eyeT), gap = Lw * .254, ey = Lh * .406 + dr.y;
+    ctx.fillStyle = "#fff"; for (const sd of [-1, 1]) { const cx = Lw / 2 + dr.x + sd * gap / 2; ctx.beginPath(); ctx.roundRect(cx - ew / 2, ey - eh / 2, ew, eh, ew / 2); ctx.fill(); }
+    ctx.restore(); ctx.restore();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
