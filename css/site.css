@@ -1365,3 +1365,7 @@ html:not([data-site-theme="dark"]) :is([data-card] .card, [data-card] .phb-card,
 html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #80afe5 !important; }
 [data-card="x-allwater"] .xm { mix-blend-mode: normal; }
 [data-card="x-jello"] .xm { mix-blend-mode: normal; } html:not([data-site-theme="dark"]) [data-card="x-jello"] .card { background: #f2f1f6 !important; }
+/* the video's edge melts into the window colour, so there's never a visible band (browsers render video colours slightly differently) */
+.xstage .xm.inset { -webkit-mask: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%);
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
+html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #7eade4 !important; }
