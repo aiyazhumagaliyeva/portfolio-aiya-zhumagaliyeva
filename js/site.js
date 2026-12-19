@@ -481,8 +481,9 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       "Pomme is a productivity buddy that sits on your screen while you work. Log your tasks, check them off, and get things done with the little pomme! Pomme is French for apple.", "inset", "A focus timer and to-do list with a little apple that keeps you company. Try it here."],
     ["x-jello", "Jello", "2026", "assets/jello-card.mp4", "assets/jello-card-poster.webp", { video: "assets/jello-card.mp4", link: "https://github.com/aiyazhumagaliyeva/jello" },
       "A frosted jello blob on your phone that reacts when you tilt it and to the light around you.", "", "A frosted jello blob on your phone that reacts to tilt and light. Built in Swift."],
-    ["powerpoints", "PowerPoints", "2025", "assets/pp-card.png", "", { case: "powerpoints" }, "", "", "A speculative app for moving pain and energy around your body, and to friends."]
-    // not product design, kept out of the home page (Dec 19): Apples are from Almaty, After the Image, Open 10AM-8PM, Change, Tea Time, Jalgas
+    ["x-apples", "Apples are from Almaty", "2026", "assets/arch-apples.mp4", "assets/arch-apples.jpg", { live: "apples/index.html", link: "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/" },
+      "A self-initiated project made to explore 3D media and creative coding. You can bounce the apple around the screen and read the phrase “Central Asia is considered the center of origin for apples due to the genetic variability in specimens there.”", "", "A 3D apple you can throw around the screen. Apples come from Central Asia. Try it here."]
+    // kept out of the home page (Dec 19): PowerPoints (case study, page still exists), After the Image, Open 10AM-8PM, Change, Tea Time, Jalgas
   ];
   const EXP_BY = Object.fromEntries(EXPS.filter((x) => !x[5].case).map((x) => [x[0], x]));
   window.EXP_BY = EXP_BY; window.EXPS = EXPS;
