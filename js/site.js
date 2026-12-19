@@ -475,13 +475,13 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
      Click → a window over the home page with the live prototype (or the video / case study). ---------- */
   // [id, title, year, tile media, poster, opens: {live: URL} | {video: src} | {img: src} | {case: id}, info (her words), tile fit]
   const EXPS = [
-    ["x-allwater", "All Water LLC", "2026", "assets/arch-allwater.mp4", "assets/arch-allwater-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/all-water-llc/" },
-      "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026."],
-    ["x-pomme", "Pomme", "2026", "assets/exp-pomme.mp4", "assets/exp-pomme-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/POMME/" },
-      "Pomme is a productivity buddy that sits on your screen while you work. Log your tasks, check them off, and get things done with the little pomme! Pomme is French for apple.", "inset"],
+    ["x-allwater", "All Water LLC", "2026", "assets/arch-allwater.mp4", "assets/arch-allwater-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/all-water-llc/", out: true },
+      "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026.", "", "A satirical water shop: 22 brands, one ingredient. How branding makes meaning."],
+    ["x-pomme", "Pomme", "2026", "assets/exp-pomme.mp4", "assets/exp-pomme-poster.jpg", { live: "pomme/index.html", link: "https://aiyazhumagaliyeva.github.io/POMME/" },
+      "Pomme is a productivity buddy that sits on your screen while you work. Log your tasks, check them off, and get things done with the little pomme! Pomme is French for apple.", "inset", "A focus timer and to-do list with a little apple that keeps you company. Try it here."],
     ["x-jello", "Jello", "2026", "assets/jello-card.mp4", "assets/jello-card-poster.webp", { video: "assets/jello-card.mp4", link: "https://github.com/aiyazhumagaliyeva/jello" },
-      "A frosted jello blob on your phone that reacts when you tilt it and to the light around you."],
-    ["powerpoints", "PowerPoints", "2025", "assets/pp-card.png", "", { case: "powerpoints" }, ""]
+      "A frosted jello blob on your phone that reacts when you tilt it and to the light around you.", "", "A frosted jello blob on your phone that reacts to tilt and light. Built in Swift."],
+    ["powerpoints", "PowerPoints", "2025", "assets/pp-card.png", "", { case: "powerpoints" }, "", "", "A speculative app for moving pain and energy around your body, and to friends."]
     // not product design, kept out of the home page (Dec 19): Apples are from Almaty, After the Image, Open 10AM-8PM, Change, Tea Time, Jalgas
   ];
   const EXP_BY = Object.fromEntries(EXPS.filter((x) => !x[5].case).map((x) => [x[0], x]));
@@ -491,17 +491,18 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   const ICON_X = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
   window.SHEET_X = `<button class="sheet-x" type="button" aria-label="Close">${ICON_X}</button>`;
   // home tile: same grey window as the case studies, the media fills it; only the name and year underneath
-  window.EXP_TILE = ([id, t, year, src, poster, opens, , fit], cls = "tile exp") => {
+  window.EXP_TILE = ([id, t, year, src, poster, opens, , fit, hook], cls = "tile exp") => {
     const fc = fit ? ` ${fit}` : "";
     const m = /\.mp4$/.test(src) ? `<video class="xm${fc}" src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto></video>` : `<img class="xm${fc}" src="${src}" alt="" loading="lazy">`;
     const tag = opens.live ? `<span class="x-live">Live</span>` : "";
-    return `<a class="${cls}" href="#${id}" data-card="${id}" aria-label="${t}">
-      <div class="card stage xstage">${m}${tag}<span class="pill"><b>${t}</b> • ${year}</span></div></a>`;
+    const href = opens.out ? `${opens.live}" target="_blank" rel="noopener` : `#${id}`;
+    return `<a class="${cls}" href="${href}" data-card="${id}" aria-label="${t}">
+      <div class="card stage xstage">${m}${tag}<span class="pill"><b>${t}</b> • ${year}</span></div>${hook ? `<div class="cap"><span class="cap-h">${hook}</span></div>` : ""}</a>`;
   };
   // the window that opens over the home page
   window.EXP_SHEET = (id) => {
     const [, t, year, , poster, o, info] = EXP_BY[id];
-    const full = o.live || o.link;
+    const full = o.link || o.live;
     const stage = o.live ? `<iframe class="xs-frame" data-src="${o.live}" title="${t}" allow="autoplay; fullscreen; accelerometer; gyroscope"></iframe>`
                 : o.video ? `<video class="xs-media" src="${o.video}" poster="${poster}" muted loop playsinline autoplay controls></video>`
                 : `<img class="xs-media" src="${o.img}" alt="${t}">`;

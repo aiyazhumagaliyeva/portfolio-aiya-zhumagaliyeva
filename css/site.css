@@ -1317,40 +1317,36 @@ main.xs.sheet { display: flex; flex-direction: column; overflow: hidden; }
   .hb .cards { row-gap: calc(60 * var(--k)); }
   .hb .exp-cards { margin-top: calc(60 * var(--k)); row-gap: calc(60 * var(--k)); }
 }
-/* one even gap everywhere on home: between columns, between rows, and between the two grids */
-@media (min-width: 761px) {
-  .hb .cards { column-gap: calc(56 * var(--k)); row-gap: calc(56 * var(--k)); }
-  .hb .exp-cards { margin-top: calc(56 * var(--k)); }
-}
-@media (min-width: 761px) { .hb .tile { width: calc((100% - 56 * var(--k)) / 2); } }
 @media (min-width: 761px) { .hb .tile.exp { padding: 0; margin: 0; } }
 
-/* ===== Dec 19: colour + glass (like liumichelle.com) =====
-   1. a soft pastel wash at the top of the page
-   2. every window gets its own gradient taken from the project's colours, plus fine grain
-   3. glass edge on windows (white inner highlight) and frosted-glass bubbles */
-.hb::before, .phb::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 340px; pointer-events: none;
-  background: linear-gradient(190deg, #d5e0ff 0, #d5e0ff 8%, #e2eaff 15%, #f5e2ff 22%, #fde9fa 28%, #fff5fc 35%, #fffeff 42%, rgba(255,255,255,0) 60%); }
-.hb, .phb { isolation: isolate; }
-.hb::before, .phb::before { z-index: -1; }
-.phb::before { left: calc(-50vw + 50%); right: calc(-50vw + 50%); }
-html:not([data-site-theme="dark"]) main.hb .hb-side { background: transparent; }
-.hb::before { top: -40px; height: 400px; }
+/* ===== Dec 19 (2): liquid glass windows =====
+   no gradients: each window gets a bright neutral picked from its own screens,
+   and a glass rim (bright top-left edge, soft inner shade, thin specular border) */
+.card[class] { --g: #f5f5f7; }
+[data-card="commonground"] :is(.card, .phb-card) { --g: #f7f6f2; }   /* warm paper, like the notes wall */
+[data-card="orderly"] :is(.card, .phb-card) { --g: #f6f3ee; }        /* the app's cream */
+[data-card="aleem"] :is(.card, .phb-card) { --g: #f1f2f5; }          /* cool grey, like the stone path */
+[data-card="lovesigns"] :is(.card, .phb-card) { --g: #f2f0f5; }      /* grey with a hint of the site's violet */
+[data-card="x-pomme"] .card { --g: #faf7ef; }                         /* soft butter, from the app */
+[data-card="powerpoints"] .card { --g: #eff3f9; }                     /* pale blue-grey, from the app */
+html:not([data-site-theme="dark"]) :is([data-card] .card, [data-card] .phb-card, .phb-xtile .card) { background: var(--g) !important; }
 
-[data-card] .card, [data-card] .phb-card, .phb-xtile .card { --g: #f4f4f5; background: var(--g) !important; isolation: isolate;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.9), inset 0 0 0 1px rgba(255,255,255,.45), inset 0 -1px 1px rgba(0,0,0,.03) !important; }
-[data-card] .card::after, [data-card] .phb-card::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-[data-card="commonground"] :is(.card, .phb-card) { --g: radial-gradient(120% 90% at 15% 0%, #fff3c4 0, rgba(255,243,196,0) 55%), radial-gradient(90% 80% at 100% 100%, #e3dcff 0, rgba(227,220,255,0) 60%), linear-gradient(160deg, #fff8e6, #ffe6ef 55%, #ece6ff); }
-[data-card="orderly"] :is(.card, .phb-card) { --g: radial-gradient(100% 80% at 85% 10%, #c9dbff 0, rgba(201,219,255,0) 60%), radial-gradient(90% 80% at 0% 100%, #fff1dc 0, rgba(255,241,220,0) 60%), linear-gradient(165deg, #e6eeff, #f6f2ff 55%, #fff6ec); }
-[data-card="aleem"] :is(.card, .phb-card) { --g: radial-gradient(100% 80% at 50% 0%, #ffd9b8 0, rgba(255,217,184,0) 60%), radial-gradient(90% 70% at 100% 100%, #ffc7a6 0, rgba(255,199,166,0) 60%), linear-gradient(170deg, #fff0e2, #ffe4d6 60%, #f3e8ff); }
-[data-card="lovesigns"] :is(.card, .phb-card) { --g: radial-gradient(70% 60% at 60% 35%, #5a2f78 0, rgba(90,47,120,0) 70%), radial-gradient(60% 50% at 10% 100%, #6b2448 0, rgba(107,36,72,0) 70%), linear-gradient(165deg, #1d1533, #120d22 60%, #0b0816); }
-[data-card="x-pomme"] .card { --g: radial-gradient(90% 80% at 20% 10%, #fff0bf 0, rgba(255,240,191,0) 60%), linear-gradient(160deg, #fff6dc, #ffe1da 60%, #ffeedd); }
-[data-card="powerpoints"] .card { --g: radial-gradient(90% 80% at 80% 0%, #c6d9ff 0, rgba(198,217,255,0) 60%), linear-gradient(165deg, #e4edff, #d7e5ff 55%, #eef1ff); }
-[data-card="lovesigns"] .cap-h { color: #a1a1aa; }
+:is(.hb .card, .phb-card, .phb-xtile .card, .hb-hero, .phb-hero) { position: relative; isolation: isolate;
+  box-shadow: inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.95), inset -1px -1px 1px -0.5px rgba(255,255,255,.6),
+              inset 0 0 0 .5px rgba(0,0,0,.06), inset 0 -10px 24px -14px rgba(0,0,0,.08), inset 0 12px 24px -16px rgba(255,255,255,.9),
+              0 1px 2px rgba(0,0,0,.04), 0 10px 30px -12px rgba(0,0,0,.10) !important; }
+:is(.hb .card, .phb-card, .phb-xtile .card, .hb-hero, .phb-hero)::before { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; padding: 1.2px;
+  background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.25) 22%, rgba(255,255,255,0) 45%, rgba(255,255,255,0) 60%, rgba(255,255,255,.35) 82%, rgba(255,255,255,.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+/* the apple sky: glass sheen across the top, like light on a glass pane */
+:is(.hb-hero, .phb-hero)::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(170deg, rgba(255,255,255,.35) 0, rgba(255,255,255,.08) 28%, rgba(255,255,255,0) 45%),
+              radial-gradient(120% 60% at 50% 115%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%); }
 
 /* frosted-glass bubbles */
-.pill, .x-live { background: rgba(255,255,255,.72) !important; border: 1px solid rgba(255,255,255,.6) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
-  box-shadow: 0 2px 8px rgba(0,0,0,.06), inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(0,0,0,.02); }
-.pill { z-index: 3; }
+.pill, .x-live { background: rgba(255,255,255,.66) !important; border: 1px solid rgba(255,255,255,.7) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.8); backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow: 0 2px 10px rgba(0,0,0,.07), inset 1px 1px 1px rgba(255,255,255,.95), inset -1px -1px 1px rgba(255,255,255,.5); }
+.pill { z-index: 5; }
+.hb .tile.exp .cap { padding: 0 13px; }
+@media (max-width: 760px) { .phb-xtile .cap { padding: 6px 2px 0; } .phb-xtile .cap-h { color: #a1a1aa; font-size: 14px; line-height: 1.35; } }
