@@ -1404,3 +1404,7 @@ html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: 
   font: 13px/1.45 var(--helv); color: #3f3f46; text-align: left; opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: top right; pointer-events: none; transition: opacity .2s, transform .25s var(--ease, ease); }
 .xs-tip:hover .tip, .xs-tip:focus-within .tip { opacity: 1; transform: none; }
 .xs-tip:hover .xs-info { background: #e8e8ed; }
+/* motion covers (Oki, LoveSigns): a small live page fills the window; clicks go to the case study */
+.card .cvr, .phb-card .cvr { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; border-radius: inherit; display: block; }
+.phb-card .ph-card-m:has(.cvr) { inset: 0 !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; }
+html:not([data-site-theme="dark"]) [data-card="lovesigns"] :is(.card, .phb-card) { background: #140a18 !important; }

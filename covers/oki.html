@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oki cover</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
+.c{position:fixed;inset:0;container-type:inline-size}
+.phone{position:absolute;left:13%;top:8%;height:84%;aspect-ratio:420/921;background:url(oki-phone.webp) center/contain no-repeat;filter:drop-shadow(0 2cqi 2.4cqi rgba(60,40,0,.18));rotate:-4deg}
+.big{position:absolute;left:66%;top:50%;width:38%;aspect-ratio:1;translate:-50% -50%;background:url(aleem.webp) 0 0/4900% 100% no-repeat;filter:drop-shadow(0 1.4cqi 1.2cqi rgba(120,60,0,.18))}
+.big.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{scale:.86}to{scale:1}}
+.sh{position:absolute;left:66%;top:71%;width:20%;height:3%;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.14),transparent)}
+</style></head><body><div class="c"><div class="phone"></div><div class="sh"></div><div class="big" id="big"></div></div>
+<script>const big=document.getElementById("big");let f=0;setInterval(()=>{if(document.hidden)return;f=(f+1)%49;big.style.backgroundPosition=`${f/48*100}% 0`;big.classList.remove("pop");void big.offsetWidth;big.classList.add("pop")},1100);</script>
+</body></html>
