@@ -286,10 +286,10 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   function caseHTML(id) {
     const c = CASES[id];
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
-    return `<main class="cs${v}" data-page="${id}">${BACK}
+    return `<main class="cs${v}" data-page="${id}">${window.SHEET_X}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK(id)}</header>
-      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}</div>
-      ${footHTML()}</main>`;
+      <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}${window.ALSO(id)}</div>
+      </main>`;
   }
 
   const BIO = `<p>My name is Aiya.<br>I'm a product designer and a senior at Parsons in NYC. I was born and raised in <a href="https://www.google.com/search?q=almaty%2C+kazakhstan" target="_blank" rel="noopener">Almaty, Kazakhstan,</a> where I grew up painting and exploring the world through art, from still lifes and portraits to sculptures and <a href="https://aiyapaints.cargo.site/" target="_blank" rel="noopener">human-size oil paintings</a>.</p>
@@ -314,7 +314,44 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   const RESUME_LINK = RESUME ? `<a href="${RESUME}" target="_blank" rel="noopener">Resume</a>` : `<span class="todo">Resume (add the PDF)</span>`; window.RESUME_LINK = RESUME_LINK;
   const ABOUT_LINKS = `<p class="ab-links"><a href="${LINKS.email}">reachaiya@gmail.com</a>${RESUME_LINK}<a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${LINKS.github}" target="_blank" rel="noopener">GitHub</a><a href="${LINKS.instagram}" target="_blank" rel="noopener">Instagram</a></p>`;
   window.ABOUT_LINKS = ABOUT_LINKS;
-  const ABOUT = `<main class="ab" data-page="about">${BACK}
+  /* About (Dec 19, after liumichelle.com): a small side menu, then short sections — Hi!, Experience, Elsewhere.
+     Same words as before; only the layout changed. */
+  const XP = [   // [company, role, dates, logo letter, logo colour, text]
+    ["Maxworld Inc.", "Product Design Intern", "Feb – Aug 2026", "M", "#1d1d1f", `I was the sole designer on a web project. I led wireframing, visual direction, and user research for <a href="#lovesigns">Lovesigns.com</a>, from concept to developer handoff, and designed the full visual system and all site imagery. While working, I conducted extended research using AI agents to inform product decisions.`],
+    ["Oki (Aleem)", "Illustrator & Brand Designer", "Aug 2025 – May 2026", "O", "#f26b0f", `I designed <a href="#aleem">“Aleem,”</a> the mascot of an AI English-learning app that hit #1 in the App Store Education category across five Central Asian countries, surpassing Duolingo in ranking within three days; 300,000+ downloads by December 2025.`],
+    ["Energo University", "Brand Designer", "Dec 2024", "E", "#2b3a5c", "I designed a merchandise collection for a 5,000+ student campus, drawing on Kazakh ornamental patterns, nomadic architecture, and traditional musical instruments. The collection now regularly appears in student-generated social media content and is worn by students on campus."]
+  ];
+  const ELSE = [["Email", "reachaiya@gmail.com", LINKS.email], ["Resume", "Google Drive", RESUME], ["LinkedIn", "aiya-zhumagaliyeva", LINKS.linkedin], ["GitHub", "aiyazhumagaliyeva", LINKS.github], ["Instagram", "", LINKS.instagram], ["Paintings", "aiyapaints.cargo.site", "https://aiyapaints.cargo.site/"]];
+  window.ABOUT2 = () => `<div class="ab2">
+      <nav class="ab2-nav" aria-label="On this page"><a href="#about" data-ab="ab-hi" class="on">Hi!</a><a href="#about" data-ab="ab-xp">Experience</a><a href="#about" data-ab="ab-else">Elsewhere</a></nav>
+      <div class="ab2-main">
+        <section class="ab2-hi" id="ab-hi">
+          <figure class="ab2-pola"><img src="assets/about.webp" alt="Aiya Zhumagaliyeva"></figure>
+          <div class="ab2-intro"><h1>Hi, I'm Aiya!</h1>
+            <p class="ab2-facts"><span>NYC</span><span>BFA Communication Design, Parsons ’27</span></p>
+            <div class="ab2-bio">${BIO.replace("My name is Aiya.<br>", "")}</div></div>
+        </section>
+        <section class="ab2-sec" id="ab-xp"><h2>Experience</h2>
+          <div class="ab2-xp">${XP.map(([co, role, when, l, c, x]) => `<div class="ab2-job"><span class="ab2-logo" style="background:${c}">${l}</span>
+            <div class="ab2-jt"><div class="ab2-row"><span class="ab2-co">${co}</span><span class="ab2-when">${when}</span></div><span class="ab2-role">${role}</span><p>${x}</p></div></div>`).join("")}</div>
+        </section>
+        <section class="ab2-sec" id="ab-else"><h2>Elsewhere</h2>
+          <div class="ab2-else">${ELSE.filter((e) => e[2]).map(([t, v, href]) => `<a href="${href}"${href.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}><span>${t}</span><span>${v}</span></a>`).join("")}</div>
+        </section>
+      </div></div>`;
+  // side menu: scroll to the section, and light up the one you're reading
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-ab]"); if (!a) return; e.preventDefault();
+    const t = document.getElementById(a.dataset.ab); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 110, behavior: "smooth" });
+  });
+  addEventListener("scroll", () => {
+    const nav = [...document.querySelectorAll(".ab2-nav")].find((n) => n.offsetParent); if (!nav) return;
+    let cur = "ab-hi";
+    nav.querySelectorAll("[data-ab]").forEach((a) => { const t = document.getElementById(a.dataset.ab); if (t && t.getBoundingClientRect().top < innerHeight * 0.4) cur = a.dataset.ab; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = "ab-else";
+    nav.querySelectorAll("[data-ab]").forEach((a) => a.classList.toggle("on", a.dataset.ab === cur));
+  }, { passive: true });
+  const ABOUT_OLD = `<main class="ab" data-page="about">${BACK}
     <div class="ab-top"></div>
     <div class="col">
       <div class="ab-photo"><img src="assets/about.webp" alt="Aiya Zhumagaliyeva"></div>
@@ -324,6 +361,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       ${MORE_ON ? MORE_HTML : ""}
     </div>
     ${footHTML()}</main>`;
+  const ABOUT = `<main class="ab ab2-page" data-page="about">${BACK}${window.ABOUT2()}${footHTML()}</main>`;
 
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
@@ -433,6 +471,66 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       <div class="card stage"><span class="sh">${media}</span>${arrow}</div>
       <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div>${c.hook ? `<span class="cap-h">${c.hook}</span>` : ""}</div></${tag}>`;
   }
+  /* ---------- Experiments live on the home page, under the case studies (like liumichelle.com).
+     Click → a window over the home page with the live prototype (or the video / case study). ---------- */
+  // [id, title, year, tile media, poster, opens: {live: URL} | {video: src} | {img: src} | {case: id}, info (her words), tile fit]
+  const EXPS = [
+    ["x-allwater", "All Water LLC", "2026", "assets/arch-allwater.mp4", "assets/arch-allwater-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/all-water-llc/" },
+      "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026."],
+    ["x-pomme", "Pomme", "2026", "assets/exp-pomme.mp4", "assets/exp-pomme-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/POMME/" },
+      "Pomme is a productivity buddy that sits on your screen while you work. Log your tasks, check them off, and get things done with the little pomme! Pomme is French for apple.", "inset"],
+    ["x-apples", "Apples are from Almaty", "2026", "assets/arch-apples.mp4", "assets/arch-apples.jpg", { live: "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/" },
+      "A self-initiated project made to explore 3D media and creative coding. You can bounce the apple around the screen and read the phrase “Central Asia is considered the center of origin for apples due to the genetic variability in specimens there.”"],
+    ["x-jello", "Jello", "2026", "assets/jello-card.mp4", "assets/jello-card-poster.webp", { video: "assets/jello-card.mp4", link: "https://github.com/aiyazhumagaliyeva/jello" },
+      "A frosted jello blob on your phone that reacts when you tilt it and to the light around you."],
+    ["afterimage", "After the Image", "2025", "assets/exp-ati1.mp4", "assets/exp-ati1-poster.jpg", { case: "afterimage" }, "", "inset"],
+    ["open", "Open 10AM-8PM", "2026", "assets/open-book.mp4", "assets/open-book-poster.webp", { case: "open" }, ""],
+    ["x-change", "Change", "2024", "assets/arch-change.mp4", "assets/arch-change.jpg", { live: "https://aiyazhumagaliyeva.github.io/change/index.html" }, ""],
+    ["x-teatime", "Tea Time", "2026", "assets/arch-teatime.mp4", "assets/arch-teatime.webp", { video: "assets/arch-teatime.mp4" },
+      "A brand that aims to give a community to those who don’t like drinking coffee but still want to go on coffee dates and enjoy time with their friends over a cup of a hot drink."],
+    ["powerpoints", "PowerPoints", "2025", "assets/pp-card.png", "", { case: "powerpoints" }, ""],
+    ["x-jalgas", "Jalgas", "2026", "assets/arch-jalgas.webp", "", { img: "assets/arch-jalgas.webp" }, ""]
+  ];
+  const EXP_BY = Object.fromEntries(EXPS.filter((x) => !x[5].case).map((x) => [x[0], x]));
+  window.EXP_BY = EXP_BY; window.EXPS = EXPS;
+  const ICON_I = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5M12 8v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  const ICON_FULL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 19H5v-5M19 5l-6 6M5 19l6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const ICON_X = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
+  window.SHEET_X = `<button class="sheet-x" type="button" aria-label="Close">${ICON_X}</button>`;
+  // home tile: same grey window as the case studies, the media fills it; only the name and year underneath
+  window.EXP_TILE = ([id, t, year, src, poster, opens, , fit], cls = "tile exp") => {
+    const fc = fit ? ` ${fit}` : "";
+    const m = /\.mp4$/.test(src) ? `<video class="xm${fc}" src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto></video>` : `<img class="xm${fc}" src="${src}" alt="" loading="lazy">`;
+    const tag = opens.live ? `<span class="x-live">Live</span>` : "";
+    return `<a class="${cls}" href="#${id}" data-card="${id}" aria-label="${t}">
+      <div class="card stage xstage">${m}${tag}</div>
+      <div class="cap"><div class="cap-row"><span class="cap-t">${t}</span><span class="cap-s">${year}</span></div></div></a>`;
+  };
+  // the window that opens over the home page
+  window.EXP_SHEET = (id) => {
+    const [, t, year, , poster, o, info] = EXP_BY[id];
+    const full = o.live || o.link;
+    const stage = o.live ? `<iframe class="xs-frame" data-src="${o.live}" title="${t}" allow="autoplay; fullscreen; accelerometer; gyroscope"></iframe>`
+                : o.video ? `<video class="xs-media" src="${o.video}" poster="${poster}" muted loop playsinline autoplay controls></video>`
+                : `<img class="xs-media" src="${o.img}" alt="${t}">`;
+    return `<main class="xs" data-page="${id}">
+      <div class="xs-bar"><span class="xs-t">${t}<span>${year}</span></span>
+        <div class="xs-btns">${info ? `<button class="xs-btn xs-info" type="button" aria-label="About this project" aria-expanded="false">${ICON_I}</button>` : ""}${full ? `<a class="xs-btn" href="${full}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ICON_FULL}</a>` : ""}${window.SHEET_X}</div></div>
+      ${info ? `<p class="xs-about" hidden>${info}</p>` : ""}
+      <div class="xs-stage${o.live ? " live" : ""}">${stage}</div></main>`;
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".xs-info"); if (!b) return;
+    const p = b.closest("main").querySelector(".xs-about"); p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden));
+  });
+  // "Also check out…" at the end of every case study: the next two case studies
+  window.ALSO = (id) => {
+    const ids = B_CARDS.map((c) => c.id), i = ids.indexOf(id);
+    const pick = (i < 0 ? [0, 1] : [i + 1, i + 2]).map((k) => B_CARDS[k % B_CARDS.length]);
+    return `<section class="also"><h2>Also check out…</h2><div class="also-row">${pick.map((c) =>
+      `<a class="also-card" href="#${c.id}"><span class="also-img"><img src="${c.poster || c.src}" alt="" loading="lazy"></span><span class="also-t">${c.title}<span>${c.scope}</span></span><span class="also-h">${c.hook}</span></a>`).join("")}</div></section>`;
+  };
+
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
@@ -447,6 +545,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
         <div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div>
       </section>
       <div class="cards">${B_CARDS.map(bCardHTML).join("")}</div>
+      <div class="cards exp-cards" id="experiments">${EXPS.map((x) => window.EXP_TILE(x)).join("")}</div>
       ${footHTML()}
     </div></main>`;
 
@@ -473,6 +572,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
                             new Promise((r) => setTimeout(r, 2500))]);
   };
   function tryPlay(v) {
+    if (document.documentElement.classList.contains("sheet-open") && !v.closest(".sheet")) return;
     if (!v.dataset.gated) { v.dataset.gated = 1; vidGate.then(() => v.dataset.want && tryPlay(v)); return; }
     v.muted = true;
     const p = v.play();
@@ -521,7 +621,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     if (!pages[name]) {
       const P = PHONE.matches && window.PHONE_PAGES;
       const pf = HOME_B_ON ? `<div class="phb-foot-row">${window.PHONE_FOOT_B(LINKS)}</div>` : footHTML();   // phone: same footer as the home page
-      const html = P ? (name === "home" ? (HOME_B_ON ? window.PHONE_HOME_B(LINKS) : P.home(window.INTRO_HTML, footHTML())) : name === "about" ? P.about(BACK, pf, BIO, JOBS) : name === "playground" ? P.playground(pf, BACK) : P.case(name, BACK, pf))
+      let html = EXP_BY[name] ? window.EXP_SHEET(name) : P ? (name === "home" ? (HOME_B_ON ? window.PHONE_HOME_B(LINKS) : P.home(window.INTRO_HTML, footHTML())) : name === "about" ? P.about(BACK, pf, BIO, JOBS) : name === "playground" ? P.playground(pf, BACK) : P.case(name, BACK, pf))
                      : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? (window.PG2_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
@@ -531,16 +631,44 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     }
     return pages[name];
   }
+  /* Case studies and experiments open as a window over the page you're on (home or About), like liumichelle.com.
+     Close: the X, a click outside, or Esc. The page underneath keeps its place. */
+  const bg = document.createElement("div"); bg.className = "sheet-bg"; bg.hidden = true; document.body.appendChild(bg);
+  const isSheet = (n) => !!(CASES[n] || EXP_BY[n]);
+  function openSheet(s) {
+    document.documentElement.classList.add("sheet-open"); bg.hidden = false;
+    s.classList.add("sheet"); s.scrollTop = 0;
+    s.querySelectorAll("iframe[data-src]").forEach((f) => { if (f.getAttribute("src") !== f.dataset.src) f.src = f.dataset.src; });
+    s.querySelectorAll("video.xs-media").forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
+    document.querySelectorAll("main:not(.sheet) video").forEach((v) => v.pause());   // the page underneath stops playing
+  }
+  function closeSheets(keep) {
+    Object.entries(pages).forEach(([k, el]) => {
+      if (k === keep || !isSheet(k)) return;
+      el.querySelectorAll("iframe[data-src]").forEach((f) => f.removeAttribute("src"));   // stop the live prototype
+      el.querySelectorAll("video").forEach((v) => v.pause());
+    });
+    if (!keep) { document.documentElement.classList.remove("sheet-open"); bg.hidden = true; kick(); }
+  }
+  const closeNav = () => { if (route.backOK) history.back(); else location.hash = route.base === "about" ? "#about" : "#"; };
+  bg.addEventListener("click", closeNav);
+  document.addEventListener("click", (e) => { if (e.target.closest(".sheet-x")) { e.preventDefault(); closeNav(); } });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && document.documentElement.classList.contains("sheet-open")) closeNav(); });
   function route() {
-    let h = location.hash.slice(1);
-    if (h === "experiments") h = "playground";   // "Experiments" (renamed from Playground); old #playground links still work
-    const name = h === "about" || h === "playground" || CASES[h] ? h : "home";
-    Object.entries(pages).forEach(([k, el]) => (el.hidden = k !== name));
-    const el = page(name); el.hidden = false;
-    setFrameUnits(el);
-    document.title = name === "home" ? "Aiya Zhumagaliyeva" : (name === "about" ? "About" : name === "playground" ? "Experiments" : CASES[name].title) + " — Aiya Zhumagaliyeva";
-    if (route.prev && route.prev !== name) scrollTo(0, name === "home" ? route.homeY || 0 : 0);
-    route.prev = name;
+    let h = location.hash.slice(1), toExp = false;
+    if (h === "experiments" || h === "playground") { h = ""; toExp = true; }   // Experiments now live on the home page
+    const sheet = isSheet(h) ? h : null;
+    const base = sheet ? (route.base || "home") : (h === "about" ? "about" : "home");
+    const baseEl = page(base);
+    Object.entries(pages).forEach(([k, el]) => (el.hidden = !(k === base || k === sheet)));
+    baseEl.hidden = false; setFrameUnits(baseEl);
+    route.backOK = !!sheet && !route.sheet && route.base === base && route.started;   // opened from the page underneath → Back closes it
+    if (sheet) { const s = page(sheet); s.hidden = false; setFrameUnits(s); closeSheets(sheet); openSheet(s); }
+    else closeSheets(null);
+    document.title = (sheet ? (CASES[sheet] ? CASES[sheet].title : EXP_BY[sheet][1]) + " — " : base === "about" ? "About — " : "") + "Aiya Zhumagaliyeva";
+    if (!sheet && route.base && route.base !== base) scrollTo(0, base === "home" ? route.homeY || 0 : 0);
+    if (toExp) setTimeout(() => { const x = baseEl.querySelector("#experiments, .phb-exp"); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    route.base = base; route.sheet = sheet; route.prev = sheet || base; route.started = true;
   }
   addEventListener("scroll", () => { if (route.prev === "home") route.homeY = scrollY; }, { passive: true });
   addEventListener("hashchange", route);
@@ -556,7 +684,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     builtPhone = now;
     try { setUnits(); } catch (_) {}
     Object.keys(pages).forEach((k) => { pages[k].remove(); delete pages[k]; });
-    route.prev = null; route();
+    route.prev = null; route.base = null; route.sheet = null; route();
   }
   PHONE.addEventListener("change", checkMode);
   addEventListener("resize", checkMode);

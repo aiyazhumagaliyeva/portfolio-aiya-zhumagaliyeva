@@ -176,6 +176,7 @@
     <p class="phb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
     <p class="phb-now">Right now exploring how people interact with each other and AI.</p>
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
+      <div class="phb-exp" id="experiments">${window.EXPS.map((x) => window.EXP_TILE(x, "phb-xtile")).join("")}</div>
       ${window.PHONE_FOOT_B(links)}</div></main>`;
   // the same footer on every phone page
   window.PHONE_FOOT_B = (links) => window.FOOT_ON === false ? `<footer class="phb-links"><a href="${links.email}">reachaiya@gmail.com</a>${window.RESUME_LINK || ""}<a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${links.github}" target="_blank" rel="noopener">GitHub</a><a href="${links.instagram}" target="_blank" rel="noopener">Instagram</a></footer>` : `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>
@@ -195,17 +196,18 @@
       <div class="ph-col">${window.PG2_ON ? `<div class="pg2-col">${window.PG2_LIST()}</div>` : `<div class="pg-list">${window.PLAY_LIST()}</div>`}${foot}</div></main>`,
     case: (id, back, foot) => {
       const c = CASES[id] || window.PH_FROM_DESK(id);
-      return `<main data-page="${id}" class="ph ph-cs">${back}
+      return `<main data-page="${id}" class="ph ph-cs">${window.SHEET_X}
         <div class="ph-col ph-col-cs">
           <div class="ph-stack" style="gap:${p(23)}">
             <header class="ph-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK ? window.CS_LINK(id) : ""}</header>
             ${window.CS_INTRO ? `<div class="ph-txt ph-intro">${window.CS_INTRO(id)}</div>` : ""}
             ${c.body.join("")}
           </div>
-          ${foot}
+          ${window.ALSO(id)}
         </div></main>`;
     },
-    about: (back, foot, bio, jobs) => `<main data-page="about" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
+    about: (back, foot) => `<main data-page="about" class="ph phb-page ab2-page"><div class="phb-head">${PHB_HEAD}</div><div class="ph-col">${window.ABOUT2()}${foot}</div></main>`,
+    about_old: (back, foot, bio, jobs) => `<main data-page="about" class="ph${window.HOME_B_ON ? " phb-page" : " ph-cs"}">${window.HOME_B_ON ? `<div class="phb-head">${PHB_HEAD}</div>` : back}
       <div class="ph-col ph-col-ab">
         <div class="ph-stack" style="gap:${p(23)}">
           ${group(40, [`<div class="mi ph-photo" style="width:${p(360)};height:${p(239.9)};border-radius:${p(40)}"><img src="assets/about.webp" alt="Aiya Zhumagaliyeva" style="width:115.31%;height:115.33%;left:-7.61%;top:-15.41%"></div>`, text(bio)])}
