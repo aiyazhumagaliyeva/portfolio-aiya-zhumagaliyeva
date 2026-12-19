@@ -1317,3 +1317,10 @@ main.xs.sheet { display: flex; flex-direction: column; overflow: hidden; }
   .hb .cards { row-gap: calc(60 * var(--k)); }
   .hb .exp-cards { margin-top: calc(60 * var(--k)); row-gap: calc(60 * var(--k)); }
 }
+/* one even gap everywhere on home: between columns, between rows, and between the two grids */
+@media (min-width: 761px) {
+  .hb .cards { column-gap: calc(56 * var(--k)); row-gap: calc(56 * var(--k)); }
+  .hb .exp-cards { margin-top: calc(56 * var(--k)); }
+}
+@media (min-width: 761px) { .hb .tile { width: calc((100% - 56 * var(--k)) / 2); } }
+@media (min-width: 761px) { .hb .tile.exp { padding: 0; margin: 0; } }
