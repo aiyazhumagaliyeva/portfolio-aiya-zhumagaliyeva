@@ -1376,3 +1376,18 @@ html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: 
     box-shadow: 0 30px 80px -20px rgba(0,0,0,.25), 0 0 0 .5px rgba(0,0,0,.06), inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.95); }
   main.cs.sheet .sheet-x { top: calc(var(--sy) + 16px); right: calc(var(--sx) + 16px); }
 }
+
+/* every window: same bar — expand + name left, (info, try-it link,) close right */
+.xs-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.xs-bar { padding: 12px 14px; }
+main.cs.sheet > .xs-bar { position: sticky; top: 0; z-index: 6; background: rgba(255,255,255,.86); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6); }
+main.cs.sheet .xs-bar .sheet-x, main.xs .sheet-x { position: static; display: grid; place-items: center; width: 38px; height: 38px; }
+main.cs:not(.sheet) > .xs-bar { display: none; }
+@media (min-width: 761px) {
+  main.sheet { transition: top .35s var(--ease, ease), left .35s var(--ease, ease), right .35s var(--ease, ease), bottom .35s var(--ease, ease), border-radius .35s; }
+  main.sheet.max { top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; border-radius: 0 !important; }
+}
+.xs-max[aria-pressed="true"] { background: #e8e8ed; }
+@media (max-width: 760px) { .xs-max { display: none !important; } }
+main.cs.sheet { padding-top: 0; }
+main.cs.sheet > .xs-bar { margin-bottom: calc(60 * var(--u)); }

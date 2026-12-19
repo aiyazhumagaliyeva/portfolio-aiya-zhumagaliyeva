@@ -286,7 +286,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   function caseHTML(id) {
     const c = CASES[id];
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
-    return `<main class="cs${v}" data-page="${id}">${window.SHEET_X}
+    return `<main class="cs${v}" data-page="${id}">${window.SHEET_BAR(c.title, (B_CARDS.find((b) => b.id === id) || {}).scope || "")}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK(id)}</header>
       <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}${window.ALSO(id)}</div>
       ${footHTML()}</main>`;
@@ -491,6 +491,10 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   const ICON_FULL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M10 19H5v-5M19 5l-6 6M5 19l6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const ICON_X = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`;
   window.SHEET_X = `<button class="sheet-x" type="button" aria-label="Close">${ICON_X}</button>`;
+  const ICON_OUT = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  // one bar for every window: expand + name on the left, buttons + close on the right
+  window.SHEET_BAR = (t, year, right = "") => `<div class="xs-bar"><div class="xs-l"><button class="xs-btn xs-max" type="button" aria-label="Expand" aria-pressed="false">${ICON_FULL}</button><span class="xs-t">${t}${year ? `<span>${year}</span>` : ""}</span></div>
+        <div class="xs-btns">${right}${window.SHEET_X}</div></div>`;
   // home tile: same grey window as the case studies, the media fills it; only the name and year underneath
   window.EXP_TILE = ([id, t, year, src, poster, opens, , fit, hook], cls = "tile exp") => {
     const fc = fit ? ` ${fit}` : "";
@@ -508,8 +512,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
                 : o.video ? `<video class="xs-media" src="${o.video}" poster="${poster}" muted loop playsinline autoplay controls></video>`
                 : `<img class="xs-media" src="${o.img}" alt="${t}">`;
     return `<main class="xs" data-page="${id}">
-      <div class="xs-bar"><span class="xs-t">${t}<span>${year}</span></span>
-        <div class="xs-btns">${info ? `<button class="xs-btn xs-info" type="button" aria-label="About this project" aria-expanded="false">${ICON_I}</button>` : ""}${full ? `<a class="xs-btn" href="${full}" target="_blank" rel="noopener" aria-label="Open in a new tab">${ICON_FULL}</a>` : ""}${window.SHEET_X}</div></div>
+      ${window.SHEET_BAR(t, year, `${info ? `<button class="xs-btn xs-info" type="button" aria-label="About this project" aria-expanded="false">${ICON_I}</button>` : ""}${full ? `<a class="xs-btn" href="${full}" target="_blank" rel="noopener" aria-label="Open it in a new tab" title="Try it in a new tab">${ICON_OUT}</a>` : ""}`)}
       ${info ? `<p class="xs-about" hidden>${info}</p>` : ""}
       <div class="xs-stage${o.live ? " live" : ""}">${stage}</div></main>`;
   };
@@ -653,12 +656,16 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       if (k === keep || !isSheet(k)) return;
       el.querySelectorAll("iframe[data-src]").forEach((f) => f.removeAttribute("src"));   // stop the live prototype
       el.querySelectorAll("video").forEach((v) => v.pause());
+      el.classList.remove("max");
     });
     if (!keep) { document.documentElement.classList.remove("sheet-open"); bg.hidden = true; kick(); }
   }
   const closeNav = () => { if (route.backOK) history.back(); else location.hash = route.base === "about" ? "#about" : "#"; };
   bg.addEventListener("click", closeNav);
   document.addEventListener("click", (e) => { if (e.target.closest(".sheet-x")) { e.preventDefault(); closeNav(); } });
+  document.addEventListener("click", (e) => { const b = e.target.closest(".xs-max"); if (!b) return;
+    const m = b.closest("main"), on = m.classList.toggle("max"); b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", on ? "Make smaller" : "Expand");
+    setTimeout(() => window.FIT_FRAMES && window.FIT_FRAMES(), 380); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && document.documentElement.classList.contains("sheet-open")) closeNav(); });
   function route() {
     let h = location.hash.slice(1), toExp = false;
