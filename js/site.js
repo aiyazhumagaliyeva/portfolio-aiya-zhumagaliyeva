@@ -512,6 +512,21 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       ${info ? `<p class="xs-about" hidden>${info}</p>` : ""}
       <div class="xs-stage${o.live ? " live" : ""}">${stage}</div></main>`;
   };
+  // the live app is drawn at a laptop size (1280×800) and scaled down to fit the window, so it is never cut off
+  // the live app is drawn at laptop size (1280×800) and scaled to fit; the window shrinks around it so the margins stay even
+  window.FIT_FRAMES = () => {
+    document.querySelectorAll(".xs-stage.live").forEach((st) => {
+      const f = st.querySelector("iframe"), m = st.closest("main"); if (!f || !m) return;
+      if (innerWidth <= 760) { f.style.cssText = ""; m.style.cssText = ""; return; }
+      const W = 1280, H = 800, side = 14, bar = st.offsetTop || 64;
+      const sx = Math.max(56, (innerWidth - 1180) / 2), sy = Math.max(32, (innerHeight - 900) / 2);
+      const k = Math.min(1, (innerWidth - 2 * sx - 2 * side) / W, (innerHeight - 2 * sy - bar - side) / H);
+      const w = W * k + 2 * side, h = H * k + bar + side;
+      m.style.cssText = `left:${(innerWidth - w) / 2}px;right:auto;width:${w}px;top:${(innerHeight - h) / 2}px;bottom:auto;height:${h}px`;
+      f.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform:scale(${k});transform-origin:0 0`;
+    });
+  };
+  addEventListener("resize", () => window.FIT_FRAMES());
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".xs-info"); if (!b) return;
     const p = b.closest("main").querySelector(".xs-about"); p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden));
@@ -632,6 +647,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     document.documentElement.classList.add("sheet-open"); bg.hidden = false;
     s.classList.add("sheet"); s.scrollTop = 0;
     s.querySelectorAll("iframe[data-src]").forEach((f) => { if (f.getAttribute("src") !== f.dataset.src) f.src = f.dataset.src; });
+    window.FIT_FRAMES && requestAnimationFrame(window.FIT_FRAMES);
     s.querySelectorAll("video.xs-media").forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
     document.querySelectorAll("main:not(.sheet) video").forEach((v) => v.pause());   // the page underneath stops playing
   }
