@@ -1397,3 +1397,10 @@ main.cs.sheet > .xs-bar { margin-bottom: calc(60 * var(--u)); }
   -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%) content-box, linear-gradient(transparent 0, #000 9%, #000 91%, transparent 100%) content-box; mask-composite: intersect; }
 html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #80b0e6 !important; }
 [data-card="x-jello"] .xm { mix-blend-mode: normal; }
+/* ⓘ: hover (or focus/tap) shows a small skimmable note that pops out under it, on the right */
+.xs-tip { position: relative; display: grid; }
+.xs-tip .tip { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: 280px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.92);
+  border: 1px solid rgba(0,0,0,.06); box-shadow: 0 12px 30px -10px rgba(0,0,0,.25); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  font: 13px/1.45 var(--helv); color: #3f3f46; text-align: left; opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: top right; pointer-events: none; transition: opacity .2s, transform .25s var(--ease, ease); }
+.xs-tip:hover .tip, .xs-tip:focus-within .tip { opacity: 1; transform: none; }
+.xs-tip:hover .xs-info { background: #e8e8ed; }

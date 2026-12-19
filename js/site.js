@@ -512,8 +512,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
                 : o.video ? `<video class="xs-media" src="${o.video}" poster="${poster}" muted loop playsinline autoplay controls></video>`
                 : `<img class="xs-media" src="${o.img}" alt="${t}">`;
     return `<main class="xs" data-page="${id}">
-      ${window.SHEET_BAR(t, year, `${info ? `<button class="xs-btn xs-info" type="button" aria-label="About this project" aria-expanded="false">${ICON_I}</button>` : ""}${full ? `<a class="xs-btn" href="${full}" target="_blank" rel="noopener" aria-label="Open it in a new tab" title="Try it in a new tab">${ICON_OUT}</a>` : ""}`)}
-      ${info ? `<p class="xs-about" hidden>${info}</p>` : ""}
+      ${window.SHEET_BAR(t, year, `${info ? `<span class="xs-tip"><button class="xs-btn xs-info" type="button" aria-label="About this project">${ICON_I}</button><span class="tip" role="tooltip">${info}</span></span>` : ""}${full ? `<a class="xs-btn" href="${full}" target="_blank" rel="noopener" aria-label="Open it in a new tab" title="Try it in a new tab">${ICON_OUT}</a>` : ""}`)}
       <div class="xs-stage${o.live ? " live" : ""}">${stage}</div></main>`;
   };
   // the live app is drawn at a laptop size (1280×800) and scaled down to fit the window, so it is never cut off
@@ -529,7 +528,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   addEventListener("resize", () => window.FIT_FRAMES());
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".xs-info"); if (!b) return;
-    const p = b.closest("main").querySelector(".xs-about"); p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden));
+    const p = b.closest("main").querySelector(".xs-about"); if (!p) return; p.hidden = !p.hidden; b.setAttribute("aria-expanded", String(!p.hidden));
   });
   // "Also check out…" at the end of every case study: the next two case studies
   window.ALSO = (id) => {
