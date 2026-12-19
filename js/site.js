@@ -286,7 +286,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   function caseHTML(id) {
     const c = CASES[id];
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
-    return `<main class="cs${v}" data-page="${id}">${window.SHEET_BAR(c.title, (B_CARDS.find((b) => b.id === id) || {}).scope || "")}
+    return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK(id)}</header>
       <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}${window.ALSO(id)}</div>
       ${footHTML()}</main>`;
@@ -642,7 +642,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   /* Case studies and experiments open as a window over the page you're on (home or About), like liumichelle.com.
      Close: the X, a click outside, or Esc. The page underneath keeps its place. */
   const bg = document.createElement("div"); bg.className = "sheet-bg"; bg.hidden = true; document.body.appendChild(bg);
-  const isSheet = (n) => !!(CASES[n] || EXP_BY[n]);   // case studies and experiments both open as windows over the page
+  const isSheet = (n) => !!EXP_BY[n];   // only experiments open as a window; case studies are full pages
   function openSheet(s) {
     document.documentElement.classList.add("sheet-open"); bg.hidden = false;
     s.classList.add("sheet"); s.scrollTop = 0;
@@ -671,14 +671,14 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     let h = location.hash.slice(1), toExp = false;
     if (h === "experiments" || h === "playground") { h = ""; toExp = true; }   // Experiments now live on the home page
     const sheet = isSheet(h) ? h : null;
-    const base = sheet ? (route.base || "home") : (h === "about" ? "about" : "home");
+    const base = sheet ? (route.base || "home") : (h === "about" || CASES[h] ? h : "home");
     const baseEl = page(base);
     Object.entries(pages).forEach(([k, el]) => (el.hidden = !(k === base || k === sheet)));
     baseEl.hidden = false; setFrameUnits(baseEl);
     route.backOK = !!sheet && !route.sheet && route.base === base && route.started;   // opened from the page underneath → Back closes it
     if (sheet) { const s = page(sheet); s.hidden = false; setFrameUnits(s); closeSheets(sheet); openSheet(s); }
     else closeSheets(null);
-    document.title = (sheet ? (CASES[sheet] ? CASES[sheet].title : EXP_BY[sheet][1]) + " — " : base === "about" ? "About — " : "") + "Aiya Zhumagaliyeva";
+    document.title = (sheet ? EXP_BY[sheet][1] + " — " : CASES[base] ? CASES[base].title + " — " : base === "about" ? "About — " : "") + "Aiya Zhumagaliyeva";
     if (!sheet && route.base && route.base !== base) scrollTo(0, base === "home" ? route.homeY || 0 : 0);
     if (toExp) setTimeout(() => { const x = baseEl.querySelector("#experiments, .phb-exp"); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
     route.base = base; route.sheet = sheet; route.prev = sheet || base; route.started = true;
