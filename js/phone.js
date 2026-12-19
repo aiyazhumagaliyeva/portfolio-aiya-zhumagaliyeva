@@ -158,7 +158,7 @@
     const ext = typeof noLink === "string", el = noLink && !ext ? "div" : "a";
     const href = ext ? ` href="${noLink}" target="_blank" rel="noopener"` : noLink ? "" : ` href="#${id}"`;
     const arrow = ext ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
-    return `<${el} class="phb-tile"${href}>
+    return `<${el} class="phb-tile"${href} data-card="${id}">
       <span class="ph-card phb-card" style="width:${q(W)};height:${q(H)}"><span class="phb-sh">
         <span class="ph-card-m" style="left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}">${m}</span></span>${arrow}<span class="pill"><b>${t}</b> • ${hook}</span></span>
       <span class="phb-cap"><span class="phb-cap-row"><span class="phb-cap-t">${t}</span><span class="phb-cap-s">${hook}</span></span>${line ? `<span class="phb-cap-h">${line}</span>` : ""}</span></${el}>`;
