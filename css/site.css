@@ -1350,3 +1350,11 @@ html:not([data-site-theme="dark"]) :is([data-card] .card, [data-card] .phb-card,
 .pill { z-index: 5; }
 .hb .tile.exp .cap { padding: 0 13px; }
 @media (max-width: 760px) { .phb-xtile .cap { padding: 6px 2px 0; } .phb-xtile .cap-h { color: #a1a1aa; font-size: 14px; line-height: 1.35; } }
+
+/* experiment window floats in the middle of the screen with even space all around (like liumichelle.com) */
+@media (min-width: 761px) {
+  main.xs.sheet { --sx: max(56px, calc((100vw - 1180px) / 2)); --sy: max(40px, calc((100vh - 900px) / 2));
+    top: var(--sy); bottom: var(--sy); left: var(--sx); right: var(--sx); border-radius: 28px;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.25), 0 0 0 .5px rgba(0,0,0,.06), inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.95); }
+  main.xs.sheet .xs-stage { margin: 0 14px 14px; border-radius: 18px; }
+}
