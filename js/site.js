@@ -286,10 +286,10 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   function caseHTML(id) {
     const c = CASES[id];
     const v = c.v2 ? ` v2 ${c.v2.cls}" style="--hw:${c.v2.head};--cw:${c.v2.col};--hg:${c.v2.gap}` : "";
-    return `<main class="cs${v}" data-page="${id}">${window.SHEET_X}
+    return `<main class="cs${v}" data-page="${id}">${BACK}
       <header class="cs-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK(id)}</header>
       <div class="col${c.start ? " start" : ""}">${INTROS[id] ? (() => { const p = introParts(id); return `<div class="txt cs-intro">${p.lead}</div>${p.panel ? `<div class="show">${p.panel}</div>` : ""}<div class="txt cs-intro">${p.cap}</div>`; })() : ""}${c.blocks.map(blockHTML).join("")}${c.end === false ? "" : `<div class="cs-end"></div>`}${window.ALSO(id)}</div>
-      </main>`;
+      ${footHTML()}</main>`;
   }
 
   const BIO = `<p>My name is Aiya.<br>I'm a product designer and a senior at Parsons in NYC. I was born and raised in <a href="https://www.google.com/search?q=almaty%2C+kazakhstan" target="_blank" rel="noopener">Almaty, Kazakhstan,</a> where I grew up painting and exploring the world through art, from still lifes and portraits to sculptures and <a href="https://aiyapaints.cargo.site/" target="_blank" rel="noopener">human-size oil paintings</a>.</p>
@@ -468,7 +468,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     const arrow = c.href ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
     const fitData = ` data-rest="${c.rest.join(",")}" data-fit="${(c.fit || [0, c.rest[3]]).join(",")}"`;
     return `<${tag} class="tile${c.href ? " out" : ""}"${href} data-card="${c.id}"${fitData} aria-label="${c.title}${c.href ? " (opens in a new tab)" : ""}">
-      <div class="card stage"><span class="sh">${media}</span>${arrow}</div>
+      <div class="card stage"><span class="sh">${media}</span>${arrow}<span class="pill"><b>${c.title}</b> • ${c.scope || ""}</span></div>
       <div class="cap"><div class="cap-row"><span class="cap-t">${c.title}</span><span class="cap-s">${c.scope || ""}</span></div>${c.hook ? `<span class="cap-h">${c.hook}</span>` : ""}</div></${tag}>`;
   }
   /* ---------- Experiments live on the home page, under the case studies (like liumichelle.com).
@@ -479,17 +479,10 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026."],
     ["x-pomme", "Pomme", "2026", "assets/exp-pomme.mp4", "assets/exp-pomme-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/POMME/" },
       "Pomme is a productivity buddy that sits on your screen while you work. Log your tasks, check them off, and get things done with the little pomme! Pomme is French for apple.", "inset"],
-    ["x-apples", "Apples are from Almaty", "2026", "assets/arch-apples.mp4", "assets/arch-apples.jpg", { live: "https://aiyazhumagaliyeva.github.io/apple-is-from-almaty/" },
-      "A self-initiated project made to explore 3D media and creative coding. You can bounce the apple around the screen and read the phrase “Central Asia is considered the center of origin for apples due to the genetic variability in specimens there.”"],
     ["x-jello", "Jello", "2026", "assets/jello-card.mp4", "assets/jello-card-poster.webp", { video: "assets/jello-card.mp4", link: "https://github.com/aiyazhumagaliyeva/jello" },
       "A frosted jello blob on your phone that reacts when you tilt it and to the light around you."],
-    ["afterimage", "After the Image", "2025", "assets/exp-ati1.mp4", "assets/exp-ati1-poster.jpg", { case: "afterimage" }, "", "inset"],
-    ["open", "Open 10AM-8PM", "2026", "assets/open-book.mp4", "assets/open-book-poster.webp", { case: "open" }, ""],
-    ["x-change", "Change", "2024", "assets/arch-change.mp4", "assets/arch-change.jpg", { live: "https://aiyazhumagaliyeva.github.io/change/index.html" }, ""],
-    ["x-teatime", "Tea Time", "2026", "assets/arch-teatime.mp4", "assets/arch-teatime.webp", { video: "assets/arch-teatime.mp4" },
-      "A brand that aims to give a community to those who don’t like drinking coffee but still want to go on coffee dates and enjoy time with their friends over a cup of a hot drink."],
-    ["powerpoints", "PowerPoints", "2025", "assets/pp-card.png", "", { case: "powerpoints" }, ""],
-    ["x-jalgas", "Jalgas", "2026", "assets/arch-jalgas.webp", "", { img: "assets/arch-jalgas.webp" }, ""]
+    ["powerpoints", "PowerPoints", "2025", "assets/pp-card.png", "", { case: "powerpoints" }, ""]
+    // not product design, kept out of the home page (Dec 19): Apples are from Almaty, After the Image, Open 10AM-8PM, Change, Tea Time, Jalgas
   ];
   const EXP_BY = Object.fromEntries(EXPS.filter((x) => !x[5].case).map((x) => [x[0], x]));
   window.EXP_BY = EXP_BY; window.EXPS = EXPS;
@@ -503,8 +496,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     const m = /\.mp4$/.test(src) ? `<video class="xm${fc}" src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto></video>` : `<img class="xm${fc}" src="${src}" alt="" loading="lazy">`;
     const tag = opens.live ? `<span class="x-live">Live</span>` : "";
     return `<a class="${cls}" href="#${id}" data-card="${id}" aria-label="${t}">
-      <div class="card stage xstage">${m}${tag}</div>
-      <div class="cap"><div class="cap-row"><span class="cap-t">${t}</span><span class="cap-s">${year}</span></div></div></a>`;
+      <div class="card stage xstage">${m}${tag}<span class="pill"><b>${t}</b> • ${year}</span></div></a>`;
   };
   // the window that opens over the home page
   window.EXP_SHEET = (id) => {
@@ -634,7 +626,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   /* Case studies and experiments open as a window over the page you're on (home or About), like liumichelle.com.
      Close: the X, a click outside, or Esc. The page underneath keeps its place. */
   const bg = document.createElement("div"); bg.className = "sheet-bg"; bg.hidden = true; document.body.appendChild(bg);
-  const isSheet = (n) => !!(CASES[n] || EXP_BY[n]);
+  const isSheet = (n) => !!EXP_BY[n];   // only experiments open as a window; case studies are full pages
   function openSheet(s) {
     document.documentElement.classList.add("sheet-open"); bg.hidden = false;
     s.classList.add("sheet"); s.scrollTop = 0;
@@ -658,14 +650,14 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     let h = location.hash.slice(1), toExp = false;
     if (h === "experiments" || h === "playground") { h = ""; toExp = true; }   // Experiments now live on the home page
     const sheet = isSheet(h) ? h : null;
-    const base = sheet ? (route.base || "home") : (h === "about" ? "about" : "home");
+    const base = sheet ? (route.base || "home") : (h === "about" || CASES[h] ? h : "home");
     const baseEl = page(base);
     Object.entries(pages).forEach(([k, el]) => (el.hidden = !(k === base || k === sheet)));
     baseEl.hidden = false; setFrameUnits(baseEl);
     route.backOK = !!sheet && !route.sheet && route.base === base && route.started;   // opened from the page underneath → Back closes it
     if (sheet) { const s = page(sheet); s.hidden = false; setFrameUnits(s); closeSheets(sheet); openSheet(s); }
     else closeSheets(null);
-    document.title = (sheet ? (CASES[sheet] ? CASES[sheet].title : EXP_BY[sheet][1]) + " — " : base === "about" ? "About — " : "") + "Aiya Zhumagaliyeva";
+    document.title = (sheet ? EXP_BY[sheet][1] + " — " : CASES[base] ? CASES[base].title + " — " : base === "about" ? "About — " : "") + "Aiya Zhumagaliyeva";
     if (!sheet && route.base && route.base !== base) scrollTo(0, base === "home" ? route.homeY || 0 : 0);
     if (toExp) setTimeout(() => { const x = baseEl.querySelector("#experiments, .phb-exp"); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
     route.base = base; route.sheet = sheet; route.prev = sheet || base; route.started = true;

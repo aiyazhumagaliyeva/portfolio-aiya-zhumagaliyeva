@@ -160,7 +160,7 @@
     const arrow = ext ? `<svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
     return `<${el} class="phb-tile"${href}>
       <span class="ph-card phb-card" style="width:${q(W)};height:${q(H)}"><span class="phb-sh">
-        <span class="ph-card-m" style="left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}">${m}</span></span>${arrow}</span>
+        <span class="ph-card-m" style="left:${pct(x, W)};top:${pct(y, H)};width:${pct(w, W)};height:${pct(h, H)}">${m}</span></span>${arrow}<span class="pill"><b>${t}</b> • ${hook}</span></span>
       <span class="phb-cap"><span class="phb-cap-row"><span class="phb-cap-t">${t}</span><span class="phb-cap-s">${hook}</span></span>${line ? `<span class="phb-cap-h">${line}</span>` : ""}</span></${el}>`;
   };
   // phone top bar: "Aiya" + menu button that opens a full-page menu (like the Common Ground site)
@@ -196,7 +196,7 @@
       <div class="ph-col">${window.PG2_ON ? `<div class="pg2-col">${window.PG2_LIST()}</div>` : `<div class="pg-list">${window.PLAY_LIST()}</div>`}${foot}</div></main>`,
     case: (id, back, foot) => {
       const c = CASES[id] || window.PH_FROM_DESK(id);
-      return `<main data-page="${id}" class="ph ph-cs">${window.SHEET_X}
+      return `<main data-page="${id}" class="ph ph-cs">${back}
         <div class="ph-col ph-col-cs">
           <div class="ph-stack" style="gap:${p(23)}">
             <header class="ph-head"><h1>${c.title}</h1><p>${c.when}</p>${window.CS_LINK ? window.CS_LINK(id) : ""}</header>
@@ -204,6 +204,7 @@
             ${c.body.join("")}
           </div>
           ${window.ALSO(id)}
+          ${foot}
         </div></main>`;
     },
     about: (back, foot) => `<main data-page="about" class="ph phb-page ab2-page"><div class="phb-head">${PHB_HEAD}</div><div class="ph-col">${window.ABOUT2()}${foot}</div></main>`,
