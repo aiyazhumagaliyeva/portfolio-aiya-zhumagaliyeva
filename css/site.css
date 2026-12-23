@@ -1423,3 +1423,36 @@ html:not([data-site-theme="dark"]) [data-card="lovesigns"] :is(.card, .phb-card)
 .tile.exp .cap, .phb-xtile .cap { display: none !important; }
 @media (max-width: 760px) { .xstage .x-name { left: 12px; bottom: 11px; font-size: 14px; } .xstage .x-arrow { right: 11px; top: 11px; width: 20px; height: 20px; } }
 html:not([data-site-theme="dark"]) [data-card="aleem"] :is(.card, .phb-card) { background: #fbeee0 !important; }
+
+/* "You can contact me through ____ ▾" */
+.reach { font-family: var(--helv); color: #6e6e73; line-height: 1.5; position: relative; }
+.hb .hb-side > .reach { margin-top: calc(24 * var(--tk)); font-size: calc(18 * var(--tk)); }
+.phb .reach { margin-top: calc(12 * var(--q)); font-size: calc(16 * var(--q)); }
+.reach-b { position: relative; display: inline-block; }
+.reach-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #1d1d1f; border-bottom: 1px solid #1d1d1f; padding: 0 1px; line-height: 1.25; }
+.reach-btn svg { width: .75em; height: .75em; transition: transform .25s; }
+.reach-b.open .reach-btn svg { transform: rotate(180deg); }
+.reach-b:not(.set) .reach-v { color: #a1a1aa; letter-spacing: 1px; }
+.reach-btn:focus-visible { outline: 2px solid #4d9bf6; outline-offset: 2px; border-radius: 3px; }
+.reach-list { position: absolute; z-index: 40; left: -8px; top: calc(100% + 6px); min-width: 230px; padding: 6px; border-radius: 14px; display: grid;
+  background: rgba(255,255,255,.95); border: 1px solid rgba(0,0,0,.06); box-shadow: 0 14px 34px -12px rgba(0,0,0,.28); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: top left; pointer-events: none; transition: opacity .18s, transform .22s; }
+.reach-b.open .reach-list { opacity: 1; transform: none; pointer-events: auto; }
+.reach-list button { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 14px; padding: 8px 10px; border-radius: 9px; color: #1d1d1f; font-size: 14px; }
+.reach-list button span { color: #a1a1aa; font-size: 13px; }
+.reach-list button:hover, .reach-list button:focus-visible { background: #f2f2f5; }
+.reach-go { display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin-left: 4px; vertical-align: -.2em; color: #1d1d1f; }
+.reach-go svg { width: 100%; height: 100%; }
+.reach-go.pop { animation: reachPop .45s cubic-bezier(.2,1.5,.4,1); }
+@keyframes reachPop { from { transform: scale(.4) rotate(-30deg); opacity: 0; } }
+.reach-go:hover { transform: translate(2px, -2px); transition: transform .2s; }
+html[data-site-theme="dark"] .reach-btn, html[data-site-theme="dark"] .reach-go { color: #f5f5f7; border-color: #f5f5f7; }
+
+/* LoveSigns: the bubble on the dark window is solid enough that the year reads */
+[data-card="lovesigns"] .pill { background: rgba(255,255,255,.94) !important; }
+[data-card="lovesigns"] .pill, [data-card="lovesigns"] .pill b { color: #18181b; }
+[data-card="lovesigns"] .pill { color: #71717a !important; }
+
+/* Experiments: rows as close as the columns (no captions under them any more) */
+@media (min-width: 761px) { .hb .exp-cards { row-gap: calc(30 * var(--k)) !important; column-gap: calc(30 * var(--k)) !important; } }
+@media (max-width: 760px) { .phb-exp { display: grid; gap: calc(14 * var(--q)); } }

@@ -176,6 +176,7 @@
     ${PHB_HEAD}
     <p class="phb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
     <p class="phb-now">Right now exploring how people interact with each other and AI.</p>
+    ${window.REACH_HTML}
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
       <div class="phb-exp" id="experiments">${window.EXPS.map((x) => window.EXP_TILE(x, "phb-xtile")).join("")}</div>
       ${window.PHONE_FOOT_B(links)}</div></main>`;

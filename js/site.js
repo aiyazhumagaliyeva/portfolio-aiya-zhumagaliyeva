@@ -540,11 +540,24 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       `<a class="also-card" href="#${c.id}"><span class="also-img"><img src="${c.poster || c.src}" alt="" loading="lazy"></span><span class="also-t">${c.title}<span>${c.scope}</span></span><span class="also-h">${c.hook}</span></a>`).join("")}</div></section>`;
   };
 
+  // fill-in-the-blank contact line: pick a way to reach me from the little drop-down, then follow the arrow
+  const REACH = [["Instagram", LINKS.instagram, "@aiya_zhuma"], ["LinkedIn", LINKS.linkedin, "aiya-zhumagaliyeva"], ["email", LINKS.email, "reachaiya@gmail.com"]];
+  window.REACH_HTML = `<div class="reach">You can contact me through <span class="reach-b"><button type="button" class="reach-btn" aria-haspopup="listbox" aria-expanded="false"><span class="reach-v">______</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="reach-list" role="listbox">${REACH.map(([n, h, v]) => `<button type="button" role="option" data-h="${h}" data-n="${n}">${n}<span>${v}</span></button>`).join("")}</span></span><a class="reach-go" href="#" aria-label="Open" hidden><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`;
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".reach-btn"), opt = e.target.closest(".reach-list [role=option]");
+    document.querySelectorAll(".reach-b.open").forEach((b) => { if (!b.contains(e.target)) { b.classList.remove("open"); b.querySelector(".reach-btn").setAttribute("aria-expanded", "false"); } });
+    if (btn) { const b = btn.parentElement, on = b.classList.toggle("open"); btn.setAttribute("aria-expanded", String(on)); }
+    if (opt) { const r = opt.closest(".reach"), b = opt.closest(".reach-b"), go = r.querySelector(".reach-go");
+      r.querySelector(".reach-v").textContent = opt.dataset.n; b.classList.remove("open"); b.classList.add("set");
+      go.href = opt.dataset.h; go.hidden = false; if (!opt.dataset.h.startsWith("mailto:")) { go.target = "_blank"; go.rel = "noopener"; } else go.removeAttribute("target");
+      go.classList.remove("pop"); void go.offsetWidth; go.classList.add("pop"); }
+  });
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
+      ${window.REACH_HTML}
       <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a></nav>
     </aside>
     <div class="hb-col">
