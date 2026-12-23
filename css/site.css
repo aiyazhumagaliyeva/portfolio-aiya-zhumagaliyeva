@@ -1615,3 +1615,19 @@ html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f
 /* hover no longer shrinks the case windows, so the description stays exactly on the window's left edge */
 @media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile:hover .card, .hb .cards:not(.exp-cards) a:hover .card { transform: none !important; } }
 @media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile:hover .card, .hb .cards:not(.exp-cards) .tile:focus-visible .card { scale: none !important; } }
+/* Dec 24 (7): no shrink — on hover the window's bottom rises to make room for the one-line description,
+   so no space is reserved under the windows and rows can use the same gap as columns */
+@media (min-width: 761px) {
+  .hb .cards:not(.exp-cards) .tile { position: relative; --rise: 30px; }
+  .hb .cards:not(.exp-cards) .tile .card { clip-path: inset(0 0 0 0 round 22px); transition: clip-path .45s cubic-bezier(.2,.7,.2,1); }
+  .hb .cards:not(.exp-cards) .tile .pill { transition: translate .45s cubic-bezier(.2,.7,.2,1); }
+  .hb .cards:not(.exp-cards) .tile:is(:hover, :focus-visible) .card { clip-path: inset(0 0 var(--rise) 0 round 22px); }
+  .hb .cards:not(.exp-cards) .tile:is(:hover, :focus-visible) .pill { translate: 0 calc(-1 * var(--rise)); }
+  .hb .cards:not(.exp-cards) .tile .cap { position: absolute !important; left: 0; right: 0; bottom: 0; height: var(--rise); margin: 0 !important;
+    display: flex; align-items: flex-end; pointer-events: none; }
+  .hb .cards:not(.exp-cards) .tile .cap-h { line-height: 1.2; transform: none !important; }
+}
+@media (min-width: 761px) { .hb .exp-head { margin-top: calc(62 * var(--k)) !important; } }
+@media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile .cap { top: auto !important; bottom: 0 !important; justify-content: flex-start !important; padding: 0 !important; } .hb .cards:not(.exp-cards) .tile .cap-h { margin: 0 !important; width: 100%; max-width: none !important; text-align: left !important; } }
+@media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile { --rise: 32px; } .hb .cards:not(.exp-cards) .tile .cap { align-items: flex-end !important; } .hb .cards:not(.exp-cards) .tile .cap-h { line-height: 18px !important; padding: 0 !important; } }
+@media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile .cap-h { position: absolute !important; left: 0 !important; right: 0; bottom: 1px !important; top: auto !important; translate: none !important; } }
