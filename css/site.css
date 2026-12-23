@@ -1679,3 +1679,9 @@ html[data-site-theme="dark"] .reach-hints a:hover, html[data-site-theme="dark"] 
 html[data-site-theme="dark"] :is(.reach-chev, .reach-go, .reach-hints button:hover, .reach-hints button.hit) { color: #f5f5f7; }
 .reach-in { width: 4em; } .reach-b { white-space: nowrap; }
 @media (max-width: 760px) { .reach-b { display: inline; } .reach-hints { position: static; display: none; padding: 4px 0 0 0; } .reach-b.open .reach-hints { display: flex; } }
+/* send arrow sits in a thin circle so it reads as one button */
+.reach-go { width: 1.3em; height: 1.3em; margin-left: 8px; vertical-align: -.3em; border: 1px solid currentColor; border-radius: 50%; box-sizing: border-box; transition: background-color .2s, color .2s; }
+.reach-go svg { width: 62%; height: 62%; }
+.reach-go:hover { translate: none; background: #1d1d1f; color: #fff; border-color: #1d1d1f; }
+html[data-site-theme="dark"] .reach-go:hover { background: #f5f5f7; color: #1d1d1f; border-color: #f5f5f7; }
+.reach-go { vertical-align: -.18em; width: 1.2em; height: 1.2em; }
