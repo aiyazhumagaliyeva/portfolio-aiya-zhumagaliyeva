@@ -1709,3 +1709,12 @@ html[data-site-theme="dark"] .reach-go .rg-knob svg { color: currentColor; }
   main.ab-hb .hb-side-min .hb-nav a[aria-current="page"] { color: inherit; }
 }
 @media (max-width: 760px) { main.phb-page .phb-head { padding-top: 0 !important; } }
+/* phone menu: "I am also on" as a plain list of links under the main menu */
+.phb-also { display: none; }
+@media (max-width: 760px) {
+  .phb-full:not([hidden]) .phb-also { display: flex; position: absolute; left: 0; right: 0; bottom: calc(48 * var(--q) + env(safe-area-inset-bottom, 0px));
+    flex-direction: column; align-items: center; gap: calc(10 * var(--q)); font-family: var(--font); font-size: calc(17 * var(--q)); }
+  .phb-also span { color: #a1a1aa; margin-bottom: calc(4 * var(--q)); }
+  .phb-also a { color: #1d1d1f; text-decoration: none; }
+  html[data-site-theme="dark"] .phb-also a { color: #f5f5f7; }
+}
