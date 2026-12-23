@@ -1701,3 +1701,4 @@ html[data-site-theme="dark"] .reach-go .rg-knob svg { color: #1d1d1f; }
 .reach-go .rg-knob { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; background: none; display: grid; place-items: center; }
 .reach-go .rg-knob svg { width: .8em; height: .8em; color: currentColor; }
 html[data-site-theme="dark"] .reach-go .rg-knob svg { color: currentColor; }
+@media (min-width: 761px) { .hb .exp-head h2 { margin-left: 0.25% !important; } }
