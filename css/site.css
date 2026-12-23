@@ -1580,3 +1580,7 @@ a.exp:hover .xm, a.phb-xtile:hover .xm { transform: none !important; }
 html:not([data-site-theme="dark"]) [data-card="aleem"] :is(.card, .phb-card) {
   background: radial-gradient(75% 95% at 0% 0%, var(--l) 0%, color-mix(in srgb, var(--l) 55%, transparent) 30%, color-mix(in srgb, var(--l) 0%, transparent) 62%),
               linear-gradient(135deg, var(--b) 40%, var(--d) 100%) !important; }
+[data-card="aleem"] { --l: #fff1a8; --b: #f8de5e; --d: #f0cd3e; }   /* Oki: more saturated yellow */
+/* Pomme and Apples back to their own neutral backgrounds (no blush) */
+html:not([data-site-theme="dark"]) [data-card="x-pomme"] .card { background: #faf7ef !important; }
+html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f4f4f6 !important; }
