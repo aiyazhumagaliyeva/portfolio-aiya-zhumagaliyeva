@@ -145,10 +145,10 @@
   /* TRY phone layout (Figma "iPhone 18 Pro - 1", 517:351, 402 wide → --q). Same content: menu button, intro, 3 cards, footer. */
   const q = (n) => `calc(${n} * var(--q))`;
   const BCARDS = [   // [id, title, src, poster, video, card w, h, media x, y, w, h, year, link (0 = case study, 1 = none, URL = outside), mask]
-    ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 330, 16.5, 65, 328, 200, "2026", 0, "assets/cg-card-mask.png", "A live map of anonymous “I wish I could…” notes. Research, design and code."],
-    ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 330, 35.5, -45.8, 289.9, 421.2, "2025", 0, "assets/orderly-card-mask.png", "An app that helps international students keep in touch across time zones. Research and UX."],
-    ["aleem", "Oki (Aleem)", "assets/aleem-card.webp", "", 0, 361, 330, 34.3, 30, 292.5, 270, "2025–26", 0, "", "Founding designer at a startup whose AI English app hit #1 in Central Asia. Worked with founders and developers."],
-    ["lovesigns", "LoveSigns", "assets/lovesigns-card.webp", "", 0, 361, 330, 16.5, 63, 328, 204, "2026", 0, "", "Sole designer on a live astrology site. UX research, wireframes, visual system."]
+    ["commonground", "Common Ground", "assets/cg-card.mp4", "assets/cg-card-poster.webp", 1, 361, 330, 16.5, 65, 328, 200, "2026", 0, "assets/cg-card-mask.png", "A live map of anonymous “I wish I could…” notes."],
+    ["orderly", "Orderly", "assets/orderly-card.mp4", "assets/orderly-card-poster.webp", 1, 361, 330, 35.5, -45.8, 289.9, 421.2, "2025", 0, "assets/orderly-card-mask.png", "Helping international students keep in touch across time zones."],
+    ["aleem", "Oki (Aleem)", "assets/aleem-card.webp", "", 0, 361, 330, 34.3, 30, 292.5, 270, "2025–26", 0, "", "Founding designer of an AI English app that hit #1 in Central Asia."],
+    ["lovesigns", "LoveSigns", "assets/lovesigns-card.webp", "", 0, 361, 330, 16.5, 63, 328, 204, "2026", 0, "", "Sole designer on a live astrology site, from research to visual system."]
   ];
   // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath
   const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, hook, noLink, mask, line]) => {
@@ -178,7 +178,7 @@
     <p class="phb-now">Right now exploring how people interact with each other and AI.</p>
     ${window.REACH_HTML}
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
-      <section class="exp-head" id="experiments"><h2>Experiments</h2><p>Small things I build to test an idea. Most of them are live, so you can open and play with them.</p></section><div class="phb-exp">${window.EXPS.map((x) => window.EXP_TILE(x, "phb-xtile")).join("")}</div>
+      <section class="exp-head" id="experiments"><h2>Experiments</h2></section><div class="phb-exp">${window.EXPS.map((x) => window.EXP_TILE(x, "phb-xtile")).join("")}</div>
       ${window.PHONE_FOOT_B(links)}</div></main>`;
   // the same footer on every phone page
   window.PHONE_FOOT_B = (links) => window.FOOT_ON === false ? `<footer class="phb-links"><a href="${links.email}">reachaiya@gmail.com</a>${window.RESUME_LINK || ""}<a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${links.github}" target="_blank" rel="noopener">GitHub</a><a href="${links.instagram}" target="_blank" rel="noopener">Instagram</a></footer>` : `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>

@@ -1471,3 +1471,30 @@ p, li, figcaption, .cap-h, .phb-cap-h, .also-h, .tip, .hb-intro, .hb-now, .phb-i
 @media (min-width: 761px) { .hb .exp-head { margin: calc(90 * var(--k)) 0 calc(-10 * var(--k)); padding: 0 calc(30 * var(--k)); } .hb .exp-cards { margin-top: calc(24 * var(--k)) !important; } }
 @media (max-width: 760px) { .phb .exp-head { margin: calc(40 * var(--q)) 0 calc(14 * var(--q)); } .phb .exp-head h2 { font-size: calc(18 * var(--q)); } .phb .exp-head p { font-size: calc(14.7 * var(--q)); max-width: none; margin-top: calc(4 * var(--q)); } }
 html[data-site-theme="dark"] .exp-head h2 { color: #f5f5f7; }
+
+/* ===== Dec 24: the liumichelle.com window system =====
+   wide windows (678 × 367.6), one even 24px gap, one-line description that fades in under the window on hover,
+   the window presses in a touch (scale .99) instead of raising */
+@media (min-width: 761px) {
+  .hb .cards:not(.exp-cards) { column-gap: calc(24 * var(--k)) !important; row-gap: calc(24 * var(--k)) !important; }
+  .hb .cards:not(.exp-cards) .tile { width: calc((100% - 24 * var(--k)) / 2) !important; position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .hb .tile .card { aspect-ratio: 678 / 367.6 !important; border-radius: 26px !important; transition: scale .3s cubic-bezier(.4,0,.2,1); }
+  .hb .tile:hover .card, .hb .tile:focus-visible .card { scale: .99; }
+  .hb .tile:hover .m, .hb .tile:focus-visible .m { transform: none !important; }
+  .hb .cards:not(.exp-cards) .tile .cap { position: static !important; padding: 0 14px; min-height: 0; }
+  .hb .tile .cap-h { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: calc(16 * var(--tk)); line-height: 1.4; color: #a1a1aa;
+    opacity: 0; transform: translateY(-4px); transition: opacity .3s ease-out, transform .3s ease-out; }
+  .hb .tile:hover .cap-h, .hb .tile:focus-visible .cap-h { opacity: 1; transform: none; }
+  .hb .exp-cards { column-gap: calc(24 * var(--k)) !important; row-gap: calc(24 * var(--k)) !important; }
+  .hb .exp-cards .tile { width: calc((100% - 2 * 24 * var(--k)) / 3) !important; }
+  .hb .exp-cards .card { border-radius: 22px !important; }
+  .hb .exp-head { margin: calc(70 * var(--k)) 0 0 !important; padding: 0 14px !important; }
+  .hb .exp-cards { margin-top: calc(16 * var(--k)) !important; }
+}
+/* All Water: the window and the video share one blue (#90b6e7) */
+html:not([data-site-theme="dark"]) [data-card="x-allwater"] .card { background: #90b6e7 !important; }
+[data-card="x-allwater"] .xm { filter: url(#aw-tint); }
+@media (min-width: 761px) {
+  .hb .exp-cards .tile .card { aspect-ratio: 4 / 3 !important; }
+  .hb .exp-head { padding: 0 calc(30 * var(--k)) !important; margin-top: calc(56 * var(--k)) !important; }
+}
