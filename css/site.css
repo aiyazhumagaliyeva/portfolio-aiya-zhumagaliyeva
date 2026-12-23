@@ -1571,3 +1571,7 @@ html:not([data-site-theme="dark"]) [data-card="x-pomme"] .card { background: #fb
 html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f7dcd8 !important; }
 :is([data-card="x-allwater"], [data-card="x-pomme"], [data-card="x-apples"]) .card::after { content: none !important; }
 :is([data-card="x-allwater"], [data-card="x-pomme"], [data-card="x-apples"]) .card { box-shadow: none !important; }
+/* experiments hover: only the window presses in a touch; the laptop/phone inside stays the same size */
+a.exp:hover .xm, a.phb-xtile:hover .xm { transform: none !important; }
+.hb .exp-cards .tile .card { transition: scale .3s cubic-bezier(.4,0,.2,1); }
+.hb .exp-cards .tile:hover .card { scale: .99; }
