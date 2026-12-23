@@ -549,7 +549,10 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   window.REACH_HTML = `<div class="reach">I am also on <span class="reach-b"><input class="reach-in" type="text" autocomplete="off" spellcheck="false" aria-label="Where else to find me" placeholder="______" size="6"><button type="button" class="reach-chev" aria-label="Show options" tabindex="-1">${CHEV}</button><a class="reach-go" href="#" target="_blank" rel="noopener" aria-label="Open" hidden>${GO}</a><span class="reach-hints" role="listbox">${REACH.map(([n, h]) => `<button type="button" role="option" data-h="${h}" data-n="${n.toLowerCase()}">${n}</button>`).join("")}</span></span></div>`;
   const reachCtx = document.createElement("canvas").getContext("2d");
   const reachFit = (i) => { const cs = getComputedStyle(i); reachCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const t = i.value || i.placeholder; i.style.width = Math.ceil(reachCtx.measureText(t).width + (i.value ? 0 : t.length * .5) + 2) + "px"; };
+    if (i.value) { i.style.width = Math.ceil(reachCtx.measureText(i.value).width + 2) + "px"; return; }
+    // empty: the blank is as long as "Instagram", filled with underscores
+    const w = reachCtx.measureText("Instagram").width, u = reachCtx.measureText("_").width + .5;
+    i.placeholder = "_".repeat(Math.max(3, Math.round(w / u))); i.style.width = Math.ceil(w + 2) + "px"; };
   const reachFitAll = () => document.querySelectorAll(".reach-in").forEach(reachFit);
   new MutationObserver(reachFitAll).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener("resize", reachFitAll); document.fonts && document.fonts.ready.then(reachFitAll);
