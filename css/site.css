@@ -1594,3 +1594,11 @@ html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f
 [data-card="lovesigns"] { --l: #ffd0e5; --b: #ff95c3; --d: #f681b4; }
 [data-card="aleem"]     { --l: #fffde8; --b: #fbf9cb; --d: #fbf9cb; }
 [data-card="lovesigns"] .pill { background: rgba(255,255,255,.95) !important; }
+/* LoveSigns back to the lighter pink */
+[data-card="lovesigns"] { --l: #fff6fa; --b: #f6d9e7; --d: #ecc3d6; }
+/* one left edge: descriptions and the Experiments heading start exactly at the window's left edge */
+@media (min-width: 761px) {
+  .hb .cards:not(.exp-cards) .tile .cap { padding: 0 !important; }
+  .hb .exp-head { padding: 0 !important; margin-left: 0 !important; }
+}
+@media (min-width: 761px) { .hb .exp-head { padding-left: calc(30 * var(--k)) !important; } }
