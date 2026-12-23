@@ -1463,3 +1463,5 @@ html[data-site-theme="dark"] .reach-btn, html[data-site-theme="dark"] .reach-go 
 /* experiments: tighter grid */
 @media (min-width: 761px) { .hb .exp-cards { row-gap: calc(16 * var(--k)) !important; column-gap: calc(16 * var(--k)) !important; } .hb .exp-cards .tile { width: calc((100% - 2 * 16 * var(--k)) / 3); } }
 @media (max-width: 760px) { .phb-exp { gap: calc(10 * var(--q)); } }
+/* rule: no orphans (a single word alone on the last line) in any description */
+p, li, figcaption, .cap-h, .phb-cap-h, .also-h, .tip, .hb-intro, .hb-now, .phb-intro, .phb-now { text-wrap: pretty; }

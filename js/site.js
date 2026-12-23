@@ -792,3 +792,20 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   app.addEventListener("pointerover", (e) => { const t = e.target.closest(".hb .tile"); if (t) fitHover(t); });
   app.addEventListener("focusin", (e) => { const t = e.target.closest(".hb .tile"); if (t) fitHover(t); });
 })();
+
+// Rule: no orphans. Glue the last two words of every description together (backup for browsers without text-wrap: pretty).
+(() => {
+  const SEL = "p, li, figcaption, .cap-h, .phb-cap-h, .also-h, .tip";
+  const glue = (el) => {
+    if (el.dataset.noOrphan || el.closest(".reach")) return;
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null, n;
+    while ((n = walk.nextNode())) if (n.nodeValue.trim()) last = n;
+    if (!last) return;
+    const t = last.nodeValue.replace(/\s+$/, ""), i = t.lastIndexOf(" ");
+    if (i > 0 && t.slice(i + 1).length < 16) last.nodeValue = t.slice(0, i) + "\u00a0" + t.slice(i + 1) + last.nodeValue.slice(t.length);
+    el.dataset.noOrphan = "1";
+  };
+  const run = (root) => root.querySelectorAll && root.querySelectorAll(SEL).forEach(glue);
+  const start = () => { run(document); new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((a) => { if (a.nodeType === 1) { if (a.matches(SEL)) glue(a); run(a); } }))).observe(document.body, { childList: true, subtree: true }); };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+})();
