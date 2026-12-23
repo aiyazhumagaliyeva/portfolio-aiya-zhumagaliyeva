@@ -1575,3 +1575,8 @@ html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f
 a.exp:hover .xm, a.phb-xtile:hover .xm { transform: none !important; }
 .hb .exp-cards .tile .card { transition: scale .3s cubic-bezier(.4,0,.2,1); }
 .hb .exp-cards .tile:hover .card { scale: .99; }
+/* Oki: a brighter, clearly yellow version of the path colour (it read as white before) */
+[data-card="aleem"] { --l: #fff6c8; --b: #f9ea8f; --d: #f1dc6c; }
+html:not([data-site-theme="dark"]) [data-card="aleem"] :is(.card, .phb-card) {
+  background: radial-gradient(75% 95% at 0% 0%, var(--l) 0%, color-mix(in srgb, var(--l) 55%, transparent) 30%, color-mix(in srgb, var(--l) 0%, transparent) 62%),
+              linear-gradient(135deg, var(--b) 40%, var(--d) 100%) !important; }
