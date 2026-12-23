@@ -1718,3 +1718,10 @@ html[data-site-theme="dark"] .reach-go .rg-knob svg { color: currentColor; }
   .phb-also a { color: #1d1d1f; text-decoration: none; }
   html[data-site-theme="dark"] .phb-also a { color: #f5f5f7; }
 }
+/* phone: experiments as tall as the project windows; one smaller rhythm for all gaps */
+@media (max-width: 760px) {
+  .phb-cards { gap: 22px !important; }
+  .phb .exp-head { margin: 0 0 -10px !important; }
+  .phb-exp { gap: 22px !important; }
+  .phb-xtile .card { aspect-ratio: auto !important; width: calc(361 * var(--q)) !important; height: calc(330 * var(--q)) !important; }
+}
