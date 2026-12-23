@@ -1602,3 +1602,11 @@ html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f
   .hb .exp-head { padding: 0 !important; margin-left: 0 !important; }
 }
 @media (min-width: 761px) { .hb .exp-head { padding-left: calc(30 * var(--k)) !important; } }
+/* Dec 24 (6): calmer yellow, a bit more pink in LoveSigns, smaller corners that still nest (22 = 14 + 8) */
+[data-card="commonground"] { --l: #fff7dc; --b: #ffecac; --d: #ffe394; }
+[data-card="lovesigns"]    { --l: #fdeef5; --b: #f4cbdf; --d: #e9b2cd; }
+@media (min-width: 761px) {
+  .hb .hb-hero, .hb .tile .card, .hb .exp-cards .card { border-radius: 22px !important; }
+  .hb .tile .card .pill { left: 8px !important; bottom: 8px !important; border-radius: 14px !important; }
+}
+@media (max-width: 760px) { .phb-card, .phb-xtile .card { border-radius: 20px !important; } .phb-card .pill, .phb .card .pill { left: 7px !important; bottom: 7px !important; border-radius: 13px !important; } }
