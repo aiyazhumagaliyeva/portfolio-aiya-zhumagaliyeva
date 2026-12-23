@@ -1767,3 +1767,12 @@ html[data-site-theme="dark"] .rp-btn svg { color: #f5f5f7; }
   .phb-full-items .reach-ph, .phb-full-items .rp-btn { color: #000 !important; }
   html[data-site-theme="dark"] .phb-full-items .reach-ph, html[data-site-theme="dark"] .phb-full-items .rp-btn { color: #f5f5f7 !important; }
 }
+/* phone menu: left-aligned under "Aiya" (same left edge as the page), like the desktop side menu */
+@media (max-width: 760px) {
+  .phb-full-items { left: calc((100vw - 361 * var(--q)) / 2) !important; right: auto !important; top: calc(110 * var(--q) + env(safe-area-inset-top, 0px)) !important;
+    transform: none !important; align-items: flex-start !important; gap: calc(18 * var(--q)) !important; }
+  .phb-full-items > a, .phb-full-items .reach-ph { font-size: calc(28 * var(--q)) !important; text-align: left; }
+  .phb-full-items .rp-pop { left: 0; translate: 0 -4px; }
+  .phb-full-items .rp-b.open .rp-pop { translate: 0 0; }
+  .phb-full-items .rp-pop a { justify-content: flex-start; font-size: calc(22 * var(--q)); padding: 0 20px; }
+}

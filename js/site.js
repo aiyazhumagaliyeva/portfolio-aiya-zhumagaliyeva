@@ -554,8 +554,8 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
 
   // "I am also on ___": a place to type; on focus, plain hints appear below (no box). Typing filters them,
   // click a hint or press Enter to open it.
-  const X_URL = "https://x.com/";   // TODO: Aiya's X handle
-  const REACH = [["Instagram", LINKS.instagram], ["X", X_URL], ["LinkedIn", LINKS.linkedin], ["GitHub", LINKS.github]];
+  const X_URL = "https://x.com/aiya_zhuma";
+  const REACH = [["X", X_URL], ["GitHub", LINKS.github], ["Instagram", LINKS.instagram], ["LinkedIn", LINKS.linkedin]];
   const CHEV = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const GO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   window.REACH_HTML = `<div class="reach">I am also on <span class="reach-b"><input class="reach-in" type="text" autocomplete="off" spellcheck="false" aria-label="Where else to find me" placeholder="______" size="6"><button type="button" class="reach-chev" aria-label="Show options" tabindex="-1">${CHEV}</button><a class="reach-go" href="#" target="_blank" rel="noopener" aria-label="Open" hidden><span class="rg-knob">${GO}</span></a><span class="reach-hints" role="listbox">${REACH.map(([n, h]) => `<button type="button" role="option" data-h="${h}" data-n="${n.toLowerCase()}">${n}</button>`).join("")}</span></span></div>`;
