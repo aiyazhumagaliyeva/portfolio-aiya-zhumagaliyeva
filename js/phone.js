@@ -169,7 +169,7 @@
       <button class="phb-menu" type="button" aria-label="Open the menu" aria-expanded="false"><img src="assets/menu.svg" alt=""></button></header>
     <div class="phb-full" hidden>
       <div class="phb-full-top"><a class="phb-name" href="#">Aiya</a><button class="phb-close" type="button" aria-label="Close the menu"><img src="assets/close.svg" alt=""></button></div>
-      <nav class="phb-full-items"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="https://drive.google.com/file/d/1MWNHI_hF2iFlGssFl_Fzegf-QyAklVxn/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav>
+      <nav class="phb-full-items"><a href="#about">About</a><a href="https://drive.google.com/file/d/1MWNHI_hF2iFlGssFl_Fzegf-QyAklVxn/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav>
     </div>`;
   window.PHB_HEAD = PHB_HEAD;
   window.PHONE_HOME_B = (links) => `<main data-page="home" class="ph phb home">
@@ -178,7 +178,7 @@
     <p class="phb-now">Right now exploring how people interact with each other and AI.</p>
     ${window.REACH_HTML}
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
-      <div class="phb-exp" id="experiments">${window.EXPS.map((x) => window.EXP_TILE(x, "phb-xtile")).join("")}</div>
+      <section class="exp-head" id="experiments"><h2>Experiments</h2><p>Small things I build to test an idea. Most of them are live, so you can open and play with them.</p></section><div class="phb-exp">${window.EXPS.map((x) => window.EXP_TILE(x, "phb-xtile")).join("")}</div>
       ${window.PHONE_FOOT_B(links)}</div></main>`;
   // the same footer on every phone page
   window.PHONE_FOOT_B = (links) => window.FOOT_ON === false ? `<footer class="phb-links"><a href="${links.email}">reachaiya@gmail.com</a>${window.RESUME_LINK || ""}<a href="${links.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${links.github}" target="_blank" rel="noopener">GitHub</a><a href="${links.instagram}" target="_blank" rel="noopener">Instagram</a></footer>` : `<footer class="phb-foot" data-sky="foot"><canvas class="sky"></canvas><div class="apple-slot"></div>

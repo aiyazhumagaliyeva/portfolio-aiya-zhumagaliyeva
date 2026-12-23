@@ -1465,3 +1465,9 @@ html[data-site-theme="dark"] .reach-btn, html[data-site-theme="dark"] .reach-go 
 @media (max-width: 760px) { .phb-exp { gap: calc(10 * var(--q)); } }
 /* rule: no orphans (a single word alone on the last line) in any description */
 p, li, figcaption, .cap-h, .phb-cap-h, .also-h, .tip, .hb-intro, .hb-now, .phb-intro, .phb-now { text-wrap: pretty; }
+/* Experiments heading + one line of body text */
+.exp-head h2 { margin: 0; font: 400 calc(20.2 * var(--tk))/1.2 var(--helv); color: #1d1d1f; }
+.exp-head p { margin: calc(6 * var(--tk)) 0 0; font: 400 calc(16.56 * var(--tk))/1.45 var(--helv); color: #6e6e73; max-width: calc(560 * var(--tk)); }
+@media (min-width: 761px) { .hb .exp-head { margin: calc(90 * var(--k)) 0 calc(-10 * var(--k)); padding: 0 calc(30 * var(--k)); } .hb .exp-cards { margin-top: calc(24 * var(--k)) !important; } }
+@media (max-width: 760px) { .phb .exp-head { margin: calc(40 * var(--q)) 0 calc(14 * var(--q)); } .phb .exp-head h2 { font-size: calc(18 * var(--q)); } .phb .exp-head p { font-size: calc(14.7 * var(--q)); max-width: none; margin-top: calc(4 * var(--q)); } }
+html[data-site-theme="dark"] .exp-head h2 { color: #f5f5f7; }

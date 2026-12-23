@@ -558,7 +558,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
       ${window.REACH_HTML}
-      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
+      <nav class="hb-nav"><a href="#about">About</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
     </aside>
     <div class="hb-col">
       <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">
@@ -567,7 +567,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
         <div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div><div class="apple-slot" aria-hidden="true"></div>
       </section>
       <div class="cards">${B_CARDS.map(bCardHTML).join("")}</div>
-      <div class="cards exp-cards" id="experiments">${EXPS.map((x) => window.EXP_TILE(x)).join("")}</div>
+      <section class="exp-head" id="experiments"><h2>Experiments</h2><p>Small things I build to test an idea. Most of them are live, so you can open and play with them.</p></section><div class="cards exp-cards">${EXPS.map((x) => window.EXP_TILE(x)).join("")}</div>
       ${footHTML()}
     </div></main>`;
 
