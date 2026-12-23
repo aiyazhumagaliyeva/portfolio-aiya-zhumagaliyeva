@@ -1456,3 +1456,10 @@ html[data-site-theme="dark"] .reach-btn, html[data-site-theme="dark"] .reach-go 
 /* Experiments: rows as close as the columns (no captions under them any more) */
 @media (min-width: 761px) { .hb .exp-cards { row-gap: calc(30 * var(--k)) !important; column-gap: calc(30 * var(--k)) !important; } }
 @media (max-width: 760px) { .phb-exp { display: grid; gap: calc(14 * var(--q)); } }
+/* contact list: same font and size as the sentence */
+.reach-list { font: inherit; min-width: 0; width: max-content; }
+.reach-list button { font: inherit; color: #1d1d1f; padding: 6px 10px; }
+.reach-list button span { font: inherit; color: #a1a1aa; }
+/* experiments: tighter grid */
+@media (min-width: 761px) { .hb .exp-cards { row-gap: calc(16 * var(--k)) !important; column-gap: calc(16 * var(--k)) !important; } .hb .exp-cards .tile { width: calc((100% - 2 * 16 * var(--k)) / 3); } }
+@media (max-width: 760px) { .phb-exp { gap: calc(10 * var(--q)); } }

@@ -542,7 +542,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
 
   // fill-in-the-blank contact line: pick a way to reach me from the little drop-down, then follow the arrow
   const REACH = [["Instagram", LINKS.instagram, "@aiya_zhuma"], ["LinkedIn", LINKS.linkedin, "aiya-zhumagaliyeva"], ["email", LINKS.email, "reachaiya@gmail.com"]];
-  window.REACH_HTML = `<div class="reach">You can contact me through <span class="reach-b"><button type="button" class="reach-btn" aria-haspopup="listbox" aria-expanded="false"><span class="reach-v">______</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="reach-list" role="listbox">${REACH.map(([n, h, v]) => `<button type="button" role="option" data-h="${h}" data-n="${n}">${n}<span>${v}</span></button>`).join("")}</span></span><a class="reach-go" href="#" aria-label="Open" hidden><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`;
+  window.REACH_HTML = `<div class="reach">You can contact me through <span class="reach-b set"><button type="button" class="reach-btn" aria-haspopup="listbox" aria-expanded="false"><span class="reach-v">Instagram</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="reach-list" role="listbox">${REACH.map(([n, h, v]) => `<button type="button" role="option" data-h="${h}" data-n="${n}">${n}<span>${v}</span></button>`).join("")}</span></span><a class="reach-go" href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Open"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`;
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".reach-btn"), opt = e.target.closest(".reach-list [role=option]");
     document.querySelectorAll(".reach-b.open").forEach((b) => { if (!b.contains(e.target)) { b.classList.remove("open"); b.querySelector(".reach-btn").setAttribute("aria-expanded", "false"); } });
@@ -558,7 +558,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
       ${window.REACH_HTML}
-      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="#" data-to-foot>Contact</a></nav>
+      <nav class="hb-nav"><a href="#about">About</a><a href="#experiments">Experiments</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
     </aside>
     <div class="hb-col">
       <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">
