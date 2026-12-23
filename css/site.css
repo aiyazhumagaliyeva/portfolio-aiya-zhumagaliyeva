@@ -1614,3 +1614,4 @@ html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f
 .xstage .x-name, .xstage .x-arrow { transition: color .4s ease; }
 /* hover no longer shrinks the case windows, so the description stays exactly on the window's left edge */
 @media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile:hover .card, .hb .cards:not(.exp-cards) a:hover .card { transform: none !important; } }
+@media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile:hover .card, .hb .cards:not(.exp-cards) .tile:focus-visible .card { scale: none !important; } }
