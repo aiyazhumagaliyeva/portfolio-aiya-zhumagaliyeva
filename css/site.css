@@ -1697,3 +1697,7 @@ html[data-site-theme="dark"] .reach-go:hover { background: #f5f5f7; color: #1d1d
 .reach-go:active { scale: .93; }
 html[data-site-theme="dark"] .reach-go, html[data-site-theme="dark"] .reach-go:hover { color: #f5f5f7; }
 html[data-site-theme="dark"] .reach-go .rg-knob svg { color: #1d1d1f; }
+/* send pill: just the outline pill with a black arrow in the middle — no inner circle */
+.reach-go .rg-knob { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; background: none; display: grid; place-items: center; }
+.reach-go .rg-knob svg { width: .8em; height: .8em; color: currentColor; }
+html[data-site-theme="dark"] .reach-go .rg-knob svg { color: currentColor; }
