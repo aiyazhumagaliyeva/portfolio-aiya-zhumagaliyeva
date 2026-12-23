@@ -1641,3 +1641,9 @@ html:not(#x) main :is(header.cs-head, header.ph-head) a.cs-link:hover { color: v
   main .cs-intro dl { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 36px !important; }
   main .cs-intro dl > * { min-width: 0; margin: 0 !important; }
 }
+/* "Aiya": squeeze on hover, no colour change */
+.hb-name { transition: scale .3s var(--ease, ease) !important; }
+.hb-name:hover, .hb-name:focus-visible { scale: .96; }
+.hb-name:active { scale: .93; }
+/* Experiments arrow: no own jump, it moves together with the window like the name */
+.xstage .x-arrow, .xstage .x-name { transition: color .4s ease !important; transform: none !important; }
