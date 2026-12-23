@@ -170,13 +170,13 @@
     <div class="phb-full" hidden>
       <div class="phb-full-top"><a class="phb-name" href="#">Aiya</a><button class="phb-close" type="button" aria-label="Close the menu"><img src="assets/close.svg" alt=""></button></div>
       <nav class="phb-full-items"><a href="#about">About</a><a href="mailto:reachaiya@gmail.com">Contact</a><a href="https://drive.google.com/file/d/1MWNHI_hF2iFlGssFl_Fzegf-QyAklVxn/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav>
-      <div class="phb-also"><span>I am also on</span>${[["Instagram", "https://www.instagram.com/aiya_zhuma/"], ["X", "https://x.com/"], ["LinkedIn", "https://www.linkedin.com/in/aiya-zhumagaliyeva"], ["GitHub", "https://github.com/aiyazhumagaliyeva"]].map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")}</div>
     </div>`;
   window.PHB_HEAD = PHB_HEAD;
   window.PHONE_HOME_B = (links) => `<main data-page="home" class="ph phb home">
     ${PHB_HEAD}
     <p class="phb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
     <p class="phb-now">Right now exploring how people interact with each other and AI.</p>
+    ${window.REACH_PH_HTML || ""}
     <div class="phb-cards">${BCARDS.map(bcard).join("")}
       <section class="exp-head" id="experiments"><h2>Experiments</h2></section><div class="phb-exp">${window.EXPS.map((x) => window.EXP_TILE(x, "phb-xtile")).join("")}</div>
       ${window.PHONE_FOOT_B(links)}</div></main>`;

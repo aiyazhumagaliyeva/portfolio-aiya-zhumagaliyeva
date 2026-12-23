@@ -1725,3 +1725,27 @@ html[data-site-theme="dark"] .reach-go .rg-knob svg { color: currentColor; }
   .phb-exp { gap: 22px !important; }
   .phb-xtile .card { aspect-ratio: auto !important; width: calc(361 * var(--q)) !important; height: calc(330 * var(--q)) !important; }
 }
+/* phone "I am also on ______ ⌄": tap → small black pop-up with rounded corners, no shadow, same text size */
+.reach-ph { font-family: var(--font); color: #6e6e73; }
+.phb .reach-ph { margin-top: calc(12 * var(--q)); font-size: calc(16 * var(--q)); }
+.rp-b { position: relative; display: inline-block; }
+.rp-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; color: #a1a1aa; font: inherit; }
+.rp-btn svg { width: .75em; height: .75em; color: #1d1d1f; transition: transform .25s; }
+.rp-b.open .rp-btn svg { transform: rotate(180deg); }
+.rp-pop { position: absolute; z-index: 40; left: 0; top: calc(100% + 6px); display: flex; flex-direction: column; gap: 2px; padding: 8px 12px;
+  background: #1d1d1f; border-radius: 12px; box-shadow: none; font: inherit; opacity: 0; pointer-events: none; translate: 0 -4px; transition: opacity .18s, translate .18s; }
+.rp-b.open .rp-pop { opacity: 1; pointer-events: auto; translate: 0 0; }
+.rp-pop a { color: #fff !important; text-decoration: none !important; line-height: 1.6; white-space: nowrap; }
+html[data-site-theme="dark"] .rp-pop { background: #f5f5f7; }
+html[data-site-theme="dark"] .rp-pop a { color: #1d1d1f !important; }
+html[data-site-theme="dark"] .rp-btn svg { color: #f5f5f7; }
+/* phone: top bar (Aiya + menu) stays at the top while scrolling — on home and on every inner page */
+@media (max-width: 760px) {
+  main > .phb-top, main > .phb-head { position: sticky !important; top: 0; z-index: 30; isolation: isolate;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important; padding-bottom: 12px !important; margin-top: calc(-14px - env(safe-area-inset-top, 0px)) !important; }
+  main > .phb-head > .phb-top { position: relative !important; }
+  main > .phb-top { height: auto !important; min-height: calc(24 * var(--q)); }
+  main > .phb-top::before, main > .phb-head::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -50vw; right: -50vw; background: #fff; }
+  html[data-site-theme="dark"] main > .phb-top::before, html[data-site-theme="dark"] main > .phb-head::before { background: var(--bg, #000); }
+}
+@media (max-width: 760px) { main.phb-page > .phb-head { padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important; padding-bottom: 12px !important; } }

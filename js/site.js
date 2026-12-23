@@ -559,6 +559,13 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   const CHEV = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const GO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   window.REACH_HTML = `<div class="reach">I am also on <span class="reach-b"><input class="reach-in" type="text" autocomplete="off" spellcheck="false" aria-label="Where else to find me" placeholder="______" size="6"><button type="button" class="reach-chev" aria-label="Show options" tabindex="-1">${CHEV}</button><a class="reach-go" href="#" target="_blank" rel="noopener" aria-label="Open" hidden><span class="rg-knob">${GO}</span></a><span class="reach-hints" role="listbox">${REACH.map(([n, h]) => `<button type="button" role="option" data-h="${h}" data-n="${n.toLowerCase()}">${n}</button>`).join("")}</span></span></div>`;
+  // phone: no typing — "I am also on ______ ⌄", tap opens a small black pop-up, tap a name to go there
+  window.REACH_PH_HTML = `<div class="reach reach-ph">I am also on <span class="rp-b"><button type="button" class="rp-btn" aria-haspopup="true" aria-expanded="false"><span class="rp-blank">_________</span>${CHEV}</button><span class="rp-pop">${REACH.map(([n, h]) => `<a href="${h}" target="_blank" rel="noopener">${n}</a>`).join("")}</span></span></div>`;
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".rp-btn");
+    document.querySelectorAll(".rp-b.open").forEach((b) => { if (!b.contains(e.target) || e.target.closest(".rp-pop a")) { b.classList.remove("open"); b.querySelector(".rp-btn").setAttribute("aria-expanded", "false"); } });
+    if (btn) { const b = btn.parentElement, on = b.classList.toggle("open"); btn.setAttribute("aria-expanded", String(on)); }
+  });
   const reachCtx = document.createElement("canvas").getContext("2d");
   const reachFit = (i) => { const cs = getComputedStyle(i); reachCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     if (i.value) { i.style.width = Math.ceil(reachCtx.measureText(i.value).width + 2) + "px"; return; }
