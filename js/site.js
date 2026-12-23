@@ -540,25 +540,29 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       `<a class="also-card" href="#${c.id}"><span class="also-img"><img src="${c.poster || c.src}" alt="" loading="lazy"></span><span class="also-t">${c.title}<span>${c.scope}</span></span><span class="also-h">${c.hook}</span></a>`).join("")}</div></section>`;
   };
 
-  // fill-in-the-blank contact line: pick a way to reach me from the little drop-down, then follow the arrow
-  const REACH = [["Instagram", LINKS.instagram, "@aiya_zhuma"], ["LinkedIn", LINKS.linkedin, "aiya-zhumagaliyeva"], ["email", LINKS.email, "reachaiya@gmail.com"]];
-  window.REACH_HTML = `<div class="reach">You can contact me through <span class="reach-b set"><button type="button" class="reach-btn" aria-haspopup="listbox" aria-expanded="false"><span class="reach-v">Instagram</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="reach-list" role="listbox">${REACH.map(([n, h, v]) => `<button type="button" role="option" data-h="${h}" data-n="${n}">${n}<span>${v}</span></button>`).join("")}</span></span><a class="reach-go" href="${LINKS.instagram}" target="_blank" rel="noopener" aria-label="Open"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`;
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest(".reach-btn"), opt = e.target.closest(".reach-list [role=option]");
-    document.querySelectorAll(".reach-b.open").forEach((b) => { if (!b.contains(e.target)) { b.classList.remove("open"); b.querySelector(".reach-btn").setAttribute("aria-expanded", "false"); } });
-    if (btn) { const b = btn.parentElement, on = b.classList.toggle("open"); btn.setAttribute("aria-expanded", String(on)); }
-    if (opt) { const r = opt.closest(".reach"), b = opt.closest(".reach-b"), go = r.querySelector(".reach-go");
-      r.querySelector(".reach-v").textContent = opt.dataset.n; b.classList.remove("open"); b.classList.add("set");
-      go.href = opt.dataset.h; go.hidden = false; if (!opt.dataset.h.startsWith("mailto:")) { go.target = "_blank"; go.rel = "noopener"; } else go.removeAttribute("target");
-      go.classList.remove("pop"); void go.offsetWidth; go.classList.add("pop"); }
-  });
+  // "I am also on ___": a place to type; on focus, plain hints appear below (no box). Typing filters them,
+  // click a hint or press Enter to open it.
+  const X_URL = "https://x.com/";   // TODO: Aiya's X handle
+  const REACH = [["Instagram", LINKS.instagram], ["X", X_URL], ["LinkedIn", LINKS.linkedin], ["GitHub", LINKS.github]];
+  window.REACH_HTML = `<div class="reach">I am also on <span class="reach-b"><input class="reach-in" type="text" autocomplete="off" spellcheck="false" aria-label="Where else to find me" placeholder="…" size="1"><span class="reach-hints" role="listbox">${REACH.map(([n, h]) => `<a role="option" href="${h}" target="_blank" rel="noopener" data-n="${n.toLowerCase()}">${n}</a>`).join("")}</span></span></div>`;
+  const reachFit = (i) => { i.size = Math.max(1, (i.value || i.placeholder).length); };
+  const reachFilter = (i) => { const q = i.value.trim().toLowerCase(); let first = null;
+    i.parentElement.querySelectorAll(".reach-hints a").forEach((a) => { const on = !q || a.dataset.n.startsWith(q) || a.textContent.toLowerCase().includes(q); a.hidden = !on; a.classList.remove("hit"); if (on && !first) first = a; });
+    if (q && first) first.classList.add("hit"); };
+  document.addEventListener("focusin", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; i.parentElement.classList.add("open"); reachFilter(i); });
+  document.addEventListener("focusout", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; setTimeout(() => { if (!i.parentElement.contains(document.activeElement)) i.parentElement.classList.remove("open"); }, 150); });
+  document.addEventListener("input", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; reachFit(i); reachFilter(i); i.parentElement.classList.add("open"); });
+  document.addEventListener("keydown", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return;
+    if (e.key === "Enter") { const a = i.parentElement.querySelector(".reach-hints a.hit") || i.parentElement.querySelector(".reach-hints a:not([hidden])"); if (a) { i.value = a.textContent; reachFit(i); window.open(a.href, "_blank", "noopener"); i.parentElement.classList.remove("open"); } }
+    if (e.key === "Escape") { i.blur(); } });
+  document.addEventListener("click", (e) => { const a = e.target.closest(".reach-hints a"); if (!a) return; const i = a.closest(".reach-b").querySelector(".reach-in"); i.value = a.textContent; reachFit(i); a.closest(".reach-b").classList.remove("open"); });
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
       <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
       <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
       ${window.REACH_HTML}
-      <nav class="hb-nav"><a href="#about">About</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
+      <nav class="hb-nav"><a href="#about">About</a><a href="${LINKS.email}">Contact</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
     </aside>
     <div class="hb-col">
       <section class="hb-hero" id="intro" data-units="herob" aria-label="Introduction">

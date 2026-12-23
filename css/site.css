@@ -1647,3 +1647,16 @@ html:not(#x) main :is(header.cs-head, header.ph-head) a.cs-link:hover { color: v
 .hb-name:active { scale: .93; }
 /* Experiments arrow: no own jump, it moves together with the window like the name */
 .xstage .x-arrow, .xstage .x-name { transition: color .4s ease !important; transform: none !important; }
+/* Dec 24 (10): "I am also on ___" — plain typing spot, plain hints below. No box, no corners, no shadow, no underlines */
+.reach-b { position: relative; display: inline-block; }
+.reach-in { all: unset; font: inherit; color: #1d1d1f; caret-color: currentColor; min-width: 1ch; cursor: text; }
+.reach-in::placeholder { color: #c7c7cc; }
+html[data-site-theme="dark"] .reach-in { color: #f5f5f7; }
+.reach-hints { position: absolute; z-index: 40; left: 0; top: 100%; display: flex; flex-direction: column; padding-top: 2px;
+  opacity: 0; pointer-events: none; transition: opacity .2s ease; background: none; border: 0; box-shadow: none; border-radius: 0; }
+.reach-b.open .reach-hints { opacity: 1; pointer-events: auto; }
+.reach-hints a { color: #a1a1aa; text-decoration: none !important; background: none !important; line-height: 1.5; white-space: nowrap; transition: color .15s; }
+.reach-hints a:hover, .reach-hints a:focus-visible, .reach-hints a.hit { color: #1d1d1f; outline: none; }
+html[data-site-theme="dark"] .reach-hints a:hover, html[data-site-theme="dark"] .reach-hints a.hit { color: #f5f5f7; }
+/* bottom of the page: same space as from the last description to "Experiments" */
+@media (min-width: 761px) { main.hb .hb-col { padding-bottom: calc(32.5 * var(--k) - 28.5px) !important; } }
