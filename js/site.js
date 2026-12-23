@@ -499,10 +499,12 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   window.EXP_TILE = ([id, t, year, src, poster, opens, , fit, hook], cls = "tile exp") => {
     const fc = fit ? ` ${fit}` : "";
     const m = /\.mp4$/.test(src) ? `<video class="xm${fc}" src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto></video>` : `<img class="xm${fc}" src="${src}" alt="" loading="lazy">`;
-    const tag = opens.live ? `<span class="x-live">Live</span>` : "";
+    // thin arrow in the top-right corner = you can try it live
+    const tag = opens.live ? `<svg class="x-arrow" viewBox="0 0 24 24" aria-label="Live"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
+    const ink = { "x-allwater": "light", "x-jello": "light" }[id] || "dark";   // white text on dark/colour covers, black on light ones
     const href = opens.out ? `${opens.live}" target="_blank" rel="noopener` : `#${id}`;
     return `<a class="${cls}" href="${href}" data-card="${id}" aria-label="${t}">
-      <div class="card stage xstage">${m}${tag}<span class="pill"><b>${t}</b> • ${year}</span></div>${hook ? `<div class="cap"><span class="cap-h">${hook}</span></div>` : ""}</a>`;
+      <div class="card stage xstage x-${ink}">${m}${tag}<span class="x-name">${t} <span>${year}</span></span></div></a>`;
   };
   // the window that opens over the home page
   window.EXP_SHEET = (id) => {

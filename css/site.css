@@ -1413,3 +1413,13 @@ html:not([data-site-theme="dark"]) [data-card="lovesigns"] :is(.card, .phb-card)
   .hb .exp-cards .tile { width: calc((100% - 2 * 30 * var(--k)) / 3); }
   .hb .exp-cards .tile .cap-h { font-size: calc(15 * var(--tk)); }
 }
+/* Experiments: no bubble, no line underneath; plain name + year bottom-left, thin arrow top-right */
+.xstage .x-name { position: absolute; z-index: 5; left: 16px; bottom: 14px; font: 400 16px/1.2 var(--helv); color: #1d1d1f; pointer-events: none; }
+.xstage .x-name span { opacity: .55; margin-left: 4px; }
+.xstage .x-arrow { position: absolute; z-index: 5; right: 14px; top: 14px; width: 22px; height: 22px; color: #1d1d1f; transition: transform .3s var(--ease, ease); }
+.xstage.x-light .x-name, .xstage.x-light .x-arrow { color: #fff; }
+.xstage.x-light .x-name { text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.tile.exp:hover .x-arrow, .phb-xtile:hover .x-arrow { transform: translate(2px, -2px); }
+.tile.exp .cap, .phb-xtile .cap { display: none !important; }
+@media (max-width: 760px) { .xstage .x-name { left: 12px; bottom: 11px; font-size: 14px; } .xstage .x-arrow { right: 11px; top: 11px; width: 20px; height: 20px; } }
+html:not([data-site-theme="dark"]) [data-card="aleem"] :is(.card, .phb-card) { background: #fbeee0 !important; }
