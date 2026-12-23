@@ -29,6 +29,10 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     instagram: "https://www.instagram.com/aiya_zhuma/"
   };
 
+  // On the real site (aiyazhumagaliyeva.com) keep the old About page and hide unfinished experiments.
+  // The preview / local copies show everything.
+  const LIVE_SITE = /(^|\.)aiyazhumagaliyeva\.(com|github\.io)$/.test(location.hostname); window.LIVE_SITE = LIVE_SITE;
+  const HIDE_ON_LIVE = ["x-apples"];
   /* ---------- Home cards (Figma px inside an 819×740 card; default → hover) ---------- */
   const CARDS = [
     { id: "commonground", title: "Common Ground", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", video: true,
@@ -362,11 +366,14 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     ${footHTML()}</main>`;
   const THEME_TOG = `<button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button>`; window.THEME_TOG = THEME_TOG;
   // About uses the same side menu as home: Aiya + dark-mode switch on top, About / Contact / Resume at the bottom
-  const SIDE_MENU = () => `<aside class="hb-side hb-side-min">
+  const SIDE_MENU = () => `<aside class="hb-side">
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
-      <nav class="hb-nav"><a href="#about" aria-current="page">About</a><a href="${LINKS.email}">Contact</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
+      <p class="hb-intro">Aiya is a Product Designer from <a href="https://en.wikipedia.org/wiki/Kazakhstan" target="_blank" rel="noopener">Kazakhstan</a> 🇰🇿, now in NYC. I like to start from research and build my designs!</p>
+      <p class="hb-now">Right now exploring how people interact with each other and AI.</p>
+      ${window.REACH_HTML}
+      <nav class="hb-nav"><a href="#about">About</a><a href="${LINKS.email}">Contact</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
     </aside>`;
-  const ABOUT = `<main class="ab ab2-page hb ab-hb" data-page="about">${SIDE_MENU()}<div class="hb-col">${window.ABOUT2()}${footHTML()}</div></main>`;
+  const ABOUT = () => `<main class="ab ab2-page hb ab-hb" data-page="about">${SIDE_MENU()}<div class="hb-col">${window.ABOUT2()}${footHTML()}</div></main>`;
 
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
@@ -489,6 +496,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       "A self-initiated project made to explore 3D media and creative coding. You can bounce the apple around the screen and read the phrase “Central Asia is considered the center of origin for apples due to the genetic variability in specimens there.”", "", "A 3D apple you can throw around the screen. Apples come from Central Asia. Try it here."]
     // kept out of the home page (Dec 19): PowerPoints (case study, page still exists), After the Image, Open 10AM-8PM, Change, Tea Time, Jalgas
   ];
+  if (LIVE_SITE) for (let k = EXPS.length - 1; k >= 0; k--) if (HIDE_ON_LIVE.includes(EXPS[k][0])) EXPS.splice(k, 1);
   const EXP_BY = Object.fromEntries(EXPS.filter((x) => !x[5].case).map((x) => [x[0], x]));
   window.EXP_BY = EXP_BY; window.EXPS = EXPS;
   const ICON_I = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5M12 8v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
@@ -672,8 +680,8 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     if (!pages[name]) {
       const P = PHONE.matches && window.PHONE_PAGES;
       const pf = HOME_B_ON ? `<div class="phb-foot-row">${window.PHONE_FOOT_B(LINKS)}</div>` : footHTML();   // phone: same footer as the home page
-      let html = EXP_BY[name] ? window.EXP_SHEET(name) : P ? (name === "home" ? (HOME_B_ON ? window.PHONE_HOME_B(LINKS) : P.home(window.INTRO_HTML, footHTML())) : name === "about" ? P.about(BACK, pf, BIO, JOBS) : name === "playground" ? P.playground(pf, BACK) : P.case(name, BACK, pf))
-                     : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? ABOUT : name === "playground" ? (window.PG2_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
+      let html = EXP_BY[name] ? window.EXP_SHEET(name) : P ? (name === "home" ? (HOME_B_ON ? window.PHONE_HOME_B(LINKS) : P.home(window.INTRO_HTML, footHTML())) : name === "about" ? (LIVE_SITE ? P.about_old(BACK, pf, BIO, JOBS) : P.about(BACK, pf, BIO, JOBS)) : name === "playground" ? P.playground(pf, BACK) : P.case(name, BACK, pf))
+                     : (name === "home" ? (HOME_B_ON ? HOME_B : HOME) : name === "about" ? (LIVE_SITE ? ABOUT_OLD : ABOUT()) : name === "playground" ? (window.PG2_ON ? PLAYGROUND2 : PLAYGROUND) : caseHTML(name));
       app.insertAdjacentHTML("beforeend", html);
       const el = app.lastElementChild; pages[name] = el;
       el.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(PHONE.matches ? document.documentElement.dataset.siteTheme === "dark" : !!(window.APPLE_RAIN && window.APPLE_RAIN.on))));
