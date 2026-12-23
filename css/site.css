@@ -1702,3 +1702,10 @@ html[data-site-theme="dark"] .reach-go .rg-knob svg { color: #1d1d1f; }
 .reach-go .rg-knob svg { width: .8em; height: .8em; color: currentColor; }
 html[data-site-theme="dark"] .reach-go .rg-knob svg { color: currentColor; }
 @media (min-width: 761px) { .hb .exp-head h2 { margin-left: 0.25% !important; } }
+/* About inside the home layout: home's side menu on the left, About content in the column (no inner page menu) */
+@media (min-width: 761px) {
+  main.ab-hb .ab2 { display: block; width: auto; max-width: 820px; margin: 0; padding-top: calc(28 * var(--k)); }
+  main.ab-hb .ab2-main { max-width: none; }
+  main.ab-hb .hb-side-min .hb-nav a[aria-current="page"] { color: inherit; }
+}
+@media (max-width: 760px) { main.phb-page .phb-head { padding-top: 0 !important; } }

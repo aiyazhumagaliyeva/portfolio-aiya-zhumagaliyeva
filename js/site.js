@@ -323,7 +323,6 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   ];
   const ELSE = [["Email", "reachaiya@gmail.com", LINKS.email], ["Resume", "Google Drive", RESUME], ["LinkedIn", "aiya-zhumagaliyeva", LINKS.linkedin], ["GitHub", "aiyazhumagaliyeva", LINKS.github], ["Instagram", "", LINKS.instagram], ["Paintings", "aiyapaints.cargo.site", "https://aiyapaints.cargo.site/"]];
   window.ABOUT2 = () => `<div class="ab2">
-      <nav class="ab2-nav" aria-label="On this page"><a href="#about" data-ab="ab-hi" class="on">Hi!</a><a href="#about" data-ab="ab-xp">Experience</a><a href="#about" data-ab="ab-else">Elsewhere</a></nav>
       <div class="ab2-main">
         <section class="ab2-hi" id="ab-hi">
           <figure class="ab2-pola"><img src="assets/about.webp" alt="Aiya Zhumagaliyeva"></figure>
@@ -361,7 +360,13 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       ${MORE_ON ? MORE_HTML : ""}
     </div>
     ${footHTML()}</main>`;
-  const ABOUT = `<main class="ab ab2-page" data-page="about">${BACK}${window.ABOUT2()}${footHTML()}</main>`;
+  const THEME_TOG = `<button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button>`; window.THEME_TOG = THEME_TOG;
+  // About uses the same side menu as home: Aiya + dark-mode switch on top, About / Contact / Resume at the bottom
+  const SIDE_MENU = () => `<aside class="hb-side hb-side-min">
+      <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
+      <nav class="hb-nav"><a href="#about" aria-current="page">About</a><a href="${LINKS.email}">Contact</a><a href="${RESUME}" target="_blank" rel="noopener">Resume</a></nav>
+    </aside>`;
+  const ABOUT = `<main class="ab ab2-page hb ab-hb" data-page="about">${SIDE_MENU()}<div class="hb-col">${window.ABOUT2()}${footHTML()}</div></main>`;
 
   /* ---------- Playground (Figma "new" page → playground): 3 columns, picture + caption ---------- */
   const PLAY = [   // [src, Figma height at 533.3 wide, column, caption, link, poster] — Figma 26:282 (Dec 5, new order)
@@ -421,7 +426,6 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   /* ---------- TRY: home with a left side menu (Figma "MacBook Pro 14 - 1", 505:125). Same content.
      The apple sits in the sky card, doesn't fall, and wiggles every 3 s as a hint you can throw it. ---------- */
   /* dark / light switch: remembered per visitor, starts light */
-  const THEME_TOG = `<button class="theme-tog" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="tt-knob"></span></button>`; window.THEME_TOG = THEME_TOG;
   const setTheme = (t) => {
     document.documentElement.dataset.siteTheme = t;
     document.querySelectorAll(".theme-tog").forEach((b) => b.setAttribute("aria-checked", String(t === "dark")));
