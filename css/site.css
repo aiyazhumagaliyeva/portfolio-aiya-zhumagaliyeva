@@ -1522,3 +1522,7 @@ html:not([data-site-theme="dark"]) [data-card="lovesigns"] :is(.card, .phb-card)
 .card .pill { z-index: 6; }
 /* the bubbles are solid white on the coloured windows so the year always reads */
 :is([data-card="commonground"], [data-card="orderly"], [data-card="aleem"], [data-card="lovesigns"]) .pill { background: rgba(255,255,255,.95) !important; color: #71717a !important; }
+/* the name bubble sits concentric with the window's corner: same inset on the left and bottom,
+   and its corner radius = window radius − inset, so both curves run parallel */
+@media (min-width: 761px) { .hb .tile .card .pill { --in: 8px; left: var(--in) !important; bottom: var(--in) !important; border-radius: max(6px, calc(20 * var(--k) - var(--in))) !important; } }
+@media (max-width: 760px) { .phb-card .pill, .phb .card .pill { --in: 7px; left: var(--in) !important; bottom: var(--in) !important; border-radius: max(6px, calc(20 * var(--q) - var(--in))) !important; } }
