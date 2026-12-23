@@ -544,18 +544,36 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   // click a hint or press Enter to open it.
   const X_URL = "https://x.com/";   // TODO: Aiya's X handle
   const REACH = [["Instagram", LINKS.instagram], ["X", X_URL], ["LinkedIn", LINKS.linkedin], ["GitHub", LINKS.github]];
-  window.REACH_HTML = `<div class="reach">I am also on <span class="reach-b"><input class="reach-in" type="text" autocomplete="off" spellcheck="false" aria-label="Where else to find me" placeholder="…" size="1"><span class="reach-hints" role="listbox">${REACH.map(([n, h]) => `<a role="option" href="${h}" target="_blank" rel="noopener" data-n="${n.toLowerCase()}">${n}</a>`).join("")}</span></span></div>`;
-  const reachFit = (i) => { i.size = Math.max(1, (i.value || i.placeholder).length); };
-  const reachFilter = (i) => { const q = i.value.trim().toLowerCase(); let first = null;
-    i.parentElement.querySelectorAll(".reach-hints a").forEach((a) => { const on = !q || a.dataset.n.startsWith(q) || a.textContent.toLowerCase().includes(q); a.hidden = !on; a.classList.remove("hit"); if (on && !first) first = a; });
+  const CHEV = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const GO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  window.REACH_HTML = `<div class="reach">I am also on <span class="reach-b"><input class="reach-in" type="text" autocomplete="off" spellcheck="false" aria-label="Where else to find me" placeholder="______" size="6"><button type="button" class="reach-chev" aria-label="Show options" tabindex="-1">${CHEV}</button><a class="reach-go" href="#" target="_blank" rel="noopener" aria-label="Open" hidden>${GO}</a><span class="reach-hints" role="listbox">${REACH.map(([n, h]) => `<button type="button" role="option" data-h="${h}" data-n="${n.toLowerCase()}">${n}</button>`).join("")}</span></span></div>`;
+  const reachCtx = document.createElement("canvas").getContext("2d");
+  const reachFit = (i) => { const cs = getComputedStyle(i); reachCtx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const t = i.value || i.placeholder; i.style.width = Math.ceil(reachCtx.measureText(t).width + (i.value ? 0 : t.length * .5) + 2) + "px"; };
+  const reachFitAll = () => document.querySelectorAll(".reach-in").forEach(reachFit);
+  new MutationObserver(reachFitAll).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener("resize", reachFitAll); document.fonts && document.fonts.ready.then(reachFitAll);
+  const reachMatch = (i) => { const q = i.value.trim().toLowerCase(); return q ? REACH.find(([n]) => n.toLowerCase() === q) || null : null; };
+  const reachSync = (i) => { const m = reachMatch(i), go = i.parentElement.querySelector(".reach-go");
+    if (m) { if (go.hidden) { go.hidden = false; go.classList.remove("pop"); void go.offsetWidth; go.classList.add("pop"); } go.href = m[1]; } else go.hidden = true; };
+  const reachFilter = (i, all) => { const q = all ? "" : i.value.trim().toLowerCase(); let first = null;
+    i.parentElement.querySelectorAll(".reach-hints [role=option]").forEach((o) => { const on = !q || o.dataset.n.startsWith(q) || o.textContent.toLowerCase().includes(q); o.hidden = !on; o.classList.remove("hit"); if (on && !first) first = o; });
     if (q && first) first.classList.add("hit"); };
-  document.addEventListener("focusin", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; i.parentElement.classList.add("open"); reachFilter(i); });
-  document.addEventListener("focusout", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; setTimeout(() => { if (!i.parentElement.contains(document.activeElement)) i.parentElement.classList.remove("open"); }, 150); });
-  document.addEventListener("input", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; reachFit(i); reachFilter(i); i.parentElement.classList.add("open"); });
+  const reachOpen = (b, on) => b.classList.toggle("open", on);
+  const reachPick = (i, name) => { i.value = name; reachFit(i); reachSync(i); reachOpen(i.parentElement, false); };
+  document.addEventListener("focusin", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; reachFilter(i, !!reachMatch(i)); reachOpen(i.parentElement, true); });
+  document.addEventListener("focusout", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; setTimeout(() => { if (!i.parentElement.contains(document.activeElement)) reachOpen(i.parentElement, false); }, 150); });
+  document.addEventListener("input", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return; reachFit(i); reachFilter(i); reachSync(i); reachOpen(i.parentElement, true); });
   document.addEventListener("keydown", (e) => { const i = e.target.closest?.(".reach-in"); if (!i) return;
-    if (e.key === "Enter") { const a = i.parentElement.querySelector(".reach-hints a.hit") || i.parentElement.querySelector(".reach-hints a:not([hidden])"); if (a) { i.value = a.textContent; reachFit(i); window.open(a.href, "_blank", "noopener"); i.parentElement.classList.remove("open"); } }
-    if (e.key === "Escape") { i.blur(); } });
-  document.addEventListener("click", (e) => { const a = e.target.closest(".reach-hints a"); if (!a) return; const i = a.closest(".reach-b").querySelector(".reach-in"); i.value = a.textContent; reachFit(i); a.closest(".reach-b").classList.remove("open"); });
+    if (e.key === "Enter") { const m = reachMatch(i); if (m) { window.open(m[1], "_blank", "noopener"); return; }
+      const o = i.parentElement.querySelector(".reach-hints .hit") || i.parentElement.querySelector(".reach-hints [role=option]:not([hidden])"); if (o) reachPick(i, o.textContent); }
+    if (e.key === "Escape") i.blur(); });
+  document.addEventListener("mousedown", (e) => { if (e.target.closest(".reach-hints [role=option], .reach-chev")) e.preventDefault(); });
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest(".reach-hints [role=option]"), c = e.target.closest(".reach-chev");
+    if (o) reachPick(o.closest(".reach-b").querySelector(".reach-in"), o.textContent);
+    if (c) { const b = c.closest(".reach-b"), i = b.querySelector(".reach-in"); if (b.classList.contains("open")) reachOpen(b, false); else { i.focus(); reachFilter(i, true); reachOpen(b, true); } }
+  });
   const HOME_B = `<main data-page="home" class="home hb">
     <aside class="hb-side">
       <div class="hb-row"><a class="hb-name" href="#">Aiya</a>${THEME_TOG}</div>
