@@ -1630,3 +1630,14 @@ main .cs-intro .cs-lead, main .cs-intro dl dd { font-size: var(--cs-body) !impor
 main .cs-intro dl dt { margin-bottom: 4px; }
 main :is(header.cs-head, header.ph-head) a.cs-link { text-decoration: none !important; background: none !important; transition: color .2s; }
 html:not(#x) main :is(header.cs-head, header.ph-head) a.cs-link:hover { color: var(--fg, #1d1d1f) !important; }
+/* Dec 24 (9): tighter rows on home (description sits closer, next row closer) */
+@media (min-width: 761px) {
+  .hb .cards:not(.exp-cards) .tile { gap: 9px !important; }
+  .hb .cards:not(.exp-cards) { row-gap: 14px !important; }
+}
+/* Case intro: numbers and Role/Context/Tools share one 4-column grid with wider, equal gaps on every case study */
+@media (min-width: 761px) {
+  main figure.cs-panel > ul { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; column-gap: 36px !important; }
+  main .cs-intro dl { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 36px !important; }
+  main .cs-intro dl > * { min-width: 0; margin: 0 !important; }
+}
