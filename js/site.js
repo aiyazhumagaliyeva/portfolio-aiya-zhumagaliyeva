@@ -809,3 +809,24 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   const start = () => { run(document); new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((a) => { if (a.nodeType === 1) { if (a.matches(SEL)) glue(a); run(a); } }))).observe(document.body, { childList: true, subtree: true }); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
 })();
+
+// Experiment names stay readable: every half second, look at how bright the video is behind the name (bottom-left)
+// and switch the name + arrow between white and dark. (Jello turns almost white when the phone fills the frame.)
+(() => {
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true }); cv.width = 32; cv.height = 18;
+  setInterval(() => {
+    document.querySelectorAll('.xstage[class*="x-"] video.xm').forEach((v) => {
+      if (v.paused || v.readyState < 2 || !v.videoWidth) return;
+      const st = v.closest(".xstage"), r = st.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      try {
+        // the part of the frame behind the name: left 45%, bottom 22% of what the window shows (video is cover-fitted)
+        const vw = v.videoWidth, vh = v.videoHeight, s = Math.max(r.width / vw, r.height / vh), sw = r.width / s, sh = r.height / s, sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+        cx.drawImage(v, sx, sy + sh * .78, sw * .45, sh * .22, 0, 0, 32, 18);
+        const d = cx.getImageData(0, 0, 32, 18).data; let L = 0; for (let i = 0; i < d.length; i += 4) L += .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2];
+        L /= d.length / 4;
+        const dark = L >= 115 || (st.classList.contains("x-dark") && L >= 100);
+        st.classList.toggle("x-dark", dark); st.classList.toggle("x-light", !dark);
+      } catch (e) {}
+    });
+  }, 500);
+})();

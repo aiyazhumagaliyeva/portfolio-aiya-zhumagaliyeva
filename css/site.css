@@ -1610,3 +1610,7 @@ html:not([data-site-theme="dark"]) [data-card="x-apples"] .card { background: #f
   .hb .tile .card .pill { left: 8px !important; bottom: 8px !important; border-radius: 14px !important; }
 }
 @media (max-width: 760px) { .phb-card, .phb-xtile .card { border-radius: 20px !important; } .phb-card .pill, .phb .card .pill { left: 7px !important; bottom: 7px !important; border-radius: 13px !important; } }
+.xstage.x-dark .x-name, .xstage.x-dark .x-arrow { color: #1d1d1f !important; text-shadow: none !important; }
+.xstage .x-name, .xstage .x-arrow { transition: color .4s ease; }
+/* hover no longer shrinks the case windows, so the description stays exactly on the window's left edge */
+@media (min-width: 761px) { .hb .cards:not(.exp-cards) .tile:hover .card, .hb .cards:not(.exp-cards) a:hover .card { transform: none !important; } }
