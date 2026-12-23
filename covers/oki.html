@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oki cover</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(90% 80% at 30% 15%,#b6e07f,#8fcf5a 55%,#72b843)}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent}
 .c{position:fixed;inset:0;container-type:inline-size}
-.phone{position:absolute;right:12%;top:8%;height:84%;aspect-ratio:420/921;background:url(oki-phone.webp) center/contain no-repeat;filter:drop-shadow(0 2.4cqi 2.8cqi rgba(40,90,20,.45));rotate:4deg}
+.phone{position:absolute;right:12%;top:8%;height:84%;aspect-ratio:420/921;background:url(oki-phone.webp) center/contain no-repeat;filter:drop-shadow(0 2.4cqi 2.8cqi rgba(150,110,20,.35));rotate:4deg}
 .big{position:absolute;left:32%;top:50%;width:38%;aspect-ratio:1;translate:-50% -50%;background:url(aleem.webp) 0 0/4900% 100% no-repeat;isolation:isolate}
 .big.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{scale:.86}to{scale:1}}
-.big::after{content:"";position:absolute;z-index:-1;left:50%;bottom:1.5%;width:62%;height:7%;translate:-50% 50%;border-radius:50%;background:radial-gradient(closest-side,rgba(30,80,10,.3),transparent)}
+.big::after{content:"";position:absolute;z-index:-1;left:50%;bottom:1.5%;width:62%;height:7%;translate:-50% 50%;border-radius:50%;background:radial-gradient(closest-side,rgba(140,95,10,.28),transparent)}
 </style></head><body><div class="c"><div class="phone"></div><div class="big" id="big"></div></div>
 <script>const big=document.getElementById("big");let f=0;setInterval(()=>{if(document.hidden)return;f=(f+1)%49;big.style.backgroundPosition=`${f/48*100}% 0`;big.classList.remove("pop");void big.offsetWidth;big.classList.add("pop")},1100);</script>
 </body></html>

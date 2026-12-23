@@ -449,7 +449,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       rest: [143, -56, 393, 571], hover: [143, -56, 393, 571] },
     { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", hm: "Founding designer · Oki", src: "assets/aleem-card.webp", cover: "covers/oki.html", hook: "Founding designer of an AI English app that hit #1 in Central Asia.",
       rest: [137, 44, 404, 372.4], hover: [137, 44, 404, 372.4] },
-    { id: "lovesigns", title: "LoveSigns", scope: "2026", hm: "Product design intern · Maxworld", src: "assets/lovesigns-card.webp", cover: "covers/lovesigns.html", hook: "Sole designer on a live astrology site, from research to visual system.",
+    { id: "lovesigns", title: "LoveSigns", scope: "2026", hm: "Product design intern · Maxworld", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site, from research to visual system.",
       rest: [99, 80, 480, 298.5], hover: [99, 80, 480, 298.5] }
   ];
   function bCardHTML(c) {
