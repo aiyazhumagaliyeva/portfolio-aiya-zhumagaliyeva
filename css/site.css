@@ -1777,3 +1777,4 @@ html[data-site-theme="dark"] .rp-btn svg { color: #f5f5f7; }
   .phb-full-items .rp-pop a { justify-content: flex-start; font-size: calc(22 * var(--q)); padding: 0 20px; }
 }
 @media (max-width: 760px) { .phb-full-items { top: 50% !important; transform: translateY(-50%) !important; } }
+@media (min-width: 761px) { .hb-side .reach { margin-top: calc(38 * var(--tk)) !important; line-height: normal !important; } }
