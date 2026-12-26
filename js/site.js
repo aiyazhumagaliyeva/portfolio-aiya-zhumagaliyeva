@@ -486,6 +486,8 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
      Click → a window over the home page with the live prototype (or the video / case study). ---------- */
   // [id, title, year, tile media, poster, opens: {live: URL} | {video: src} | {img: src} | {case: id}, info (her words), tile fit]
   const EXPS = [
+    ["x-garden", "Aiya’s Spring Garden", "2026", "assets/exp-garden.mp4", "assets/exp-garden-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/aiyas-spring-garden/", out: true, sound: true },
+      "Touch and pick flowers, or type a name to grow one.", "inset", "Touch and pick flowers, or type a name to grow one."],
     ["x-allwater", "All Water LLC", "2026", "assets/arch-allwater.mp4", "assets/arch-allwater-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/all-water-llc/", out: true },
       "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026.", "inset", "A satirical water shop: 22 brands, one ingredient. How branding makes meaning."],
     ["x-pomme", "Pomme", "2026", "assets/exp-pomme.mp4", "assets/exp-pomme-poster.jpg", { live: "pomme/index.html", link: "https://aiyazhumagaliyeva.github.io/POMME/" },
@@ -510,7 +512,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   // home tile: same grey window as the case studies, the media fills it; only the name and year underneath
   window.EXP_TILE = ([id, t, year, src, poster, opens, , fit, hook], cls = "tile exp") => {
     const fc = fit ? ` ${fit}` : "";
-    const m = /\.mp4$/.test(src) ? `<video class="xm${fc}" src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto></video>` : `<img class="xm${fc}" src="${src}" alt="" loading="lazy">`;
+    const m = /\.mp4$/.test(src) ? `<video class="xm${fc}" src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto${opens.sound ? " data-sound" : ""}></video>` : `<img class="xm${fc}" src="${src}" alt="" loading="lazy">`;
     // thin arrow in the top-right corner = you can try it live
     const tag = opens.live ? `<svg class="x-arrow" viewBox="0 0 24 24" aria-label="Live"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>` : "";
     const ink = { "x-allwater": "light", "x-jello": "light" }[id] || "dark";   // white text on dark/colour covers, black on light ones
@@ -874,3 +876,22 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
     });
   }, 500);
 })();
+
+// Spring Garden window: the garden song plays while the pointer is on it. Browsers only allow sound after the visitor
+// has clicked or tapped somewhere on the page once; before that the video stays silent.
+(() => {
+  const fade = (v, to) => { clearInterval(v._fade); v._fade = setInterval(() => {
+    const d = to - v.volume; if (Math.abs(d) < 0.05) { v.volume = to; if (!to) v.muted = true; clearInterval(v._fade); return; }
+    v.volume = Math.min(1, Math.max(0, v.volume + Math.sign(d) * 0.08)); }, 30); };
+  document.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const v = e.target.closest?.(".tile")?.querySelector("video[data-sound]"); if (!v || v._on) return;
+    v._on = true; if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    v.volume = 0; v.muted = false; v.play().catch(() => { v.muted = true; }); fade(v, 0.8);
+  });
+  document.addEventListener("pointerout", (e) => {
+    const t = e.target.closest?.(".tile"); const v = t?.querySelector("video[data-sound]"); if (!v || t.contains(e.relatedTarget)) return;
+    v._on = false; if (!v.muted) fade(v, 0);
+  });
+})();
+
