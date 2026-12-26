@@ -153,7 +153,7 @@
   // phone tile: grey stage with the device (soft shadow), then title + one-line hook underneath
   const bcard = ([id, t, src, poster, v, W, H, x, y, w, h, hook, noLink, mask, line]) => {
     const mk = mask ? ` style="-webkit-mask:url(${mask}) 0 0/100% 100% no-repeat;mask:url(${mask}) 0 0/100% 100% no-repeat;object-fit:fill"` : "";
-    const cv = { aleem: "covers/oki.html?v=3" }[id];
+    const cv = { aleem: "covers/oki.html?v=4" }[id];
     const m = cv ? `<iframe class="cvr" src="${cv}" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe>` : v ? `<video src="${src}" poster="${poster}" muted loop playsinline preload="none" data-auto class="fill"${mk}></video>` : `<img src="${src}" alt="" class="fill"${mk}>`;
     // noLink: 1 = no link, a URL string = outside link (new tab, with an arrow in the top-right corner)
     const ext = typeof noLink === "string", el = noLink && !ext ? "div" : "a";
