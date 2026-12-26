@@ -458,7 +458,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
       rest: [59, 62, 560, 339], hover: [59, 62, 560, 339] },
     { id: "orderly", title: "Orderly", scope: "2025", hm: "UX class · Parsons", hook: "Helping international students keep in touch across time zones.", src: "assets/orderly-card.mp4", poster: "assets/orderly-card-poster.webp", mask: "assets/orderly-card-mask.png", video: true,
       rest: [143, -56, 393, 571], hover: [143, -56, 393, 571] },
-    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", hm: "Founding designer · Oki", src: "assets/aleem-card.webp", cover: "covers/oki.html?v=6", hook: "Founding designer of an AI English app that hit #1 in Central Asia.",
+    { id: "aleem", title: "Oki (Aleem)", scope: "2025–26", hm: "Founding designer · Oki", src: "assets/aleem-card.webp", cover: "covers/oki.html?v=7", hook: "Founding designer of an AI English app that hit #1 in Central Asia.",
       rest: [137, 44, 404, 372.4], hover: [137, 44, 404, 372.4] },
     { id: "lovesigns", title: "LoveSigns", scope: "2026", hm: "Product design intern · Maxworld", src: "assets/lovesigns-card.webp", hook: "Sole designer on a live astrology site, from research to visual system.",
       rest: [99, 80, 480, 298.5], hover: [99, 80, 480, 298.5] }
