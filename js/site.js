@@ -486,7 +486,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
      Click → a window over the home page with the live prototype (or the video / case study). ---------- */
   // [id, title, year, tile media, poster, opens: {live: URL} | {video: src} | {img: src} | {case: id}, info (her words), tile fit]
   const EXPS = [
-    ["x-garden", "Aiya’s Spring Garden", "2026", "assets/exp-garden.mp4", "assets/exp-garden-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/aiyas-spring-garden/", out: true, sound: true },
+    ["x-garden", "Aiya’s Spring Garden", "2026", "assets/exp-garden.mp4?v=2", "assets/exp-garden-poster.jpg?v=2", { live: "https://aiyazhumagaliyeva.github.io/aiyas-spring-garden/", out: true },
       "Touch and pick flowers, or type a name to grow one.", "inset", "Touch and pick flowers, or type a name to grow one."],
     ["x-allwater", "All Water LLC", "2026", "assets/arch-allwater.mp4", "assets/arch-allwater-poster.jpg", { live: "https://aiyazhumagaliyeva.github.io/all-water-llc/", out: true },
       "Hydration, delivered. Pick who you want to be. 22 brands, one source, one ingredient. A satirical water shop about how branding makes meaning. Parsons, Fall 2026.", "inset", "A satirical water shop: 22 brands, one ingredient. How branding makes meaning."],

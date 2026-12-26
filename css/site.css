@@ -1788,3 +1788,6 @@ html:not([data-site-theme="dark"]) [data-card="x-garden"] .card { background: #e
 @media (min-width: 761px) {
   .hb .exp-cards .tile.exp:nth-child(n+4) { width: calc((100% - 24 * var(--k)) / 2) !important; }
 }
+/* Spring Garden: green is baked into the video around the laptop only, the screen stays exactly as recorded */
+[data-card="x-garden"] .xm { mix-blend-mode: normal !important; }
+html:not([data-site-theme="dark"]) [data-card="x-garden"] .card, [data-card="x-garden"] .card { background: #e7f1d9 !important; }
