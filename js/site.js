@@ -32,7 +32,7 @@ window.APPLE_SIZE = 0.85;   // sky-card apples: 15% smaller than the original ar
   // On the real site (aiyazhumagaliyeva.com) keep the old About page and hide unfinished experiments.
   // The preview / local copies show everything.
   const LIVE_SITE = /(^|\.)aiyazhumagaliyeva\.(com|github\.io)$/.test(location.hostname); window.LIVE_SITE = LIVE_SITE;
-  const HIDE_ON_LIVE = ["x-apples"];
+  const HIDE_ON_LIVE = [];
   /* ---------- Home cards (Figma px inside an 819×740 card; default → hover) ---------- */
   const CARDS = [
     { id: "commonground", title: "Common Ground", src: "assets/cg-card.mp4", poster: "assets/cg-card-poster.webp", video: true,
